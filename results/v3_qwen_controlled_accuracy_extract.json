@@ -1,0 +1,1661 @@
+{
+  "kind": "controlled_qwen_2ref_accuracy_only",
+  "timing_not_for_speedup": true,
+  "source": "results/v3_qwen_2ref_controlled_accuracy/runs.json",
+  "source_sha256": "f42485d1b2c62cd92297cf0542154930cee0ebcbd954f0379f15771eef6239c8",
+  "case": {
+    "prompt": "Create a clean, detailed anime illustration in the style of reference image 1. The two women from reference image 1 sit together at a small table in a warmly lit night library. Use the dark violet, silver and soft lavender color accents of reference image 2 for a pudding cup and small accessories. Preserve the two women's identities and clothing from image 1. Keep the composition spacious and the faces sharp. On the wall above them, place one large rectangular cream bookstore sign with a dark border. Print exactly two centered lines of large, clean, bold black lettering on the sign: first line \"NIGHT LIBRARY\", second line \"OPEN 21:00\". Every letter and digit must be complete, correctly spelled, evenly spaced and easy to read. The sign faces the viewer straight on. No other lettering, watermark or logo. Warm amber lighting, crisp linework, detailed fabric, gentle expressions.\n",
+    "negative_prompt": "low quality, blurry, deformed hands, extra fingers, watermark",
+    "seed": 20261106,
+    "steps": 8,
+    "resolution": 944,
+    "references": [
+      {
+        "slot": 1,
+        "source": "~/DevSpace/rdna2-pro-research-20261102/rehearsal_qwen_20261106/scripts/input/reference_01.png",
+        "staged": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/input/reference_01_eb1a980e3698.png",
+        "image_name": "reference_01_eb1a980e3698.png",
+        "sha256": "eb1a980e3698c498ed97958e84ec68e45e47527c75782fa27a6528903cd53be8",
+        "source_size": [
+          960,
+          640
+        ],
+        "expected_upstream_resize_size": [
+          1152,
+          768
+        ]
+      },
+      {
+        "slot": 2,
+        "source": "~/DevSpace/qwen-image-21-rdna2-lab01/inputs/reference_02.png",
+        "staged": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/input/reference_02_ea0beab7502f.png",
+        "image_name": "reference_02_ea0beab7502f.png",
+        "sha256": "ea0beab7502ff250b1cfb83583e67e3ee23008c2b9183e27afcc4546cec49a47",
+        "source_size": [
+          409,
+          1516
+        ],
+        "expected_upstream_resize_size": [
+          480,
+          1824
+        ]
+      }
+    ],
+    "diagnostic_split_trace": true,
+    "diagnostic_split_control": true,
+    "split_memory_cap_mib": 2560.0,
+    "split_memory_cap_bytes": 2684354560,
+    "timing_not_for_speedup": true,
+    "shape_note": "Expected resize geometry is descriptive; actual attention Sq/Sk comes from runtime hit/profile metadata."
+  },
+  "rows": [
+    {
+      "idx": 0,
+      "mode": "warm",
+      "success": true,
+      "wall": {
+        "denoise": 77.95660580300319,
+        "peak_alloc_mib": 2768.3017578125,
+        "vae": 49.680427729996154
+      },
+      "request_wall_s": 205.64888618999976,
+      "stats": {
+        "attn_base": 416
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b5d46721e8396581f7f4553b32b8770d45f2b6728107375bf74c4a6ba5e76d97"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "550f87b623962738497f1d10df608021bbd4c906cbf6a227ebbe8bd1686bda1f"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_0_warm_00001_.png",
+          "file_sha256": "6cd06726b5ab00c039ed8124c2c276f42e969f2076ba3fa7008975e7764648b0",
+          "pixel_sha256": "eb260f32c2dadf7116951e0ae84fdba18e2d331f1eb8c43bdfbe90cf5ae05182",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "mode": "base",
+      "success": true,
+      "wall": {
+        "denoise": 50.95880685899465,
+        "peak_alloc_mib": 2768.9580078125,
+        "vae": 3.9842593800131
+      },
+      "request_wall_s": 55.4196162950102,
+      "stats": {
+        "attn_base": 416
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b5d46721e8396581f7f4553b32b8770d45f2b6728107375bf74c4a6ba5e76d97"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "550f87b623962738497f1d10df608021bbd4c906cbf6a227ebbe8bd1686bda1f"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_1_base_00001_.png",
+          "file_sha256": "83844e67962936a2006f8255f97be893a0b876e3ee36d355467563014e3ed5b9",
+          "pixel_sha256": "eb260f32c2dadf7116951e0ae84fdba18e2d331f1eb8c43bdfbe90cf5ae05182",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "mode": "hip_gemm_nocache",
+      "success": true,
+      "wall": {
+        "denoise": 45.555309428993496,
+        "peak_alloc_mib": 2768.9580078125,
+        "vae": 3.9885811809945153
+      },
+      "request_wall_s": 49.98400446400046,
+      "stats": {
+        "exact_quant": 1536,
+        "hip_gemm_hit": 1536,
+        "attn_base": 416
+      },
+      "latent_err": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b5d46721e8396581f7f4553b32b8770d45f2b6728107375bf74c4a6ba5e76d97"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "550f87b623962738497f1d10df608021bbd4c906cbf6a227ebbe8bd1686bda1f"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_2_hip_gemm_nocache_00001_.png",
+          "file_sha256": "60021a57232d9b5fdffbce56531512df4dc564841eaed8070dfcb11bfe4d75f3",
+          "pixel_sha256": "eb260f32c2dadf7116951e0ae84fdba18e2d331f1eb8c43bdfbe90cf5ae05182",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "mode": "hip_gemm",
+      "success": true,
+      "wall": {
+        "denoise": 42.485688032989856,
+        "peak_alloc_mib": 2782.47119140625,
+        "vae": 3.977328248001868
+      },
+      "request_wall_s": 46.93435550200229,
+      "stats": {
+        "exact_quant": 1024,
+        "hip_gemm_hit": 1536,
+        "qkv_cache_hit": 512,
+        "attn_base": 416
+      },
+      "latent_err": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b5d46721e8396581f7f4553b32b8770d45f2b6728107375bf74c4a6ba5e76d97"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "550f87b623962738497f1d10df608021bbd4c906cbf6a227ebbe8bd1686bda1f"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_3_hip_gemm_00001_.png",
+          "file_sha256": "80e8898101b560a48870ddb4779c45302510a3100d9c038dbf16677001baa756",
+          "pixel_sha256": "eb260f32c2dadf7116951e0ae84fdba18e2d331f1eb8c43bdfbe90cf5ae05182",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "mode": "hip_full",
+      "success": true,
+      "wall": {
+        "denoise": 35.21758303500246,
+        "peak_alloc_mib": 1874.06298828125,
+        "vae": 3.9905677770002512
+      },
+      "request_wall_s": 39.70193328098685,
+      "stats": {
+        "hip_convrot_act0": 768,
+        "hip_gemm_hit": 1536,
+        "qkv_cache_hit": 512,
+        "attn_base": 96,
+        "ic_attn_hit": 320,
+        "hip_convrot_act1": 256
+      },
+      "latent_err": {
+        "max_abs": 12.550071716308594,
+        "rmse": 0.5296522378921509,
+        "sha256_eq": false
+      },
+      "image_err": {
+        "max_abs": 0.9995931386947632,
+        "rmse": 0.06973009556531906,
+        "sha256_eq": false
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "db14e6c790670480fedf0f99894900341e37d3723e29c83bd9144f9643abe7c0"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "02c92dc235b02b83ffe70a79ff16aec01dcd9cab7368589e77120f9a6a6b4286"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_4_hip_full_00001_.png",
+          "file_sha256": "c6e3ca00607568fa1287187e691aded8ead42b8550d21af73f9bab972651d5d3",
+          "pixel_sha256": "5c2ba8b237f997a7eaba76b9708443b8802e2ebcfc23c6f4020152fc9404c148",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "mode": "hip_full_flash_v3",
+      "success": true,
+      "wall": {
+        "denoise": 25.048000845999923,
+        "peak_alloc_mib": 1874.48486328125,
+        "vae": 3.9691168639983516
+      },
+      "request_wall_s": 29.46781719100545,
+      "stats": {
+        "hip_convrot_act0": 768,
+        "hip_gemm_hit": 1536,
+        "qkv_cache_hit": 512,
+        "direct_d128_attn_fallback": 96,
+        "attn_base": 96,
+        "direct_d128_attn_hit": 320,
+        "direct_d128_H32_Sq3456_Sk3464": 32,
+        "direct_d128_H32_Sq3420_Sk6890": 32,
+        "direct_d128_H32_Sq3456_Sk10539": 256,
+        "hip_convrot_act1": 256
+      },
+      "latent_err": {
+        "max_abs": 5.91956901550293,
+        "rmse": 0.4968038499355316,
+        "sha256_eq": false
+      },
+      "image_err": {
+        "max_abs": 0.8369466066360474,
+        "rmse": 0.04204564914107323,
+        "sha256_eq": false
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "69f6e15b39b858c5631a8639fc04f7a07e2afe0934abb29cf6f0b4ed2f589147"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "909f3e607baa833e148b80647d7c1a0a310d2200b599f3288d6269e180262907"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_5_hip_full_flash_v3_00001_.png",
+          "file_sha256": "5ff884d2772658dbba01a7984c77be35028bc7baf3c4f35c4dae82c70d1d373b",
+          "pixel_sha256": "c6709e4b1236c716fd0892ac51513315bb7690c99582a5816bef0a717670158f",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "mode": "hip_full_sage_v3",
+      "success": true,
+      "wall": {
+        "denoise": 23.48262948100455,
+        "peak_alloc_mib": 1929.19580078125,
+        "vae": 3.962585457993555
+      },
+      "request_wall_s": 27.876596232003067,
+      "stats": {
+        "hip_convrot_act0": 768,
+        "hip_gemm_hit": 1536,
+        "qkv_cache_hit": 512,
+        "direct_d128_attn_fallback": 96,
+        "attn_base": 96,
+        "direct_d128_attn_hit": 320,
+        "direct_d128_H32_Sq3456_Sk3464": 32,
+        "direct_d128_H32_Sq3420_Sk6890": 32,
+        "direct_d128_H32_Sq3456_Sk10539": 256,
+        "hip_convrot_act1": 256
+      },
+      "latent_err": {
+        "max_abs": 12.053108215332031,
+        "rmse": 0.7476764917373657,
+        "sha256_eq": false
+      },
+      "image_err": {
+        "max_abs": 0.9983724355697632,
+        "rmse": 0.09217844158411026,
+        "sha256_eq": false
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "cd6ef72ffa601d4a4522e2e24832dfa2ce3a0d492d0e7356247aaa2950fc08f6"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "631810ad1203fbd591447681443a8b02c66ca63af02d667f55e81a51bbf176d5"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_6_hip_full_sage_v3_00001_.png",
+          "file_sha256": "90af63c2ef6f8155036c6287debad8ab1a8125c846b3b028963b0e85bd0c06b5",
+          "pixel_sha256": "58901e3d4ea6af7c7b3d3a31d95fb88a425a3348ec33405abf55d91d2872b2dd",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "mode": "base",
+      "success": true,
+      "wall": {
+        "denoise": 48.237844739996945,
+        "peak_alloc_mib": 2822.4951171875,
+        "vae": 3.942621534006321
+      },
+      "request_wall_s": 52.64536456899077,
+      "stats": {
+        "attn_base": 416
+      },
+      "latent_err": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "latent_tensor": {
+        "shape": [
+          1,
+          64,
+          48,
+          72
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b5d46721e8396581f7f4553b32b8770d45f2b6728107375bf74c4a6ba5e76d97"
+      },
+      "image_tensor": {
+        "shape": [
+          1,
+          768,
+          1152,
+          4
+        ],
+        "dtype": "torch.float32",
+        "sha256": "550f87b623962738497f1d10df608021bbd4c906cbf6a227ebbe8bd1686bda1f"
+      },
+      "timing_not_for_speedup": true,
+      "diagnostic_split_control": true,
+      "split_memory_cap_mib": 2560.0,
+      "png_artifacts": [
+        {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/images/qwen_ab_7_base_00001_.png",
+          "file_sha256": "d2c27e545b94fa51e6fc865bf78d80111b3d1a30e76c8f38ff037297ce0963ce",
+          "pixel_sha256": "eb260f32c2dadf7116951e0ae84fdba18e2d331f1eb8c43bdfbe90cf5ae05182",
+          "size": [
+            1152,
+            768
+          ]
+        }
+      ]
+    }
+  ],
+  "split_traces": [
+    {
+      "run_index": 0,
+      "mode": "warm",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 416,
+      "split_attention_calls": 416,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7144523264,
+          "original_free_bytes_max": 9516402176,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3464,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 2,
+          "final_steps": 2,
+          "slice_size": 1728,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6917408256,
+          "original_free_bytes_max": 9289156096,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6973834752,
+          "original_free_bytes_max": 9346270720,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3420,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            6890,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 4,
+          "final_steps": 4,
+          "slice_size": 855,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6749177344,
+          "original_free_bytes_max": 9121646080,
+          "original_hypothetical_steps": [
+            1,
+            2
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6792709632,
+          "original_free_bytes_max": 9165620736,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            10539,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 8,
+          "final_steps": 8,
+          "slice_size": 432,
+          "calls": 256,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6481492992,
+          "original_free_bytes_max": 8942290432,
+          "original_hypothetical_steps": [
+            2,
+            4
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_0_warm.json",
+      "sha256": "5aced1dc5e70e13c4fd5bfb876943493bf1fb2d44bcc18e224aeee8c5c5d6b7d",
+      "records_count": 416,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 1,
+      "mode": "base",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 416,
+      "split_attention_calls": 416,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6647498240,
+          "original_free_bytes_max": 7419250176,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3464,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 2,
+          "final_steps": 2,
+          "slice_size": 1728,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6420383232,
+          "original_free_bytes_max": 7192135168,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6476809728,
+          "original_free_bytes_max": 7248561664,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3420,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            6890,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 4,
+          "final_steps": 4,
+          "slice_size": 855,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6252152320,
+          "original_free_bytes_max": 7023904256,
+          "original_hypothetical_steps": [
+            2
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6295684608,
+          "original_free_bytes_max": 7067436544,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            10539,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 8,
+          "final_steps": 8,
+          "slice_size": 432,
+          "calls": 256,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6073386496,
+          "original_free_bytes_max": 6845138432,
+          "original_hypothetical_steps": [
+            4
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_1_base.json",
+      "sha256": "a8926f500ffea4f8a63dc4a34694ab00a68cf8b29944a7ca3b2d1887881ac015",
+      "records_count": 416,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 2,
+      "mode": "hip_gemm_nocache",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 416,
+      "split_attention_calls": 416,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7446513152,
+          "original_free_bytes_max": 7448610304,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3464,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 2,
+          "final_steps": 2,
+          "slice_size": 1728,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7219398144,
+          "original_free_bytes_max": 7221495296,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7275824640,
+          "original_free_bytes_max": 7277921792,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3420,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            6890,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 4,
+          "final_steps": 4,
+          "slice_size": 855,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7051167232,
+          "original_free_bytes_max": 7053264384,
+          "original_hypothetical_steps": [
+            2
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7094699520,
+          "original_free_bytes_max": 7096796672,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            10539,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 8,
+          "final_steps": 8,
+          "slice_size": 432,
+          "calls": 256,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6638091264,
+          "original_free_bytes_max": 6874498560,
+          "original_hypothetical_steps": [
+            4
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_2_hip_gemm_nocache.json",
+      "sha256": "9ce727322d0b696edd9be487f4801ea1d10e2e53245b2ee0a2b78fa3a4a84b4b",
+      "records_count": 416,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 3,
+      "mode": "hip_gemm",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 416,
+      "split_attention_calls": 416,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7403302912,
+          "original_free_bytes_max": 7403302912,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3464,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 2,
+          "final_steps": 2,
+          "slice_size": 1728,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7176056832,
+          "original_free_bytes_max": 7176056832,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7232614400,
+          "original_free_bytes_max": 7232614400,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3420,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            6890,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 4,
+          "final_steps": 4,
+          "slice_size": 855,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7009136640,
+          "original_free_bytes_max": 7009136640,
+          "original_hypothetical_steps": [
+            2
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7052521472,
+          "original_free_bytes_max": 7052521472,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            10539,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 8,
+          "final_steps": 8,
+          "slice_size": 432,
+          "calls": 256,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6623921664,
+          "original_free_bytes_max": 6828175360,
+          "original_hypothetical_steps": [
+            4
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_3_hip_gemm.json",
+      "sha256": "525ae83b3d09502e01d21b86e5bb40ec8eebb9cbe46932ccca49c938940560e1",
+      "records_count": 416,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 4,
+      "mode": "hip_full",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 96,
+      "split_attention_calls": 96,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7403302912,
+          "original_free_bytes_max": 7403302912,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7232155648,
+          "original_free_bytes_max": 7232155648,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7051505664,
+          "original_free_bytes_max": 7051505664,
+          "original_hypothetical_steps": [
+            1
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_4_hip_full.json",
+      "sha256": "21c4df6b101c9874c4f93eccd391221907da0fc78334ba28012b2b93f7d75c5d",
+      "records_count": 96,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 5,
+      "mode": "hip_full_flash_v3",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 96,
+      "split_attention_calls": 96,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7400763392,
+          "original_free_bytes_max": 7403302912,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7230074880,
+          "original_free_bytes_max": 7230074880,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7049981952,
+          "original_free_bytes_max": 7049981952,
+          "original_hypothetical_steps": [
+            1
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_5_hip_full_flash_v3.json",
+      "sha256": "13e9b929c20f6ffd6e1af2a32991778cdda50015aeb23593f37f0c13d733363a",
+      "records_count": 96,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 6,
+      "mode": "hip_full_sage_v3",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 96,
+      "split_attention_calls": 96,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7343394816,
+          "original_free_bytes_max": 7400763392,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7173263360,
+          "original_free_bytes_max": 7202256896,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6992613376,
+          "original_free_bytes_max": 7006600704,
+          "original_hypothetical_steps": [
+            1
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_6_hip_full_sage_v3.json",
+      "sha256": "92b4ee1918327ebecf1d9df9978bd5aac219df3cd152529e9814a6f9c9fee5e3",
+      "records_count": 96,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    },
+    {
+      "run_index": 7,
+      "mode": "base",
+      "kind": "diagnostic_split_control_not_speed_claim",
+      "timing_not_for_speedup": true,
+      "memory_cap_mib": 2560.0,
+      "memory_cap_bytes": 2684354560,
+      "original_attention_calls": 416,
+      "split_attention_calls": 416,
+      "groups": [
+        {
+          "q_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            8,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 8,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7386605056,
+          "original_free_bytes_max": 7420159488,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3464,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 2,
+          "final_steps": 2,
+          "slice_size": 1728,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7160243712,
+          "original_free_bytes_max": 7193798144,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            6,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            3470,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 6,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7216473600,
+          "original_free_bytes_max": 7250028032,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3420,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            6890,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 4,
+          "final_steps": 4,
+          "slice_size": 855,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6991259136,
+          "original_free_bytes_max": 7024813568,
+          "original_hypothetical_steps": [
+            2
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            193,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            7083,
+            128
+          ],
+          "masked": true,
+          "initial_steps": 1,
+          "final_steps": 1,
+          "slice_size": 193,
+          "calls": 32,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 7035306496,
+          "original_free_bytes_max": 7068860928,
+          "original_hypothetical_steps": [
+            1
+          ]
+        },
+        {
+          "q_head_shape": [
+            32,
+            3456,
+            128
+          ],
+          "k_head_shape": [
+            32,
+            10539,
+            128
+          ],
+          "masked": false,
+          "initial_steps": 8,
+          "final_steps": 8,
+          "slice_size": 432,
+          "calls": 256,
+          "free_bytes_min": 2684354560,
+          "free_bytes_max": 2684354560,
+          "original_free_bytes_min": 6613410816,
+          "original_free_bytes_max": 6846047744,
+          "original_hypothetical_steps": [
+            4
+          ]
+        }
+      ],
+      "source_sha256": {
+        "~/DevSpace/qwen-image-21-rdna2-lab01/runtime/ComfyUI/comfy/ldm/modules/attention.py": "9cafaafaf93ff53e8cbefb5e4a204014019985df2da8c1996bf40f1235fc2960"
+      },
+      "path": "results/v3_qwen_2ref_controlled_accuracy/split_trace_7_base.json",
+      "sha256": "0dced05b98e6ff62c7609e5f1b697a20211c810c7431dcdbe83b6dadd72f4ef0",
+      "records_count": 416,
+      "every_effective_free_equals_cap": true,
+      "oom_cache_clear_count": 0,
+      "oom_step_increase_count": 0,
+      "nonreturned_count": 0,
+      "expected_unmasked_schedule": true
+    }
+  ],
+  "all_exact_gemm_and_final_base_gate_pass": true,
+  "final_base_png_pixels_equal": true,
+  "visual_review": {
+    "reviewer": "root direct view_image inspection",
+    "png_indices": [
+      1,
+      5,
+      6
+    ],
+    "text_readability": "NIGHT LIBRARY / OPEN 21:00 read correctly in all three",
+    "limitation": "Distinct doubled/overlapping left-side faces and ghost contours are visible in base and Flash; Sage changes left-side face/pose and overlap pattern. This is not an artifact-free overall quality pass, and is kept separate from primary 960x640 inspection."
+  }
+}

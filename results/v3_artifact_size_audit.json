@@ -1,0 +1,79 @@
+{
+  "untracked_files": 568,
+  "total_bytes": 185555269,
+  "largest": [
+    {
+      "path": "results/v3_idol_flash_bn128_cache/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_flash_v2_fixed/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_unroll2_cache/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_v2_fixed/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_v2_profile/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_triton_ref_fixed_input/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_upstream_before.json.gz",
+      "bytes": 2954808
+    },
+    {
+      "path": "results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_1_base_00001_.png",
+      "bytes": 1353652
+    },
+    {
+      "path": "results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_4_hip_full_sage_v3_00001_.png",
+      "bytes": 1348569
+    },
+    {
+      "path": "results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_3_hip_full_flash_v3_00001_.png",
+      "bytes": 1345707
+    },
+    {
+      "path": "results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_0_warm_00001_.png",
+      "bytes": 1339004
+    },
+    {
+      "path": "results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_5_base_00001_.png",
+      "bytes": 1339004
+    },
+    {
+      "path": "results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_2_hip_full_00001_.png",
+      "bytes": 1338455
+    },
+    {
+      "path": "results/v3_moss_first_768x1152/images/moss_ab_6_hip_sage_v3_00001_.png",
+      "bytes": 982386
+    },
+    {
+      "path": "results/v3_moss_final_768x1152/images/moss_ab_4_hip_full_00001_.png",
+      "bytes": 978653
+    },
+    {
+      "path": "results/v3_moss_final_768x1152/images/moss_ab_6_hip_full_sage_v3_00001_.png",
+      "bytes": 969424
+    },
+    {
+      "path": "results/v3_moss_final_768x1152/images/moss_ab_7_hip_full_sage_v3_00001_.png",
+      "bytes": 969424
+    },
+    {
+      "path": "results/v3_moss_first_768x1152/images/moss_ab_7_hip_full_flash_v3_00001_.png",
+      "bytes": 968870
+    }
+  ],
+  "cache_files_accidentally_included": []
+}

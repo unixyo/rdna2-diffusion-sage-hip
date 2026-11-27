@@ -1,0 +1,1 @@
+{"out": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/final_build.json", "pass": true, "hip_sources": 4, "kernels": 87, "errors": []}

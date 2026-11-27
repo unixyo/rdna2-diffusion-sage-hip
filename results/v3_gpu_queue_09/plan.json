@@ -1,0 +1,40 @@
+[
+  {
+    "name": "idol_flash_v3_production_50",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_flash_v3",
+      "--steps",
+      "50",
+      "--condition-cache",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "--reference",
+      "results/v3_idol_triton_ref_fixed_input/preview",
+      "--out",
+      "results/v3_idol_flash_v3_final"
+    ]
+  },
+  {
+    "name": "idol_sage_v3_production_50",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_sage_v3",
+      "--steps",
+      "50",
+      "--condition-cache",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "--reference",
+      "results/v3_idol_triton_ref_fixed_input/preview",
+      "--out",
+      "results/v3_idol_sage_v3_final"
+    ]
+  }
+]

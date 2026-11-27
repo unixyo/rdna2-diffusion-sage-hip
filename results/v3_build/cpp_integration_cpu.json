@@ -1,0 +1,40 @@
+{
+  "kind": "CPU_only_compile_and_metadata_no_HIP_initialization",
+  "command": [
+    "g++",
+    "-O3",
+    "-fPIC",
+    "-std=c++17",
+    "-D__HIP_PLATFORM_AMD__",
+    "-DUSE_ROCM",
+    "-D_GLIBCXX_USE_CXX11_ABI=1",
+    "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-isystem",
+    "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+    "-isystem",
+    "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+    "-isystem",
+    "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+    "-c",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+    "-o",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/adopted_cpp_shim.o"
+  ],
+  "source_files_sha256": {
+    "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+    "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+  },
+  "object": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/adopted_cpp_shim.o",
+  "exit_code": 0,
+  "stdout_bytes": 0,
+  "stderr_bytes": 0,
+  "wall_s": 10.217408755008364,
+  "metadata_has_attention_sha": true,
+  "metadata_loaded_extension": false,
+  "cuda_initialized": false,
+  "pass": true
+}

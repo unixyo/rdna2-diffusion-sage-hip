@@ -1,0 +1,29 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "corrected_full_guards",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/test_guards.py"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "corrected_full_guards",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/test_guards.py"
+      ],
+      "started_unix": 1795767347.60554,
+      "wall_s": 3.5916145450028125,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_queue14/00_corrected_full_guards.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_queue14/00_corrected_full_guards.stderr.txt"
+    }
+  ],
+  "passed": true
+}

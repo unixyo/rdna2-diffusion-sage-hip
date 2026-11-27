@@ -1,0 +1,63 @@
+--- a/src/rdna2_diffusion.hip
++++ b/src/rdna2_diffusion.hip
+@@ -440,6 +440,14 @@
+     return x / (1.0f + __expf(-x));
+ }
+ 
++// Approximate-track MOSS SITU. Input halves are [hidden | gate].
++// Keep the original eager stage order; no fast-math reassociation is enabled.
++__device__ __forceinline__ float situ_f(float hidden, float gate) {
++    const float gated = (tanhf(gate * 0.25f) * 4.0f) *
++                        (1.0f / (1.0f + expf(-gate)));
++    return (tanhf(hidden * 0.04f) * 25.0f) * gated;
++}
++
+ template <int ACT_MODE, bool DO_CONVROT>
+ __launch_bounds__(256, 1)
+ __global__ void rdna2_fused_convrot256_quant_prod(
+@@ -456,7 +464,7 @@
+ 
+     const int tid = threadIdx.x;
+     const int n_groups = K >> 8;
+-    const float* x_row = (ACT_MODE == 1)
++    const float* x_row = (ACT_MODE == 1 || ACT_MODE == 3)
+         ? (X + static_cast<size_t>(row) * (2 * K))
+         : (X + static_cast<size_t>(row) * K);
+ 
+@@ -481,6 +489,11 @@
+                     float4 fu = *reinterpret_cast<const float4*>(x_row + K + idx);
+                     v0 = silu_f(fg.x) * fu.x; v1 = silu_f(fg.y) * fu.y;
+                     v2 = silu_f(fg.z) * fu.z; v3 = silu_f(fg.w) * fu.w;
++                } else if constexpr (ACT_MODE == 3) {
++                    float4 fh = *reinterpret_cast<const float4*>(x_row + idx);
++                    float4 fg = *reinterpret_cast<const float4*>(x_row + K + idx);
++                    v0 = situ_f(fh.x, fg.x); v1 = situ_f(fh.y, fg.y);
++                    v2 = situ_f(fh.z, fg.z); v3 = situ_f(fh.w, fg.w);
+                 } else {
+                     float4 f = *reinterpret_cast<const float4*>(x_row + idx);
+                     auto gt = [](float v) {
+@@ -533,6 +546,10 @@
+                 float4 fg = *reinterpret_cast<const float4*>(x_row + idx);
+                 float4 fu = *reinterpret_cast<const float4*>(x_row + K + idx);
+                 f = make_float4(silu_f(fg.x)*fu.x, silu_f(fg.y)*fu.y, silu_f(fg.z)*fu.z, silu_f(fg.w)*fu.w);
++            } else if constexpr (ACT_MODE == 3) {
++                float4 fh = *reinterpret_cast<const float4*>(x_row + idx);
++                float4 fg = *reinterpret_cast<const float4*>(x_row + K + idx);
++                f = make_float4(situ_f(fh.x,fg.x),situ_f(fh.y,fg.y),situ_f(fh.z,fg.z),situ_f(fh.w,fg.w));
+             } else {
+                 float4 raw = *reinterpret_cast<const float4*>(x_row + idx);
+                 auto gt = [](float v) {
+@@ -716,11 +733,13 @@
+         if (act_mode == 0) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<0, true>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
+         else if (act_mode == 1) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<1, true>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
+         else if (act_mode == 2) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<2, true>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
++        else if (act_mode == 3) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<3, true>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
+         else return -2;
+     } else {
+         if (act_mode == 0) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<0, false>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
+         else if (act_mode == 1) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<1, false>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
+         else if (act_mode == 2) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<2, false>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
++        else if (act_mode == 3) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<3, false>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
+         else return -2;
+     }
+     return static_cast<int>(hipGetLastError());

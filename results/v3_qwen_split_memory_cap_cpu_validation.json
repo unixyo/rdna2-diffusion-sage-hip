@@ -1,0 +1,72 @@
+{
+  "pass": true,
+  "gpu_execution": false,
+  "default_answer_identity_preserved": true,
+  "one_original_query_per_query": true,
+  "cap_scoped_to_original_attention_split": true,
+  "tuple_remainder_preserved": true,
+  "exception_and_success_restore": true,
+  "final_oom_step_observation": true,
+  "no_tensor_frame_cycle_with_gc_disabled": true,
+  "CLI_default_off_and_cap_auto_trace": true,
+  "cases": [
+    {
+      "cap": null,
+      "original": 4294967296,
+      "effective": 4294967296,
+      "steps": 4,
+      "slice_size": 864
+    },
+    {
+      "cap": 1073741824,
+      "original": 4294967296,
+      "effective": 1073741824,
+      "steps": 16,
+      "slice_size": 216
+    },
+    {
+      "cap": 1073741824,
+      "original": 536870912,
+      "effective": 536870912,
+      "steps": 32,
+      "slice_size": 108
+    },
+    {
+      "cap": null,
+      "original": [
+        4294967296,
+        3221225472
+      ],
+      "effective": [
+        4294967296,
+        3221225472
+      ],
+      "steps": 4,
+      "slice_size": 864
+    },
+    {
+      "cap": 1073741824,
+      "original": [
+        4294967296,
+        3221225472
+      ],
+      "effective": [
+        1073741824,
+        3221225472
+      ],
+      "steps": 16,
+      "slice_size": 216
+    }
+  ],
+  "invalid_cli": {
+    "0": "bench_qwen_e2e.py: error: --split-memory-cap-mib must be finite and at least one byte",
+    "-1": "bench_qwen_e2e.py: error: --split-memory-cap-mib must be finite and at least one byte",
+    "nan": "bench_qwen_e2e.py: error: --split-memory-cap-mib must be finite and at least one byte",
+    "inf": "bench_qwen_e2e.py: error: --split-memory-cap-mib must be finite and at least one byte",
+    "1e-8": "bench_qwen_e2e.py: error: --split-memory-cap-mib must be finite and at least one byte"
+  },
+  "source_sha256": {
+    "bench/qwen_split_trace.py": "7ec018f5e90a5b0eb42f47fd4fdfbc5967fe885a2ae8b30178c6de21dd93f273",
+    "bench/bench_qwen_e2e.py": "4305c45b61becd5c8a768137c19ac7b265968d2207453be62c4a5e38d2c41b97"
+  }
+}

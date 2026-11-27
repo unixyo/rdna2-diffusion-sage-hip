@@ -1,0 +1,99 @@
+{
+  "input": "results/v3_gemm_final_production.json",
+  "input_sha256": "ade3ac1737be24838a6bc0fc2cd36f131886a3e39096bdc465cb7cea93a4dbc0",
+  "gpu_execution": false,
+  "production_guard_count": 64,
+  "production_guards_pass": true,
+  "focused_shapes": [
+    {
+      "name": "Qwen_proj_2400",
+      "separate_fma": false,
+      "rounds": [
+        {
+          "round": 0,
+          "baseline_ms": 1.2673970460891724,
+          "production_ms": 1.2692179679870605,
+          "speedup": 0.9985653197923315
+        },
+        {
+          "round": 1,
+          "baseline_ms": 1.2696869373321533,
+          "production_ms": 1.316148042678833,
+          "speedup": 0.9646991798490125
+        },
+        {
+          "round": 2,
+          "baseline_ms": 1.3929380178451538,
+          "production_ms": 1.3579169511795044,
+          "speedup": 1.0257902860960897
+        }
+      ],
+      "aggregate_median_speedup": 0.9745256030262955,
+      "tiles": 608,
+      "split_k": false
+    },
+    {
+      "name": "Qwen_down_4964",
+      "separate_fma": false,
+      "rounds": [
+        {
+          "round": 0,
+          "baseline_ms": 8.153101921081543,
+          "production_ms": 8.186471939086914,
+          "speedup": 0.9959237607783099
+        },
+        {
+          "round": 1,
+          "baseline_ms": 8.217262268066406,
+          "production_ms": 8.227742195129395,
+          "speedup": 0.9987262693926905
+        },
+        {
+          "round": 2,
+          "baseline_ms": 8.199820518493652,
+          "production_ms": 7.937692165374756,
+          "speedup": 1.0330232450009003
+        }
+      ],
+      "aggregate_median_speedup": 1.001630565585036,
+      "tiles": 1248,
+      "split_k": false
+    },
+    {
+      "name": "MOSS_down_3493",
+      "separate_fma": true,
+      "rounds": [
+        {
+          "round": 0,
+          "baseline_ms": 2.878864049911499,
+          "production_ms": 2.8883230686187744,
+          "speedup": 0.9967250828655401
+        },
+        {
+          "round": 1,
+          "baseline_ms": 2.899764060974121,
+          "production_ms": 2.951582908630371,
+          "speedup": 0.9824437092704621
+        },
+        {
+          "round": 2,
+          "baseline_ms": 2.877882957458496,
+          "production_ms": 2.788233995437622,
+          "speedup": 1.0321525962912605
+        }
+      ],
+      "aggregate_median_speedup": 1.0013921328192938,
+      "tiles": 672,
+      "split_k": false
+    }
+  ],
+  "findings": [
+    "Each requested shape hits the selected production specialization with FP32/no residual; none is eligible for Split-K because tile count exceeds 260.",
+    "Qwen projection and Qwen down use separate_fma=False; MOSS down uses True, matching the actual model integrations.",
+    "The nine-sample variant batches have round-dependent performance direction, so the aggregate medians alone do not establish a repeatable win.",
+    "Build compiler flags are the same for isolated candidates and production. No launch/epilogue mismatch was found.",
+    "No clock/temperature telemetry was recorded, so drift cannot be assigned a physical cause from these samples."
+  ],
+  "next_measurement": "One 24-block balanced ABBA/BAAB recheck, the same three shapes, baseline vs production, retaining every sample and pre/post bitwise gates.",
+  "production_source_modified": false
+}

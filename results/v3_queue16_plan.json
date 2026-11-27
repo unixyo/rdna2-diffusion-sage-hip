@@ -1,0 +1,13 @@
+[
+  {
+    "name": "idol_sage_rope6_approx_gate",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_idol_fusions/bench_approx.py",
+      "--out",
+      "results/v3_idol_rope6_approx_gate",
+      "--full-model"
+    ]
+  }
+]

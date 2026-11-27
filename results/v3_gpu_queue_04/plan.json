@@ -1,0 +1,31 @@
+[
+  {
+    "name": "selected_idol_cpp_guards",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_attention_schedule/test_selected_idol.py",
+      "--cpp",
+      "--out",
+      "results/v3_idol_selected_guards.json"
+    ]
+  },
+  {
+    "name": "cpp_dispatch",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_cpp_dispatch.py",
+      "--out",
+      "results/v3_cpp_dispatch.json"
+    ]
+  },
+  {
+    "name": "build_provenance",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/summarize_build.py"
+    ]
+  }
+]

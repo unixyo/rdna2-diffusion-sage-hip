@@ -1,0 +1,288 @@
+{
+  "variant": "hip_sage_v2",
+  "steps": 50,
+  "cfg_strength": 3.0,
+  "num_gaussians": 262144,
+  "seed": 42,
+  "wall_total_s": 119.06617848599853,
+  "denoise_s": 99.31506425401312,
+  "preprocess_s": 0.00031320800189860165,
+  "preprocessing_included": false,
+  "timing_not_for_speedup": false,
+  "timing_scope": "prepared_input_replay",
+  "prepared_input_replay": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+  "condition_cache": {
+    "kind": "exact immutable condition subgraph memoization",
+    "counts": {
+      "misses": 2,
+      "hits": 98
+    },
+    "module_hits": {
+      "cond_projection_1": 98,
+      "cond_projection_2": 98,
+      "context_rope_0": 98,
+      "context_refiner_0": 98,
+      "context_rope_1": 98,
+      "context_refiner_1": 98
+    },
+    "module_misses": {
+      "cond_projection_1": 2,
+      "cond_projection_2": 2,
+      "context_rope_0": 2,
+      "context_refiner_0": 2,
+      "context_rope_1": 2,
+      "context_refiner_1": 2
+    },
+    "cold_build_gpu_ms_by_module": {
+      "cond_projection_1": 1.2479559779167175,
+      "cond_projection_2": 0.23211799561977386,
+      "context_rope_0": 1.043237030506134,
+      "context_refiner_0": 14.325708866119385,
+      "context_rope_1": 1.0465959906578064,
+      "context_refiner_1": 14.160429000854492
+    },
+    "cold_build_gpu_ms_total": 32.05604486167431,
+    "peak_entries": 2,
+    "peak_cached_mib": 160.1953125,
+    "capacity": 2,
+    "cleared_at_lifecycle_exit": true,
+    "note": "Cold-build cost is measured; its extrapolation is not an E2E speedup. Input/model in-place changes must use versioned PyTorch operations."
+  },
+  "peak_alloc_mib": 6918.00830078125,
+  "hip_attn_hits": {
+    "n": 2668
+  },
+  "libraries_sha256": {
+    "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+    "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+    "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+    "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+  },
+  "selected_attention_library": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libd64_v2_unroll2.so",
+    "sha256": "0f6d780e38efe393012c34e6a123707b23d2e3fb380efc7ed7ca0f244b5f24f7"
+  },
+  "ply_sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+  "validation": {
+    "ply": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/obj-lunchbox.ply",
+    "bytes": 17826208,
+    "sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+    "gaussians": 262144,
+    "field_names": [
+      "x",
+      "y",
+      "z",
+      "nx",
+      "ny",
+      "nz",
+      "f_dc_0",
+      "f_dc_1",
+      "f_dc_2",
+      "opacity",
+      "scale_0",
+      "scale_1",
+      "scale_2",
+      "rot_0",
+      "rot_1",
+      "rot_2",
+      "rot_3"
+    ],
+    "finite_all": true,
+    "aabb_min": [
+      -0.4796889126300812,
+      -0.39878320693969727,
+      -0.4988257586956024
+    ],
+    "aabb_max": [
+      0.4795916676521301,
+      0.3937630355358124,
+      0.49941492080688477
+    ],
+    "opacity_percentiles": {
+      "p01": 0.009999792743474243,
+      "p05": 0.15464884713292124,
+      "p50": 0.9567985534667969,
+      "p95": 0.999998927116394,
+      "p99": 0.999998927116394
+    },
+    "scale_percentiles": {
+      "p01": 0.000899999460671097,
+      "p50": 0.0009279292135033756,
+      "p95": 0.009388298634439704,
+      "p99": 0.01697526849806299
+    },
+    "quaternion_norm_minmax": [
+      0.9999998211860657,
+      1.0000001192092896
+    ],
+    "rgb_mean": [
+      0.4291105568408966,
+      0.5910048484802246,
+      0.6769731044769287
+    ]
+  },
+  "visual": {
+    "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/preview",
+    "reference": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+    "views": [
+      {
+        "name": "orbit_00_000.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.3712083399295807,
+        "rmse_rgb_255": 1.7553647756576538,
+        "max_rgb_diff_255": 68.0,
+        "pct_channels_gt10": 0.5880965667517007,
+        "candidate_sha256": "41811db48eb6f15628f91841add7f41877a3a2347c36a2f5d2b83f8f7be209a4",
+        "reference_sha256": "9b33bd7483bc2c5e1e5f79757f038213fc3c7e46a40b1660c873f26150c87e2a"
+      },
+      {
+        "name": "orbit_01_045.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.36049604415893555,
+        "rmse_rgb_255": 1.9207745790481567,
+        "max_rgb_diff_255": 152.0,
+        "pct_channels_gt10": 0.7314253826530612,
+        "candidate_sha256": "6abcab46f5fc9b06d07128ad4cbe369350b2893e3018ecbe860385eb99773c00",
+        "reference_sha256": "41cdf8e918d2547232b7dcf832f87e70962b1a5ffa97137f315ed25a8bb1e5f2"
+      },
+      {
+        "name": "orbit_02_090.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4783860743045807,
+        "rmse_rgb_255": 2.362447500228882,
+        "max_rgb_diff_255": 95.0,
+        "pct_channels_gt10": 0.9229179953231293,
+        "candidate_sha256": "28da57c25db8d699133b46368d447e88c9e4f478d256cfaaffab56156d11957d",
+        "reference_sha256": "1866d8ab8e0a88361a0f720fe310c3dfa7c35032272cf1847d5c22e4604c7080"
+      },
+      {
+        "name": "orbit_03_135.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.43872568011283875,
+        "rmse_rgb_255": 2.185537338256836,
+        "max_rgb_diff_255": 121.0,
+        "pct_channels_gt10": 0.8010137648809524,
+        "candidate_sha256": "e4fc832ec9ebf518d4938ca5aaa2271a51e5def04396f55a4b11c94a4b3cc371",
+        "reference_sha256": "db6b1042d9e203eb92b91d35a23dbb0b3152dd0cbbc57f55b252f508c17ddac4"
+      },
+      {
+        "name": "orbit_04_180.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4963395595550537,
+        "rmse_rgb_255": 2.3011953830718994,
+        "max_rgb_diff_255": 143.0,
+        "pct_channels_gt10": 0.9486607142857142,
+        "candidate_sha256": "c622204bbd3058309b9e7d1b1edfca3b8ecf83b4f548f7e0605b54aeb1c4d0ff",
+        "reference_sha256": "09a539d3edb76d2f0a829953d194bb4fd16ca1903fb4d4cfbe1050b031c576a2"
+      },
+      {
+        "name": "orbit_05_225.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4121691584587097,
+        "rmse_rgb_255": 2.0309760570526123,
+        "max_rgb_diff_255": 97.0,
+        "pct_channels_gt10": 0.8242652529761905,
+        "candidate_sha256": "ed27a20397e00c0713fd3c1fd926761f1f17d36e6a23658244d2697302afae0c",
+        "reference_sha256": "620b4d60af32ed107f56a29882763696a6b87a53b4d289f44c5ab2fa73c4bba4"
+      },
+      {
+        "name": "orbit_06_270.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.3972184658050537,
+        "rmse_rgb_255": 1.812874674797058,
+        "max_rgb_diff_255": 93.0,
+        "pct_channels_gt10": 0.6128427933673469,
+        "candidate_sha256": "c1dd5c0ce31caa9186a1d124fb69dc7cda48d9b49a41cc25535ccd764fd5b0e8",
+        "reference_sha256": "aa49c2b8def01719a1cd03de90fa2f831a64ef76fe42ead4ce2d27019ee86a89"
+      },
+      {
+        "name": "orbit_07_315.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.3394052982330322,
+        "rmse_rgb_255": 1.6114370822906494,
+        "max_rgb_diff_255": 119.0,
+        "pct_channels_gt10": 0.4338063350340136,
+        "candidate_sha256": "2274d7d38a76b1403201caf5a6cc3b5551ff8ccf7ed0972546ff13f3c77c70c2",
+        "reference_sha256": "92f56fb95cc279c11ce9de181fc3bd331baaa020aae3d95bf48667aae2a739a3"
+      }
+    ],
+    "mean_rgb_diff_255": 0.41174357756972313,
+    "pct_channels_gt10": 0.7328786006590136,
+    "threshold": 0.45,
+    "passed": true,
+    "input": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/obj-lunchbox_input.png",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+      "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+    },
+    "reference_input": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/obj-lunchbox_input.png",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+      "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+    },
+    "input_pixels_equal": true,
+    "reference_generation": false,
+    "acceptance_applicable": true
+  },
+  "renderer": {
+    "config": {
+      "size": 448,
+      "frames": 8,
+      "yaw_base": 0.0,
+      "pitch": 15.0,
+      "radius": 2.5,
+      "fov": 34.0,
+      "bg": 27,
+      "flip_x180": true
+    },
+    "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+    "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+  },
+  "readonly_upstreams": {
+    "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+    "~/DevSpace/moss-image-rdna2-lab01": true,
+    "~/DevSpace/idol-rdna2-lab01": true
+  }
+}

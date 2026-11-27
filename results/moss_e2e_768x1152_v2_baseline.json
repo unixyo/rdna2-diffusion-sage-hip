@@ -1,0 +1,138 @@
+[
+  {
+    "idx": 0,
+    "mode": "warm",
+    "success": true,
+    "wall": {
+      "denoise": 13.532306363005773,
+      "peak_alloc_mib": 2662.4296875,
+      "vae": 0.3962705040030414
+    },
+    "request_wall_s": 17.371808651005267,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    }
+  },
+  {
+    "idx": 1,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 9.912958097003866,
+      "peak_alloc_mib": 2662.59375,
+      "vae": 0.1595802499941783
+    },
+    "request_wall_s": 10.419866424999782,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    }
+  },
+  {
+    "idx": 2,
+    "mode": "hip_gemm",
+    "success": true,
+    "wall": {
+      "denoise": 7.724566158998641,
+      "peak_alloc_mib": 2713.7744140625,
+      "vae": 0.15822317999845836
+    },
+    "request_wall_s": 8.02835141000105,
+    "stats": {
+      "attn_base": 176,
+      "exact_quant": 672,
+      "hip_gemm_hit": 672
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  },
+  {
+    "idx": 3,
+    "mode": "hip_gemm_ic",
+    "success": true,
+    "wall": {
+      "denoise": 6.0283572729968,
+      "peak_alloc_mib": 615.08984375,
+      "vae": 0.1579645320016425
+    },
+    "request_wall_s": 6.52647214299941,
+    "stats": {
+      "attn_base": 8,
+      "exact_quant": 672,
+      "hip_gemm_hit": 672,
+      "ic_attn_hit": 168
+    },
+    "latent_err": {
+      "max_abs": 6.758868217468262,
+      "rmse": 0.5137547850608826,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.78466796875,
+      "rmse": 0.0859350860118866,
+      "sha256_eq": false
+    }
+  },
+  {
+    "idx": 4,
+    "mode": "hip_full",
+    "success": true,
+    "wall": {
+      "denoise": 5.711596996989101,
+      "peak_alloc_mib": 615.08984375,
+      "vae": 0.15735809599573258
+    },
+    "request_wall_s": 6.02507573699404,
+    "stats": {
+      "attn_base": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "ic_attn_hit": 168,
+      "exact_quant": 168
+    },
+    "latent_err": {
+      "max_abs": 5.634213924407959,
+      "rmse": 0.5466050505638123,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.804931640625,
+      "rmse": 0.09482429921627045,
+      "sha256_eq": false
+    }
+  },
+  {
+    "idx": 5,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 9.802641611997387,
+      "peak_alloc_mib": 2662.59375,
+      "vae": 0.16180314400116913
+    },
+    "request_wall_s": 10.314656682996429,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  }
+]

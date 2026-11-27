@@ -1,0 +1,36 @@
+[
+  {
+    "name": "idol_sage_bm192_micro",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_attention_schedule/bench_interleaved.py",
+      "--only",
+      "d64",
+      "--long-idol",
+      "--candidates",
+      "production_v2,d64_v2_unroll2,d64_v2_sage_bm192",
+      "--extra-build",
+      "experiments/v3_attention_schedule/bm192_build_results.json",
+      "--iters",
+      "9",
+      "--rounds",
+      "3",
+      "--warmup-ms",
+      "1000",
+      "--out",
+      "results/v3_attention_bm192_interleaved.json"
+    ]
+  },
+  {
+    "name": "idol_rope_arithmetic_matrix",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_idol_fusions/bench.py",
+      "--out",
+      "results/v3_idol_rope_gate_matrix",
+      "--full-model"
+    ]
+  }
+]

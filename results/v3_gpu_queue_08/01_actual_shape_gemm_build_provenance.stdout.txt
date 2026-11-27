@@ -1,0 +1,1 @@
+{"out": "results/v3_build/actual_shape_build.json", "pass": true, "hip_sources": 4, "kernels": 87, "errors": []}

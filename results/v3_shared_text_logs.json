@@ -1,0 +1,603 @@
+{
+  "kind": "byte-identical archive of referenced Git-ignored text logs",
+  "gpu_execution": false,
+  "original_logs_unchanged": true,
+  "original_json_png_src_bench_unchanged": true,
+  "copied_log_count": 42,
+  "total_bytes": 1205941,
+  "binaries_copied": 0,
+  "binary_markdown_links_replaced": [],
+  "documents_modified": [
+    {
+      "path": "results/V3_EXPERIMENT_INDEX.md",
+      "before_sha256": "1a30c940110fc6ceca41c6dbcce3e3a51bec55460b6cfca1d7885dd018aeed40",
+      "after_sha256": "ed4bf4a2d87d2c45d725f83e99e709f989285089da2aac73c39d9bbd0a3cf7ea"
+    },
+    {
+      "path": "experiments/v3_attention_io/README.md",
+      "before_sha256": "5892a2617cce4ab8ecf31824fc3850d0c148dce57ebbfa4bb194dd1b9e6d6731",
+      "after_sha256": "a5e894509a91f422ea87eaaba87bb570078460208207960c08dc611841717eb2"
+    },
+    {
+      "path": "experiments/v3_attention_schedule/ATTENTION_SCHEDULE_NOTES.md",
+      "before_sha256": "8e86f8a2cbf51aad005269a5fd38ed2df168783c61e6edf59ab47d15d7f00624",
+      "after_sha256": "6eeb290c250c55824f2e95eeefe6e1b903a15837f0b74797c8b8d5a52a824bb6"
+    },
+    {
+      "path": "experiments/v3_attention_schedule/scale_guard_patch/README.md",
+      "before_sha256": "b098e92b4802fa3932606ead1d2b2ee009bae7ed1c75fda3e5fa6a4395285a30",
+      "after_sha256": "21a1e615a2f519bdad3bfad58f2439c1bcb92b2a8ef030cba7570d365b98ecb7"
+    },
+    {
+      "path": "experiments/v3_gemm_schedule/README.md",
+      "before_sha256": "3c6296db436f0d42ba762de115a3f97d1942a8115ab8ded10fce93c78669f804",
+      "after_sha256": "27d0525891d4391c095b0161c061bd33bbaa8f8cddb037063850723193c53ffa"
+    },
+    {
+      "path": "experiments/v3_idol_fusions/README.md",
+      "before_sha256": "02bf9ce1a68e8afe52a6d6c9456956e76a2febe5ecf4c4721aa3ea8e69a82e8e",
+      "after_sha256": "f0cc74bf75803e335f2aac9a75c8f17ad4b2c40d9d4994d5aabe7d1d8eda7715"
+    },
+    {
+      "path": "experiments/v3_idol_fusions/initial_three_modes/README.md",
+      "before_sha256": "6f5f2a21b5f0fdb4de4a3c0b18017930028eb4d323abc3b3291db162c8a61563",
+      "after_sha256": "71d0e76cfd1820a6117d79468ae8a0ef5d5b1c29117aff4f8f33fe5144e20e54"
+    },
+    {
+      "path": "experiments/v3_situ_prologue/README.md",
+      "before_sha256": "c31977796a1c19f24019c7f201af7622d264d3936fa1d437457f60c2cb70de1b",
+      "after_sha256": "53ea2c8c1170b5c69ef111b997030c2865fee936c9e07ffbc069f9b3050d08f1"
+    }
+  ],
+  "entries": [
+    {
+      "source": "experiments/v3_attention_io/cpp.stderr.log",
+      "archive": "experiments/v3_attention_io/cpp.stderr.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_io/cpp_vec4.stderr.log",
+      "archive": "experiments/v3_attention_io/cpp_vec4.stderr.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_io/cpp_vec8.stderr.log",
+      "archive": "experiments/v3_attention_io/cpp_vec8.stderr.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_io/hip.stderr.log",
+      "archive": "experiments/v3_attention_io/hip.stderr.txt",
+      "bytes": 31529,
+      "source_sha256": "8a25a066f9dcaf24a19570f6929397c19173578f6277b720db0b2308c9defa2d",
+      "archive_sha256": "8a25a066f9dcaf24a19570f6929397c19173578f6277b720db0b2308c9defa2d",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_io/hip_vec4.stderr.log",
+      "archive": "experiments/v3_attention_io/hip_vec4.stderr.txt",
+      "bytes": 32685,
+      "source_sha256": "73c01e9d0939e333136623507638a303efa6e0de71acec60b18d4ba49949f153",
+      "archive_sha256": "73c01e9d0939e333136623507638a303efa6e0de71acec60b18d4ba49949f153",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_io/hip_vec8.stderr.log",
+      "archive": "experiments/v3_attention_io/hip_vec8.stderr.txt",
+      "bytes": 32689,
+      "source_sha256": "164caade5f767c5e536887bc206cd8e737f0d0b931fa07adb5da809964d92555",
+      "archive_sha256": "164caade5f767c5e536887bc206cd8e737f0d0b931fa07adb5da809964d92555",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_amd23_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_amd23_build.txt",
+      "bytes": 5009,
+      "source_sha256": "aff3e749e4f0d4f69760ec9f5d5c9d893f6df6f9183850ae5c9454404eebc69d",
+      "archive_sha256": "aff3e749e4f0d4f69760ec9f5d5c9d893f6df6f9183850ae5c9454404eebc69d",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_bm256_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_bm256_build.txt",
+      "bytes": 5560,
+      "source_sha256": "0d1e14987520b8d57973d567e54fd9c6237adfc6188f7d0f3e5f41a1741d8ef0",
+      "archive_sha256": "0d1e14987520b8d57973d567e54fd9c6237adfc6188f7d0f3e5f41a1741d8ef0",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_bn128_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_bn128_build.txt",
+      "bytes": 5560,
+      "source_sha256": "31ede12eb48340211cf83e318213088e8fd9074aba3a01cde88594a557a91943",
+      "archive_sha256": "31ede12eb48340211cf83e318213088e8fd9074aba3a01cde88594a557a91943",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_lds32_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_lds32_build.txt",
+      "bytes": 5522,
+      "source_sha256": "afe5762870db3706e368aad8db52b222e14ef6d8fbe53ddf30a2a0fdd4e51549",
+      "archive_sha256": "afe5762870db3706e368aad8db52b222e14ef6d8fbe53ddf30a2a0fdd4e51549",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_lds32_u2_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_lds32_u2_build.txt",
+      "bytes": 5603,
+      "source_sha256": "f04d63db877a8ae42c1c03659704632b593e71e3fcb7c04391e4c6294c2eae5b",
+      "archive_sha256": "f04d63db877a8ae42c1c03659704632b593e71e3fcb7c04391e4c6294c2eae5b",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_sage_bm192_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_sage_bm192_build.txt",
+      "bytes": 5700,
+      "source_sha256": "30ae4a89c5eabc344bbc1ee344f3219e84946ef715dc904aa2870211b90f18d7",
+      "archive_sha256": "30ae4a89c5eabc344bbc1ee344f3219e84946ef715dc904aa2870211b90f18d7",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_sage_bm256_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_sage_bm256_build.txt",
+      "bytes": 5700,
+      "source_sha256": "6f004257745e6337e25c1b948fe9ae946994970a308e74bb65b1f70b331064ee",
+      "archive_sha256": "6f004257745e6337e25c1b948fe9ae946994970a308e74bb65b1f70b331064ee",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_sage_bn128_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_sage_bn128_build.txt",
+      "bytes": 5700,
+      "source_sha256": "b1750f183365624fed969c0e844f2dc0f43439d22bbe85d7d8cf3113ef3bb276",
+      "archive_sha256": "b1750f183365624fed969c0e844f2dc0f43439d22bbe85d7d8cf3113ef3bb276",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/d64_v2_unroll2_build.log",
+      "archive": "experiments/v3_attention_schedule/d64_v2_unroll2_build.txt",
+      "bytes": 5576,
+      "source_sha256": "7dbcbbc63af3492d8be9bd0001e53e48aa137713a534a9665f81fb3f9ca84b04",
+      "archive_sha256": "7dbcbbc63af3492d8be9bd0001e53e48aa137713a534a9665f81fb3f9ca84b04",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/v3_bm128_amd23_build.log",
+      "archive": "experiments/v3_attention_schedule/v3_bm128_amd23_build.txt",
+      "bytes": 25609,
+      "source_sha256": "e3d5f5daf9f8c41864cca7d7394f22bb7c295f33aed5088b63395f9f21d0cdb6",
+      "archive_sha256": "e3d5f5daf9f8c41864cca7d7394f22bb7c295f33aed5088b63395f9f21d0cdb6",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/v3_bm128_build.log",
+      "archive": "experiments/v3_attention_schedule/v3_bm128_build.txt",
+      "bytes": 25609,
+      "source_sha256": "1a724824438c468bcae273c0e48a2bb3c0ca0a303c95143b88a9f4a04165829b",
+      "archive_sha256": "1a724824438c468bcae273c0e48a2bb3c0ca0a303c95143b88a9f4a04165829b",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/v3_bm128_nan_guard_build.log",
+      "archive": "experiments/v3_attention_schedule/v3_bm128_nan_guard_build.txt",
+      "bytes": 26869,
+      "source_sha256": "22cf78419d895f248fa2ca0afb4b4470c1bc333cd843f8b5ba322a0ffef9a911",
+      "archive_sha256": "22cf78419d895f248fa2ca0afb4b4470c1bc333cd843f8b5ba322a0ffef9a911",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/v3_flash_plds_build.log",
+      "archive": "experiments/v3_attention_schedule/v3_flash_plds_build.txt",
+      "bytes": 26235,
+      "source_sha256": "956b954fdcd021383f588fc0566e936f80574b263620c4d2ee78f6db4af0414a",
+      "archive_sha256": "956b954fdcd021383f588fc0566e936f80574b263620c4d2ee78f6db4af0414a",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/v3_nan_guard_build.log",
+      "archive": "experiments/v3_attention_schedule/v3_nan_guard_build.txt",
+      "bytes": 26109,
+      "source_sha256": "340b635dbe82ea57585ffb6a5ca0799da7fefc5b872ad4b12b4090ebd6a852f5",
+      "archive_sha256": "340b635dbe82ea57585ffb6a5ca0799da7fefc5b872ad4b12b4090ebd6a852f5",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_attention_schedule/v3_unroll2_build.log",
+      "archive": "experiments/v3_attention_schedule/v3_unroll2_build.txt",
+      "bytes": 25857,
+      "source_sha256": "606a55fe085964bfdf40dd0183028d3fb0201082265503707daeeded2e4166f0",
+      "archive_sha256": "606a55fe085964bfdf40dd0183028d3fb0201082265503707daeeded2e4166f0",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/adopted_dispatch.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/adopted_dispatch.stderr.txt",
+      "bytes": 122841,
+      "source_sha256": "b05a20a7aa5326dacc0915f624220dddd2e864b3cc59b25964412ef172fc1d0e",
+      "archive_sha256": "b05a20a7aa5326dacc0915f624220dddd2e864b3cc59b25964412ef172fc1d0e",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/adopted_dispatch.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/adopted_dispatch.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/baseline.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/baseline.stderr.txt",
+      "bytes": 89473,
+      "source_sha256": "bb0c25cd59350b8f31d8417933c6e5dce5436c862b37a8bf32f078741307f563",
+      "archive_sha256": "bb0c25cd59350b8f31d8417933c6e5dce5436c862b37a8bf32f078741307f563",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/baseline.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/baseline.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/free_unroll2.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/free_unroll2.stderr.txt",
+      "bytes": 91309,
+      "source_sha256": "b05b140234015939e60b6d43c800e175e6eb4ed8ee7f057e37490ac7203b73ac",
+      "archive_sha256": "b05b140234015939e60b6d43c800e175e6eb4ed8ee7f057e37490ac7203b73ac",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/free_unroll2.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/free_unroll2.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/swizzle.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/swizzle.stderr.txt",
+      "bytes": 89014,
+      "source_sha256": "40e02dfd14448f89c33ce124954d331ff1799e18a46cc154dae24b849ffc895e",
+      "archive_sha256": "40e02dfd14448f89c33ce124954d331ff1799e18a46cc154dae24b849ffc895e",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/swizzle.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/swizzle.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/swizzle_unroll2.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/swizzle_unroll2.stderr.txt",
+      "bytes": 92686,
+      "source_sha256": "715bae0b7abdf8ca95fb8267d39f1c011040eb470314ef270acfdc8ca607ea5f",
+      "archive_sha256": "715bae0b7abdf8ca95fb8267d39f1c011040eb470314ef270acfdc8ca607ea5f",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/swizzle_unroll2.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/swizzle_unroll2.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/swizzle_unroll4.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/swizzle_unroll4.stderr.txt",
+      "bytes": 92686,
+      "source_sha256": "67f38c5b49cc957489ff3e6be2585fd63abee23cc04dcca43e88366b87fd08e4",
+      "archive_sha256": "67f38c5b49cc957489ff3e6be2585fd63abee23cc04dcca43e88366b87fd08e4",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/swizzle_unroll4.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/swizzle_unroll4.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/unroll2.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/unroll2.stderr.txt",
+      "bytes": 89014,
+      "source_sha256": "0f26316a73e4a3397df87dfa15019a687eb17acb8bfc6b708f7927e459d08c74",
+      "archive_sha256": "0f26316a73e4a3397df87dfa15019a687eb17acb8bfc6b708f7927e459d08c74",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/unroll2.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/unroll2.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/unroll4.stderr.log",
+      "archive": "experiments/v3_gemm_schedule/unroll4.stderr.txt",
+      "bytes": 89014,
+      "source_sha256": "5ad7c2f46018e3ddd5b549f4222532552505285f24e32827896959897d47fda0",
+      "archive_sha256": "5ad7c2f46018e3ddd5b549f4222532552505285f24e32827896959897d47fda0",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_gemm_schedule/unroll4.stdout.log",
+      "archive": "experiments/v3_gemm_schedule/unroll4.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_idol_fusions/build.stderr.log",
+      "archive": "experiments/v3_idol_fusions/build.stderr.txt",
+      "bytes": 15396,
+      "source_sha256": "c6fc7ce40fa43f38e3f3ce4dfb50569bbf71a5c9f04a50ea96adfd6e74d96893",
+      "archive_sha256": "c6fc7ce40fa43f38e3f3ce4dfb50569bbf71a5c9f04a50ea96adfd6e74d96893",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_idol_fusions/initial_three_modes/build.stderr.log",
+      "archive": "experiments/v3_idol_fusions/initial_three_modes/build.stderr.txt",
+      "bytes": 5172,
+      "source_sha256": "9205b982af06d4cf76a326aed3056fd2c823076396e804059fbeeafee72c2243",
+      "archive_sha256": "9205b982af06d4cf76a326aed3056fd2c823076396e804059fbeeafee72c2243",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "experiments/v3_situ_prologue/build.log",
+      "archive": "experiments/v3_situ_prologue/build.txt",
+      "bytes": 125221,
+      "source_sha256": "34bbc76adba079fc923a0e779a96eec2a3e965ccdb4a7923dd026cb97515ad2a",
+      "archive_sha256": "34bbc76adba079fc923a0e779a96eec2a3e965ccdb4a7923dd026cb97515ad2a",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "experiments/v3_situ_prologue/README.md",
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "results/v3_attention_io_failure_001.stderr.log",
+      "archive": "results/v3_attention_io_failure_001.stderr.txt",
+      "bytes": 994,
+      "source_sha256": "3c503343a6215b65b8dd2baa1860306a1abbcab4ba1df0960b0941155786631c",
+      "archive_sha256": "3c503343a6215b65b8dd2baa1860306a1abbcab4ba1df0960b0941155786631c",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "source": "results/v3_attention_io_failure_001.stdout.log",
+      "archive": "results/v3_attention_io_failure_001.stdout.txt",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true,
+      "source_git_ignored": true,
+      "archive_git_ignored": false,
+      "referenced_by": [
+        "results/V3_EXPERIMENT_INDEX.md"
+      ]
+    }
+  ],
+  "remaining_ignored_local_markdown_links": [],
+  "missing_local_markdown_links": []
+}

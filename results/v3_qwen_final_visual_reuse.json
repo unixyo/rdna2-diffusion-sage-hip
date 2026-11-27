@@ -1,0 +1,86 @@
+{
+  "case": "Qwen 960x640",
+  "comparison": "Initial visually inspected PNG pixels vs final schedule/GEMM run PNG pixels; file-container metadata is excluded.",
+  "rows": [
+    {
+      "mode": "base",
+      "initial": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_1_base_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386"
+      },
+      "final": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_1_base_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386"
+      },
+      "equal_rgb_pixels": true
+    },
+    {
+      "mode": "hip_full",
+      "initial": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_4_hip_full_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "abe503e6d1b1ebc7b6866eb0a89dba62dbd3892c88e138790694279cf4e9e90e"
+      },
+      "final": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_4_hip_full_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "abe503e6d1b1ebc7b6866eb0a89dba62dbd3892c88e138790694279cf4e9e90e"
+      },
+      "equal_rgb_pixels": true
+    },
+    {
+      "mode": "hip_full_flash_v3",
+      "initial": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_7_hip_full_flash_v3_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "99ba4e8ad22f460b802c4d898904d74736fd3f8110e70c5cebc3875e3db5745a"
+      },
+      "final": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_5_hip_full_flash_v3_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "99ba4e8ad22f460b802c4d898904d74736fd3f8110e70c5cebc3875e3db5745a"
+      },
+      "equal_rgb_pixels": true
+    },
+    {
+      "mode": "hip_full_sage_v3",
+      "initial": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_8_hip_full_sage_v3_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "51aa9fd8925e75a7c6267dc4ffad487d85d8e6d9b2efbbf9b4be410b5b28ff1b"
+      },
+      "final": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_6_hip_full_sage_v3_00001_.png",
+        "size": [
+          960,
+          640
+        ],
+        "rgb_pixels_sha256": "51aa9fd8925e75a7c6267dc4ffad487d85d8e6d9b2efbbf9b4be410b5b28ff1b"
+      },
+      "equal_rgb_pixels": true
+    }
+  ]
+}

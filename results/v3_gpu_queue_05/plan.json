@@ -1,0 +1,89 @@
+[
+  {
+    "name": "qwen_final_960",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_qwen_e2e.py",
+      "--out",
+      "results/v3_qwen_final_960x640",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+    ]
+  },
+  {
+    "name": "moss_final_512",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_final_512",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+    ]
+  },
+  {
+    "name": "moss_final_768x1152",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_final_768x1152",
+      "--workflow",
+      "sft_fast4_int8_768x1152.json",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+    ]
+  },
+  {
+    "name": "qwen_final_1152_2ref_text",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_qwen_e2e.py",
+      "--out",
+      "results/v3_qwen_final_1152x768_2ref_text",
+      "--modes",
+      "warm,base,hip_full,hip_full_flash_v3,hip_full_sage_v3,base",
+      "--resolution",
+      "944",
+      "--reference-image",
+      "reference_01.png",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/inputs/reference_02.png",
+      "--prompt-file",
+      "bench/prompts/qwen_two_ref_text.txt",
+      "--negative-prompt",
+      "low quality, blurry, deformed hands, extra fingers, watermark"
+    ]
+  },
+  {
+    "name": "qwen_profile_selected",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_qwen_e2e.py",
+      "--out",
+      "results/v3_qwen_profile",
+      "--profile",
+      "--modes",
+      "warm,base,hip_full_sage_v3"
+    ]
+  },
+  {
+    "name": "moss_profile_selected",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_profile",
+      "--workflow",
+      "sft_fast4_int8_768x1152.json",
+      "--profile",
+      "--modes",
+      "warm,base,hip_full_sage_v3"
+    ]
+  }
+]

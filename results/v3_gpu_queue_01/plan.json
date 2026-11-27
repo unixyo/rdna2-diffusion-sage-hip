@@ -1,0 +1,85 @@
+[
+  {
+    "name": "attention_d64_interleaved",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_attention_schedule/bench_interleaved.py",
+      "--only",
+      "d64",
+      "--long-idol",
+      "--candidates",
+      "production_v2,d64_v2_unroll2,d64_v2_bn128,d64_v2_amd23,d64_v2_sage_bn128",
+      "--extra-build",
+      "experiments/v3_attention_schedule/extra_build_results.json",
+      "--out",
+      "results/v3_attention_interleaved_d64.json",
+      "--extra-build",
+      "experiments/v3_attention_schedule/next_build_results.json"
+    ]
+  },
+  {
+    "name": "attention_d128_interleaved",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_attention_schedule/bench_interleaved.py",
+      "--only",
+      "d128",
+      "--candidates",
+      "production_v3,v3_bm128,v3_bm128_amd23,v3_unroll2,v3_flash_plds",
+      "--extra-build",
+      "experiments/v3_attention_schedule/extra_build_results.json",
+      "--out",
+      "results/v3_attention_interleaved_d128.json",
+      "--extra-build",
+      "experiments/v3_attention_schedule/next_build_results.json"
+    ]
+  },
+  {
+    "name": "io_vec4",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_attention_io/test_bench.py",
+      "--variant",
+      "vec4"
+    ]
+  },
+  {
+    "name": "io_vec8",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_attention_io/test_bench.py",
+      "--variant",
+      "vec8"
+    ]
+  },
+  {
+    "name": "moss_first_512",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_first_512",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_flash_v3,hip_sage_v3,hip_full_flash_v3,hip_full_sage_v3,base"
+    ]
+  },
+  {
+    "name": "moss_first_768x1152",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_first_768x1152",
+      "--workflow",
+      "sft_fast4_int8_768x1152.json",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_flash_v3,hip_sage_v3,hip_full_flash_v3,hip_full_sage_v3,base"
+    ]
+  }
+]

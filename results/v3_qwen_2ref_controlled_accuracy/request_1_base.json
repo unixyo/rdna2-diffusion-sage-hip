@@ -1,0 +1,123 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_01_eb1a980e3698.png"
+    }
+  },
+  "3": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Create a clean, detailed anime illustration in the style of reference image 1. The two women from reference image 1 sit together at a small table in a warmly lit night library. Use the dark violet, silver and soft lavender color accents of reference image 2 for a pudding cup and small accessories. Preserve the two women's identities and clothing from image 1. Keep the composition spacious and the faces sharp. On the wall above them, place one large rectangular cream bookstore sign with a dark border. Print exactly two centered lines of large, clean, bold black lettering on the sign: first line \"NIGHT LIBRARY\", second line \"OPEN 21:00\". Every letter and digit must be complete, correctly spelled, evenly spaced and easy to read. The sign faces the viewer straight on. No other lettering, watermark or logo. Warm amber lighting, crisp linework, detailed fabric, gentle expressions.\n",
+      "negative_prompt": "low quality, blurry, deformed hands, extra fingers, watermark",
+      "vae": [
+        "6",
+        0
+      ],
+      "resolution": 944,
+      "images.image_1": [
+        "11",
+        0
+      ],
+      "images.image_2": [
+        "1002",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "cpu",
+      "dtype": "default"
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261106,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "12",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "3",
+        1
+      ],
+      "latent_image": [
+        "3",
+        2
+      ]
+    }
+  },
+  "9": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "qwen_ab_1_base",
+      "images": [
+        "9",
+        0
+      ]
+    }
+  },
+  "1002": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_02_ea0beab7502f.png"
+    }
+  }
+}

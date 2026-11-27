@@ -1,0 +1,20 @@
+[
+  {
+    "name": "rdna2_attention_v3",
+    "source_sha256": "4be60340e738ca40ddded8dc79d5ba752b0f0f7c516eade503d57ca768871307",
+    "library_sha256": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+    "returncode": 0,
+    "kernels": 14,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_attention_v3_build.log"
+  },
+  {
+    "name": "rdna2_idol_attention_v3",
+    "source_sha256": "7ae284863be55578dac22957f90b5714adb4e8c55264ce5bb9cea47f31bf95b5",
+    "library_sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+    "returncode": 0,
+    "kernels": 3,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_idol_attention_v3_build.log"
+  }
+]

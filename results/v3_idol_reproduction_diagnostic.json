@@ -1,0 +1,465 @@
+{
+  "hashes": {
+    "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_sage_flash_d64_v2.so": "055ccbf8b3eeb22508596b10402aad851de58c8d356769f6a9b630cc129713c3",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360",
+    "~/DevSpace/forgem/rdna2-hip-kernels/rdna2_sage_flash_d64_v2.hip": "7428f441206d8e2d70406f3738d14ef709a0dbd2806f7f06fdda91c6b6ed164d",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip": "7428f441206d8e2d70406f3738d14ef709a0dbd2806f7f06fdda91c6b6ed164d",
+    "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_hip_sage_v2/obj-lunchbox.ply": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/obj-lunchbox.ply": "9469b70a196c5c057e0d904eef088b4aa8f049b44924a648659d9b889cb35770",
+    "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_hip_sage_v2/obj-lunchbox_input.png": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/obj-lunchbox_input.png": "3f032709bbc1093eef3e6a4afa1c79ac56ab84a483bea95a664742d93fb53cc9"
+  },
+  "ply_per_field": {
+    "x": {
+      "max_abs": 0.8397243320941925,
+      "rmse": 0.06678282862773485,
+      "eq": false
+    },
+    "y": {
+      "max_abs": 0.4133789539337158,
+      "rmse": 0.04612015454083372,
+      "eq": false
+    },
+    "z": {
+      "max_abs": 0.6817426085472107,
+      "rmse": 0.06424177670367964,
+      "eq": false
+    },
+    "nx": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "eq": true
+    },
+    "ny": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "eq": true
+    },
+    "nz": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "eq": true
+    },
+    "f_dc_0": {
+      "max_abs": 7.677491664886475,
+      "rmse": 0.7016457800902908,
+      "eq": false
+    },
+    "f_dc_1": {
+      "max_abs": 6.094116926193237,
+      "rmse": 0.650665929458338,
+      "eq": false
+    },
+    "f_dc_2": {
+      "max_abs": 4.065457344055176,
+      "rmse": 0.6403018935390044,
+      "eq": false
+    },
+    "opacity": {
+      "max_abs": 27.61782741546631,
+      "rmse": 4.6846317784263825,
+      "eq": false
+    },
+    "scale_0": {
+      "max_abs": 4.429811477661133,
+      "rmse": 0.6826712552948635,
+      "eq": false
+    },
+    "scale_1": {
+      "max_abs": 5.57911229133606,
+      "rmse": 0.6729247935114662,
+      "eq": false
+    },
+    "scale_2": {
+      "max_abs": 5.505442023277283,
+      "rmse": 0.6544832466646398,
+      "eq": false
+    },
+    "rot_0": {
+      "max_abs": 1.655703842639923,
+      "rmse": 0.25593311224855164,
+      "eq": false
+    },
+    "rot_1": {
+      "max_abs": 1.8801316022872925,
+      "rmse": 0.2674567693409502,
+      "eq": false
+    },
+    "rot_2": {
+      "max_abs": 1.9380671977996826,
+      "rmse": 0.3182023420081978,
+      "eq": false
+    },
+    "rot_3": {
+      "max_abs": 1.9199527502059937,
+      "rmse": 0.307118084802162,
+      "eq": false
+    }
+  },
+  "old_saved_views_vs_old_reference": {
+    "candidate": "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_hip_sage_v2/preview",
+    "reference": "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_ref_triton/preview",
+    "views": [
+      {
+        "name": "orbit_00_000.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.3712083399295807,
+        "rmse_rgb_255": 1.7553647756576538,
+        "max_rgb_diff_255": 68.0,
+        "pct_channels_gt10": 0.5880965667517007,
+        "candidate_sha256": "41811db48eb6f15628f91841add7f41877a3a2347c36a2f5d2b83f8f7be209a4",
+        "reference_sha256": "9b33bd7483bc2c5e1e5f79757f038213fc3c7e46a40b1660c873f26150c87e2a"
+      },
+      {
+        "name": "orbit_01_045.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.36049604415893555,
+        "rmse_rgb_255": 1.9207745790481567,
+        "max_rgb_diff_255": 152.0,
+        "pct_channels_gt10": 0.7314253826530612,
+        "candidate_sha256": "6abcab46f5fc9b06d07128ad4cbe369350b2893e3018ecbe860385eb99773c00",
+        "reference_sha256": "41cdf8e918d2547232b7dcf832f87e70962b1a5ffa97137f315ed25a8bb1e5f2"
+      },
+      {
+        "name": "orbit_02_090.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4783860743045807,
+        "rmse_rgb_255": 2.362447500228882,
+        "max_rgb_diff_255": 95.0,
+        "pct_channels_gt10": 0.9229179953231293,
+        "candidate_sha256": "28da57c25db8d699133b46368d447e88c9e4f478d256cfaaffab56156d11957d",
+        "reference_sha256": "1866d8ab8e0a88361a0f720fe310c3dfa7c35032272cf1847d5c22e4604c7080"
+      },
+      {
+        "name": "orbit_03_135.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.43872568011283875,
+        "rmse_rgb_255": 2.185537338256836,
+        "max_rgb_diff_255": 121.0,
+        "pct_channels_gt10": 0.8010137648809524,
+        "candidate_sha256": "e4fc832ec9ebf518d4938ca5aaa2271a51e5def04396f55a4b11c94a4b3cc371",
+        "reference_sha256": "db6b1042d9e203eb92b91d35a23dbb0b3152dd0cbbc57f55b252f508c17ddac4"
+      },
+      {
+        "name": "orbit_04_180.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4963395595550537,
+        "rmse_rgb_255": 2.3011953830718994,
+        "max_rgb_diff_255": 143.0,
+        "pct_channels_gt10": 0.9486607142857142,
+        "candidate_sha256": "c622204bbd3058309b9e7d1b1edfca3b8ecf83b4f548f7e0605b54aeb1c4d0ff",
+        "reference_sha256": "09a539d3edb76d2f0a829953d194bb4fd16ca1903fb4d4cfbe1050b031c576a2"
+      },
+      {
+        "name": "orbit_05_225.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4121691584587097,
+        "rmse_rgb_255": 2.0309760570526123,
+        "max_rgb_diff_255": 97.0,
+        "pct_channels_gt10": 0.8242652529761905,
+        "candidate_sha256": "ed27a20397e00c0713fd3c1fd926761f1f17d36e6a23658244d2697302afae0c",
+        "reference_sha256": "620b4d60af32ed107f56a29882763696a6b87a53b4d289f44c5ab2fa73c4bba4"
+      },
+      {
+        "name": "orbit_06_270.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.3972184658050537,
+        "rmse_rgb_255": 1.812874674797058,
+        "max_rgb_diff_255": 93.0,
+        "pct_channels_gt10": 0.6128427933673469,
+        "candidate_sha256": "c1dd5c0ce31caa9186a1d124fb69dc7cda48d9b49a41cc25535ccd764fd5b0e8",
+        "reference_sha256": "aa49c2b8def01719a1cd03de90fa2f831a64ef76fe42ead4ce2d27019ee86a89"
+      },
+      {
+        "name": "orbit_07_315.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.3394052982330322,
+        "rmse_rgb_255": 1.6114370822906494,
+        "max_rgb_diff_255": 119.0,
+        "pct_channels_gt10": 0.4338063350340136,
+        "candidate_sha256": "2274d7d38a76b1403201caf5a6cc3b5551ff8ccf7ed0972546ff13f3c77c70c2",
+        "reference_sha256": "92f56fb95cc279c11ce9de181fc3bd331baaa020aae3d95bf48667aae2a739a3"
+      }
+    ],
+    "mean_rgb_diff_255": 0.41174357756972313,
+    "pct_channels_gt10": 0.7328786006590136,
+    "threshold": 0.45,
+    "passed": true
+  },
+  "current_original_448_views_vs_old_reference": {
+    "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/preview",
+    "reference": "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_ref_triton/preview",
+    "views": [
+      {
+        "name": "orbit_00_000.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.6322179436683655,
+        "rmse_rgb_255": 3.350682497024536,
+        "max_rgb_diff_255": 123.0,
+        "pct_channels_gt10": 1.4694940476190477,
+        "candidate_sha256": "8e091d048bc9d126216b33ad22a32666363dcdbaaa85c97c9496c79bfe208702",
+        "reference_sha256": "9b33bd7483bc2c5e1e5f79757f038213fc3c7e46a40b1660c873f26150c87e2a"
+      },
+      {
+        "name": "orbit_01_045.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7703566551208496,
+        "rmse_rgb_255": 4.636459827423096,
+        "max_rgb_diff_255": 158.0,
+        "pct_channels_gt10": 2.071375425170068,
+        "candidate_sha256": "ccee27e89beea32f220f3eae33094dfd93f5cb6cd6b131484f9f3b0628c58139",
+        "reference_sha256": "41cdf8e918d2547232b7dcf832f87e70962b1a5ffa97137f315ed25a8bb1e5f2"
+      },
+      {
+        "name": "orbit_02_090.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7125584483146667,
+        "rmse_rgb_255": 3.568364143371582,
+        "max_rgb_diff_255": 101.0,
+        "pct_channels_gt10": 1.8225845025510203,
+        "candidate_sha256": "5f2673543aeac04763f7a78c40645e7cda21a6514d738d1631a7e909c1ff5dcb",
+        "reference_sha256": "1866d8ab8e0a88361a0f720fe310c3dfa7c35032272cf1847d5c22e4604c7080"
+      },
+      {
+        "name": "orbit_03_135.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.556564211845398,
+        "rmse_rgb_255": 2.8484935760498047,
+        "max_rgb_diff_255": 120.0,
+        "pct_channels_gt10": 1.2497674851190477,
+        "candidate_sha256": "86fcf2f954d25773b1f68f1fa797f97038da2a09d603c759adf49a3267385614",
+        "reference_sha256": "db6b1042d9e203eb92b91d35a23dbb0b3152dd0cbbc57f55b252f508c17ddac4"
+      },
+      {
+        "name": "orbit_04_180.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7621837854385376,
+        "rmse_rgb_255": 3.931413412094116,
+        "max_rgb_diff_255": 117.0,
+        "pct_channels_gt10": 1.9346898915816326,
+        "candidate_sha256": "10fe61da808cbc141396393b2fd68e868a4a94fc076e47ab74f14ed505c4746b",
+        "reference_sha256": "09a539d3edb76d2f0a829953d194bb4fd16ca1903fb4d4cfbe1050b031c576a2"
+      },
+      {
+        "name": "orbit_05_225.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7336841225624084,
+        "rmse_rgb_255": 4.315421104431152,
+        "max_rgb_diff_255": 143.0,
+        "pct_channels_gt10": 2.017730920493197,
+        "candidate_sha256": "83103589c49b63f0ff50d12613c91f76bd80d3c08ad04230061462a9c920ca01",
+        "reference_sha256": "620b4d60af32ed107f56a29882763696a6b87a53b4d289f44c5ab2fa73c4bba4"
+      },
+      {
+        "name": "orbit_06_270.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.6019195914268494,
+        "rmse_rgb_255": 3.0986905097961426,
+        "max_rgb_diff_255": 109.0,
+        "pct_channels_gt10": 1.3444342580782314,
+        "candidate_sha256": "851790606b95776df6af271988fe8d1d1b932d38df3f77b994fee03f5aeafa70",
+        "reference_sha256": "aa49c2b8def01719a1cd03de90fa2f831a64ef76fe42ead4ce2d27019ee86a89"
+      },
+      {
+        "name": "orbit_07_315.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.44498199224472046,
+        "rmse_rgb_255": 2.1512765884399414,
+        "max_rgb_diff_255": 81.0,
+        "pct_channels_gt10": 0.7065130739795918,
+        "candidate_sha256": "8c23a4f7256d64d765ec3aa3ba4e350ac8a2cd6405b446dcf010db556f25c056",
+        "reference_sha256": "92f56fb95cc279c11ce9de181fc3bd331baaa020aae3d95bf48667aae2a739a3"
+      }
+    ],
+    "mean_rgb_diff_255": 0.6518083438277245,
+    "pct_channels_gt10": 1.5770737005739794,
+    "threshold": 0.45,
+    "passed": false
+  },
+  "old_vs_current_saved_views": {
+    "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/preview",
+    "reference": "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_hip_sage_v2/preview",
+    "views": [
+      {
+        "name": "orbit_00_000.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.6158804297447205,
+        "rmse_rgb_255": 3.3174688816070557,
+        "max_rgb_diff_255": 119.0,
+        "pct_channels_gt10": 1.420001594387755,
+        "candidate_sha256": "8e091d048bc9d126216b33ad22a32666363dcdbaaa85c97c9496c79bfe208702",
+        "reference_sha256": "41811db48eb6f15628f91841add7f41877a3a2347c36a2f5d2b83f8f7be209a4"
+      },
+      {
+        "name": "orbit_01_045.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7326045632362366,
+        "rmse_rgb_255": 4.393929958343506,
+        "max_rgb_diff_255": 149.0,
+        "pct_channels_gt10": 1.9664115646258504,
+        "candidate_sha256": "ccee27e89beea32f220f3eae33094dfd93f5cb6cd6b131484f9f3b0628c58139",
+        "reference_sha256": "6abcab46f5fc9b06d07128ad4cbe369350b2893e3018ecbe860385eb99773c00"
+      },
+      {
+        "name": "orbit_02_090.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.680099368095398,
+        "rmse_rgb_255": 3.3934054374694824,
+        "max_rgb_diff_255": 126.0,
+        "pct_channels_gt10": 1.714132918792517,
+        "candidate_sha256": "5f2673543aeac04763f7a78c40645e7cda21a6514d738d1631a7e909c1ff5dcb",
+        "reference_sha256": "28da57c25db8d699133b46368d447e88c9e4f478d256cfaaffab56156d11957d"
+      },
+      {
+        "name": "orbit_03_135.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.5447757244110107,
+        "rmse_rgb_255": 2.837491750717163,
+        "max_rgb_diff_255": 136.0,
+        "pct_channels_gt10": 1.1648995535714286,
+        "candidate_sha256": "86fcf2f954d25773b1f68f1fa797f97038da2a09d603c759adf49a3267385614",
+        "reference_sha256": "e4fc832ec9ebf518d4938ca5aaa2271a51e5def04396f55a4b11c94a4b3cc371"
+      },
+      {
+        "name": "orbit_04_180.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7607421875,
+        "rmse_rgb_255": 3.819711923599243,
+        "max_rgb_diff_255": 117.0,
+        "pct_channels_gt10": 1.863274606717687,
+        "candidate_sha256": "10fe61da808cbc141396393b2fd68e868a4a94fc076e47ab74f14ed505c4746b",
+        "reference_sha256": "c622204bbd3058309b9e7d1b1edfca3b8ecf83b4f548f7e0605b54aeb1c4d0ff"
+      },
+      {
+        "name": "orbit_05_225.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.7633629441261292,
+        "rmse_rgb_255": 4.2890520095825195,
+        "max_rgb_diff_255": 134.0,
+        "pct_channels_gt10": 2.0281940901360542,
+        "candidate_sha256": "83103589c49b63f0ff50d12613c91f76bd80d3c08ad04230061462a9c920ca01",
+        "reference_sha256": "ed27a20397e00c0713fd3c1fd926761f1f17d36e6a23658244d2697302afae0c"
+      },
+      {
+        "name": "orbit_06_270.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.6194478869438171,
+        "rmse_rgb_255": 3.178529977798462,
+        "max_rgb_diff_255": 95.0,
+        "pct_channels_gt10": 1.3803079825680271,
+        "candidate_sha256": "851790606b95776df6af271988fe8d1d1b932d38df3f77b994fee03f5aeafa70",
+        "reference_sha256": "c1dd5c0ce31caa9186a1d124fb69dc7cda48d9b49a41cc25535ccd764fd5b0e8"
+      },
+      {
+        "name": "orbit_07_315.png",
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "mean_rgb_diff_255": 0.4284800887107849,
+        "rmse_rgb_255": 2.050642967224121,
+        "max_rgb_diff_255": 79.0,
+        "pct_channels_gt10": 0.7010323660714286,
+        "candidate_sha256": "8c23a4f7256d64d765ec3aa3ba4e350ac8a2cd6405b446dcf010db556f25c056",
+        "reference_sha256": "2274d7d38a76b1403201caf5a6cc3b5551ff8ccf7ed0972546ff13f3c77c70c2"
+      }
+    ],
+    "mean_rgb_diff_255": 0.6431741490960121,
+    "pct_channels_gt10": 1.5297818346088436,
+    "threshold": null,
+    "passed": null
+  }
+}

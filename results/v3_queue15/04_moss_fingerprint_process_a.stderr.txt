@@ -1,0 +1,108 @@
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[32m[INFO][0m Setting base directory to: ~/DevSpace/moss-image-rdna2-lab01
+[32m[INFO][0m Setting models directory to: ~/DevSpace/moss-image-rdna2-lab01/models
+[32m[INFO][0m Setting output directory to: ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/images
+[32m[INFO][0m Setting input directory to: ~/DevSpace/moss-image-rdna2-lab01/input
+[32m[INFO][0m Setting user directory to: ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/user
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple_dtype', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'stochastic_rounding_fp8']}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 16368 MB, total RAM 62136 MB
+[32m[INFO][0m pytorch version: 2.12.0+rocm10.2.0a20261011
+[32m[INFO][0m AMD arch: gfx1030
+[32m[INFO][0m ROCm version: (7, 17)
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 AMD Radeon RX 6900 XT : native
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 55922.0
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: AMD Radeon RX 6900 XT (VRAM: 16368 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]
+[32m[INFO][0m ComfyUI version: 0.43.1
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-kitchen version: 0.2.40
+[32m[INFO][0m Setting temp directory to: ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/temp/temp
+[32m[INFO][0m comfyui-frontend-package version: 1.57.4
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.98
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.15
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-kitchen version: 0.2.40
+[32m[INFO][0m [Prompt Server] web root: ~/DevSpace/moss-image-rdna2-lab01/.venv-moss/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[1m[33m[WARNING][0m MOSS_RDNA2_INT8_PATCH active on gfx1030: gfx1030 INT32 GEMM, layout=fused (FP32 input/output only, Triton INT8 GEMM + FP32 dequant fused kernel over view)
+[1m[33m[WARNING][0m MOSS_RDNA2_ATTENTION=auto
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.0 seconds: ~/DevSpace/moss-image-rdna2-lab01/custom_nodes/ComfyUI-MOSS-Image-Ostris-Edit
+[32m[INFO][0m    0.0 seconds: ~/DevSpace/moss-image-rdna2-lab01/custom_nodes/MOSS_RDNA2_INT8
+[32m[INFO][0m 
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:8463
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['~/DevSpace/moss-image-rdna2-lab01/models/vae/flux2-vae_small.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Using MixedPrecisionOps for text encoder
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['~/DevSpace/moss-image-rdna2-lab01/models/text_encoders/qwen3.5_9b_int8_convrot.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load MOSSImageTEModel_
+[32m[INFO][0m Model MOSSImageTEModel_ prepared for dynamic VRAM loading. 9295MB Staged. 0 patches attached. Force pre-loaded 222 weights: 822 KB.
+MIOpen: Warning [OpenRuntimeLibraryForDevice] CK grouped conv library not found for device gfx1030: libMIOpenCKGroupedConv_gfx1030.so: cannot open shared object file: No such file or directory
+[32m[INFO][0m Model MOSSImageTEModel_ prepared for dynamic VRAM loading. 9295MB Staged. 0 patches attached. Force pre-loaded 222 weights: 822 KB.
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Detected mixed precision quantization
+[32m[INFO][0m Using mixed precision operations
+[32m[INFO][0m Native ops: convrot_w4a4, w6a8_int8, int8_tensorwise, asym_w4a8_int8 , emulated ops: mxfp8, float8_e4m3fn, nvfp4, float8_e5m2
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.float32
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['~/DevSpace/moss-image-rdna2-lab01/models/diffusion_models/moss_image_sft_int8_convrot.safetensors']
+[32m[INFO][0m Requested to load MOSSImage
+[32m[INFO][0m Model MOSSImage prepared for dynamic VRAM loading. 5783MB Staged. 168 patches attached. Force pre-loaded 177 weights: 559 KB.
+  0%|          | 0/4 [00:00<?, ?it/s]  0%|          | 0/4 [00:00<?, ?it/s,   Model Initializing ...  ]In file included from ~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/temp/tmp6a287t2b/hip_utils.c:5:
+~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h:11,
+                 from ~/DevSpace/moss-image-rdna2-lab01/.venv-moss/lib/python3.12/site-packages/triton/backends/amd/include/hip/hip_runtime.h:48,
+                 from ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/temp/tmp6a287t2b/hip_utils.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+  0%|          | 0/4 [00:05<?, ?it/s,  Model Initialization complete!  ] 25%|██▌       | 1/4 [00:05<00:16,  5.37s/it,  Model Initialization complete!  ] 25%|██▌       | 1/4 [00:00<00:16,  5.37s/it]                                    50%|█████     | 2/4 [00:00<00:00,  7.88it/s] 75%|███████▌  | 3/4 [00:00<00:00,  2.06it/s]100%|██████████| 4/4 [00:01<00:00,  1.94it/s]100%|██████████| 4/4 [00:01<00:00,  3.19it/s]
+[32m[INFO][0m Requested to load AutoencoderKL
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model AutoencoderKL prepared for dynamic VRAM loading. 118MB Staged. 0 patches attached. Force pre-loaded 110 weights: 161 KB.
+[32m[INFO][0m [32mPrompt executed in 22.69 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model MOSSImage prepared for dynamic VRAM loading. 5783MB Staged. 168 patches attached. Force pre-loaded 177 weights: 559 KB.
+  0%|          | 0/4 [00:00<?, ?it/s]  0%|          | 0/4 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/4 [00:00<?, ?it/s,  Model Initialization complete!  ] 25%|██▌       | 1/4 [00:00<00:00,  9.92it/s,  Model Initialization complete!  ] 25%|██▌       | 1/4 [00:00<00:00,  9.92it/s]                                    50%|█████     | 2/4 [00:00<00:00,  2.03it/s] 75%|███████▌  | 3/4 [00:01<00:00,  1.96it/s]100%|██████████| 4/4 [00:02<00:00,  1.94it/s]100%|██████████| 4/4 [00:02<00:00,  1.99it/s]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model AutoencoderKL prepared for dynamic VRAM loading. 118MB Staged. 0 patches attached. Force pre-loaded 110 weights: 161 KB.
+[32m[INFO][0m [32mPrompt executed in 2.23 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model MOSSImage prepared for dynamic VRAM loading. 5783MB Staged. 168 patches attached. Force pre-loaded 177 weights: 559 KB.
+  0%|          | 0/4 [00:00<?, ?it/s]  0%|          | 0/4 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/4 [00:00<?, ?it/s,  Model Initialization complete!  ] 50%|█████     | 2/4 [00:00<00:00,  3.38it/s,  Model Initialization complete!  ] 50%|█████     | 2/4 [00:01<00:00,  3.38it/s]                                    75%|███████▌  | 3/4 [00:01<00:00,  1.95it/s]100%|██████████| 4/4 [00:01<00:00,  1.67it/s]100%|██████████| 4/4 [00:01<00:00,  2.46it/s]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model AutoencoderKL prepared for dynamic VRAM loading. 118MB Staged. 0 patches attached. Force pre-loaded 110 weights: 161 KB.
+[32m[INFO][0m [32mPrompt executed in 2.31 seconds[0m
+[32m[INFO][0m 
+Stopped server

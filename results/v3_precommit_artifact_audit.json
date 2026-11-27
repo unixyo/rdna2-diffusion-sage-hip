@@ -1,0 +1,59 @@
+{
+  "branch": "perf/v3-sage-d128-20261127",
+  "head": "89c6a55186b3503aeff8357897b811fb8cbe1cf9",
+  "new_files": 973,
+  "new_bytes": 286973040,
+  "largest": [
+    {
+      "path": "results/v3_idol_flash_bn128_cache/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_flash_v2_fixed/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_flash_v3_final/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_unroll2_cache/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_v2_fixed/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_v2_profile/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_sage_v3_final/obj-lunchbox.ply",
+      "bytes": 17826208
+    },
+    {
+      "path": "results/v3_idol_triton_ref_fixed_input/obj-lunchbox.ply",
+      "bytes": 17826208
+    }
+  ],
+  "suffix_counts": {
+    ".py": 64,
+    ".txt": 173,
+    ".md": 20,
+    ".h": 1,
+    ".hip": 33,
+    ".cpp": 4,
+    ".json": 401,
+    ".inc": 2,
+    ".patch": 1,
+    ".ply": 8,
+    ".png": 265,
+    ".gz": 1
+  },
+  "unexpected_model_or_db_files": [],
+  "files_over_95_mib": [],
+  "git_identity_configured": true,
+  "commit_gpgsign": null,
+  "custom_hooks_path": null
+}

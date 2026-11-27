@@ -1,0 +1,73 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "actual_shape_gemm_build",
+      "argv": [
+        "/bin/bash",
+        "build.sh"
+      ]
+    },
+    {
+      "name": "actual_shape_gemm_build_provenance",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/summarize_build.py",
+        "--out",
+        "results/v3_build/actual_shape_build.json"
+      ]
+    },
+    {
+      "name": "actual_shape_gemm_full_guards",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/test_guards.py"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "actual_shape_gemm_build",
+      "argv": [
+        "/bin/bash",
+        "build.sh"
+      ],
+      "started_unix": 1795766034.246326,
+      "wall_s": 12.137144755994086,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_08/00_actual_shape_gemm_build.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_08/00_actual_shape_gemm_build.stderr.txt"
+    },
+    {
+      "name": "actual_shape_gemm_build_provenance",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/summarize_build.py",
+        "--out",
+        "results/v3_build/actual_shape_build.json"
+      ],
+      "started_unix": 1795766046.383731,
+      "wall_s": 1.06993399199564,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_08/01_actual_shape_gemm_build_provenance.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_08/01_actual_shape_gemm_build_provenance.stderr.txt"
+    },
+    {
+      "name": "actual_shape_gemm_full_guards",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/test_guards.py"
+      ],
+      "started_unix": 1795766047.4539769,
+      "wall_s": 3.4340466279973043,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_08/02_actual_shape_gemm_full_guards.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_08/02_actual_shape_gemm_full_guards.stderr.txt"
+    }
+  ],
+  "passed": true
+}

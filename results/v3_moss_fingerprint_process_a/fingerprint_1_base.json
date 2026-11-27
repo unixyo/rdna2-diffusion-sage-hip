@@ -1,0 +1,398 @@
+{
+  "idx": 1,
+  "mode": "base",
+  "kind": "diagnostic raw tensor CPU fingerprints",
+  "timing_not_for_speedup": true,
+  "fingerprint_wall_s": 0.4555180200113682,
+  "note": "Device copies/synchronizations and CPU hashing are included in this diagnostic run.",
+  "records": [
+    {
+      "label": "ksampler.positive",
+      "fingerprint": {
+        "kind": "list",
+        "items": [
+          {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  37,
+                  4096
+                ],
+                "dtype": "torch.float32",
+                "device": "cpu",
+                "layout": "torch.strided",
+                "stride": [
+                  151552,
+                  4096,
+                  1
+                ],
+                "supported": true,
+                "bytes": 606208,
+                "sha256": "42196a8d7e4a684c3932e86ea2c227f7336507f16bba6d2e527bbaa3d90c090d"
+              },
+              {
+                "kind": "dict",
+                "items": {
+                  "attention_mask": {
+                    "kind": "tensor",
+                    "shape": [
+                      1,
+                      37
+                    ],
+                    "dtype": "torch.int64",
+                    "device": "cpu",
+                    "layout": "torch.strided",
+                    "stride": [
+                      37,
+                      1
+                    ],
+                    "supported": true,
+                    "bytes": 296,
+                    "sha256": "ec37504372901fc76c27a11cf01f4ea1f0b30ca7257611d71d54a1a85be99518"
+                  },
+                  "pooled_output": {
+                    "kind": "scalar",
+                    "value": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "capture_wall_s": 0.0008146250038407743
+    },
+    {
+      "label": "ksampler.negative",
+      "fingerprint": {
+        "kind": "list",
+        "items": [
+          {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  10,
+                  4096
+                ],
+                "dtype": "torch.float32",
+                "device": "cpu",
+                "layout": "torch.strided",
+                "stride": [
+                  40960,
+                  4096,
+                  1
+                ],
+                "supported": true,
+                "bytes": 163840,
+                "sha256": "3b2017dff047c35e42cb62209919b122e35088d8abf77c18ff0b87e6542ca030"
+              },
+              {
+                "kind": "dict",
+                "items": {
+                  "attention_mask": {
+                    "kind": "tensor",
+                    "shape": [
+                      1,
+                      10
+                    ],
+                    "dtype": "torch.int64",
+                    "device": "cpu",
+                    "layout": "torch.strided",
+                    "stride": [
+                      10,
+                      1
+                    ],
+                    "supported": true,
+                    "bytes": 80,
+                    "sha256": "2a852b73e5f58e0a800b0beba12978687e46397cfa4f71e3d90a6f8cb13d99a0"
+                  },
+                  "pooled_output": {
+                    "kind": "scalar",
+                    "value": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "capture_wall_s": 0.00010516900510992855
+    },
+    {
+      "label": "ksampler.latent_image",
+      "fingerprint": {
+        "kind": "dict",
+        "items": {
+          "samples": {
+            "kind": "tensor",
+            "shape": [
+              1,
+              128,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "device": "cpu",
+            "layout": "torch.strided",
+            "stride": [
+              131072,
+              1024,
+              32,
+              1
+            ],
+            "supported": true,
+            "bytes": 524288,
+            "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+          }
+        }
+      },
+      "capture_wall_s": 0.00026899800286628306
+    },
+    {
+      "label": "ksampler.settings",
+      "fingerprint": {
+        "kind": "dict",
+        "items": {
+          "cfg": {
+            "kind": "scalar",
+            "value": 1.0
+          },
+          "denoise": {
+            "kind": "scalar",
+            "value": 1.0
+          },
+          "sampler_name": {
+            "kind": "scalar",
+            "value": "euler"
+          },
+          "scheduler": {
+            "kind": "scalar",
+            "value": "simple"
+          },
+          "seed": {
+            "kind": "scalar",
+            "value": 42
+          },
+          "steps": {
+            "kind": "scalar",
+            "value": 4
+          }
+        }
+      },
+      "capture_wall_s": 5.249996320344508e-06
+    },
+    {
+      "label": "prepare_noise.latent_input",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "layout": "torch.strided",
+        "stride": [
+          131072,
+          1024,
+          32,
+          1
+        ],
+        "supported": true,
+        "bytes": 524288,
+        "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+      },
+      "capture_wall_s": 0.00026214799436274916
+    },
+    {
+      "label": "prepare_noise.seed",
+      "fingerprint": {
+        "kind": "scalar",
+        "value": 42
+      },
+      "capture_wall_s": 1.4700053725391626e-06
+    },
+    {
+      "label": "prepare_noise.output",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "layout": "torch.strided",
+        "stride": [
+          131072,
+          1024,
+          32,
+          1
+        ],
+        "supported": true,
+        "bytes": 524288,
+        "sha256": "10543f477ae1e5573e72cf20ce66ae39569c7bbd4aa56fd443947c53d34378a9"
+      },
+      "capture_wall_s": 0.0002855180064216256
+    },
+    {
+      "label": "sampler.initial_x_after_noise_scaling",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "layout": "torch.strided",
+        "stride": [
+          131072,
+          1024,
+          32,
+          1
+        ],
+        "supported": true,
+        "bytes": 524288,
+        "sha256": "10543f477ae1e5573e72cf20ce66ae39569c7bbd4aa56fd443947c53d34378a9"
+      },
+      "capture_wall_s": 0.0004377670120447874
+    },
+    {
+      "label": "sampler.sigmas",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          5
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "layout": "torch.strided",
+        "stride": [
+          1
+        ],
+        "supported": true,
+        "bytes": 20,
+        "sha256": "ea164fc5ce687cf448e1c8a7b8fe01d07e8886a2a9a20c1eb8c6818deff9f636"
+      },
+      "capture_wall_s": 0.00010861898772418499
+    },
+    {
+      "label": "sampler.output_before_inverse_noise_scaling",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "layout": "torch.strided",
+        "stride": [
+          131072,
+          1024,
+          32,
+          1
+        ],
+        "supported": true,
+        "bytes": 524288,
+        "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4"
+      },
+      "capture_wall_s": 0.450852791997022
+    },
+    {
+      "label": "ksampler.output",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "layout": "torch.strided",
+        "stride": [
+          131072,
+          1024,
+          32,
+          1
+        ],
+        "supported": true,
+        "bytes": 524288,
+        "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4"
+      },
+      "capture_wall_s": 0.0002842880057869479
+    },
+    {
+      "label": "vae.input",
+      "fingerprint": {
+        "kind": "dict",
+        "items": {
+          "samples": {
+            "kind": "tensor",
+            "shape": [
+              1,
+              128,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "device": "cpu",
+            "layout": "torch.strided",
+            "stride": [
+              131072,
+              1024,
+              32,
+              1
+            ],
+            "supported": true,
+            "bytes": 524288,
+            "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4"
+          }
+        }
+      },
+      "capture_wall_s": 0.0003043280012207106
+    },
+    {
+      "label": "vae.output",
+      "fingerprint": {
+        "kind": "tensor",
+        "shape": [
+          1,
+          512,
+          512,
+          3
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "layout": "torch.strided",
+        "stride": [
+          786432,
+          512,
+          1,
+          262144
+        ],
+        "supported": true,
+        "bytes": 3145728,
+        "sha256": "92d121bfca58819af8f181714d0baf17e76591a8f200db4550fcab3f78b0081a"
+      },
+      "capture_wall_s": 0.001787047993275337
+    }
+  ]
+}

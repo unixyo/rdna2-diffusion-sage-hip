@@ -1,0 +1,586 @@
+{
+  "kind": "GEMM_API_microbenchmark_not_E2E",
+  "measurement": {
+    "inputs": "preallocated identical INT8 tensors and FP32 scales; no conversion or quantization",
+    "outputs": "both APIs allocate FP32 outputs; separate_fma=True",
+    "host_enqueue_us": "CPU time for a batch of complete API calls, excluding final synchronization",
+    "gpu_stream_span_ms": "GPU event span of the batch, including possible host submission gaps",
+    "synchronized_wall_ms": "complete batch wall time through its final event synchronization",
+    "limits": "stream-span time is not isolated kernel execution time; host time includes allocation and API guards"
+  },
+  "rounds": 7,
+  "iters": 32,
+  "warmup": 8,
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "device": "AMD Radeon RX 6900 XT",
+  "readonly_upstreams": {
+    "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+    "~/DevSpace/moss-image-rdna2-lab01": true,
+    "~/DevSpace/idol-rdna2-lab01": true
+  },
+  "library": {
+    "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+    "so_sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+    "so_mtime": 1795764430.9603956,
+    "so_bytes": 981792,
+    "backend": "cpp",
+    "backends": {
+      "gemm": "cpp",
+      "convrot": "cpp",
+      "attention_v3": "cpp",
+      "idol_attention_v3": "cpp"
+    },
+    "libraries": {
+      "diffusion": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+        "mtime": 1795764430.9603956,
+        "bytes": 981792
+      },
+      "attention_v3": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "sha256": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+        "mtime": 1795764424.9650178,
+        "bytes": 219928
+      },
+      "idol_attention_v3": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+        "mtime": 1795764432.2498534,
+        "bytes": 62088
+      }
+    },
+    "cpp_extension": {
+      "source_sha256": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+      "source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+        "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+      },
+      "compile_command": [
+        "g++",
+        "-O3",
+        "-fPIC",
+        "-std=c++17",
+        "-D__HIP_PLATFORM_AMD__",
+        "-DUSE_ROCM",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-isystem",
+        "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+        "-c",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+      ],
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "cxx11_abi": true,
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+      "hip_library_sha256": {
+        "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+        "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+        "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+      },
+      "link_command": [
+        "g++",
+        "-shared",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+        "-L~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src",
+        "-lrdna2_diffusion",
+        "-lrdna2_attention_v3",
+        "-lrdna2_idol_attention_v3",
+        "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-ltorch",
+        "-ltorch_python",
+        "-lc10",
+        "-lc10_hip",
+        "-Wl,-rpath,$ORIGIN/../..",
+        "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "compile_reused": false,
+      "compile_stderr_bytes": 0,
+      "link_stderr_bytes": 0,
+      "build_wall_s": 10.151716623993707,
+      "extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "extension_exists": true,
+      "actual_extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+      "manifest_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "manifest_exists": true,
+      "manifest_sha256": "7c93befca8bdf47c4bc1884270c833e08a93b6a4f101ca1382c7e23da1ec0ccd",
+      "loaded": true,
+      "loaded_extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "actual_source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+        "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+      },
+      "source_files_match_manifest": true,
+      "extension_matches_manifest": true,
+      "actual_hip_library_sha256": {
+        "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+        "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+        "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+      },
+      "hip_libraries_match_manifest": true
+    }
+  },
+  "cases": [
+    {
+      "name": "small",
+      "shape": [
+        64,
+        128,
+        64
+      ],
+      "exact_bitwise_equal": true,
+      "expected_split_k": 1,
+      "raw_rounds": [
+        {
+          "host_enqueue_us": 3.72278125,
+          "gpu_stream_span_ms": 0.006450312677770853,
+          "synchronized_wall_ms": 0.00667434375,
+          "round": 0,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.42209375,
+          "gpu_stream_span_ms": 0.01162781286984682,
+          "synchronized_wall_ms": 0.01195615625,
+          "round": 0,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.26740625,
+          "gpu_stream_span_ms": 0.01147374976426363,
+          "synchronized_wall_ms": 0.01180334375,
+          "round": 1,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.68371875,
+          "gpu_stream_span_ms": 0.0060024685226380825,
+          "synchronized_wall_ms": 0.006429625,
+          "round": 1,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.74965625,
+          "gpu_stream_span_ms": 0.006048750132322311,
+          "synchronized_wall_ms": 0.006364,
+          "round": 2,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.33021875,
+          "gpu_stream_span_ms": 0.011496218852698803,
+          "synchronized_wall_ms": 0.01182740625,
+          "round": 2,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.65809375,
+          "gpu_stream_span_ms": 0.0061849686317145824,
+          "synchronized_wall_ms": 0.0065249375,
+          "round": 3,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.07240625,
+          "gpu_stream_span_ms": 0.0112721873447299,
+          "synchronized_wall_ms": 0.01161428125,
+          "round": 3,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.15240625,
+          "gpu_stream_span_ms": 0.011363750323653221,
+          "synchronized_wall_ms": 0.01169615625,
+          "round": 4,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.76903125,
+          "gpu_stream_span_ms": 0.006096218712627888,
+          "synchronized_wall_ms": 0.0064261875,
+          "round": 4,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.29084375,
+          "gpu_stream_span_ms": 0.011421531438827515,
+          "synchronized_wall_ms": 0.01175271875,
+          "round": 5,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.68184375,
+          "gpu_stream_span_ms": 0.00593625009059906,
+          "synchronized_wall_ms": 0.006360875,
+          "round": 5,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.06553125,
+          "gpu_stream_span_ms": 0.011214655824005604,
+          "synchronized_wall_ms": 0.01155334375,
+          "round": 6,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.63340625,
+          "gpu_stream_span_ms": 0.006098718848079443,
+          "synchronized_wall_ms": 0.0064243125,
+          "round": 6,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        }
+      ],
+      "max_abs": 0.0,
+      "ctypes_sha256": "2f9dd24a0b3879440aa56dbaf8af6078715b5bf038ca2e83f3434ad46b9e1d59",
+      "cpp_sha256": "2f9dd24a0b3879440aa56dbaf8af6078715b5bf038ca2e83f3434ad46b9e1d59",
+      "median": {
+        "ctypes": {
+          "host_enqueue_us": 11.26740625,
+          "gpu_stream_span_ms": 0.011421531438827515,
+          "synchronized_wall_ms": 0.01175271875
+        },
+        "cpp": {
+          "host_enqueue_us": 3.68371875,
+          "gpu_stream_span_ms": 0.006096218712627888,
+          "synchronized_wall_ms": 0.0064261875
+        }
+      },
+      "ctypes_over_cpp_ratio": {
+        "host_enqueue_us": 3.0587042645424547,
+        "gpu_stream_span_ms": 1.873543581231529,
+        "synchronized_wall_ms": 1.8288789037045683
+      }
+    },
+    {
+      "name": "deep_splitk_unaligned_n",
+      "shape": [
+        64,
+        130,
+        8192
+      ],
+      "exact_bitwise_equal": true,
+      "expected_split_k": 2,
+      "raw_rounds": [
+        {
+          "host_enqueue_us": 6.05278125,
+          "gpu_stream_span_ms": 0.10793103277683258,
+          "synchronized_wall_ms": 0.10825703125,
+          "round": 0,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 13.07709375,
+          "gpu_stream_span_ms": 0.10789415240287781,
+          "synchronized_wall_ms": 0.10823359375,
+          "round": 0,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 12.80896875,
+          "gpu_stream_span_ms": 0.10770668834447861,
+          "synchronized_wall_ms": 0.10805390625,
+          "round": 1,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 5.8018125,
+          "gpu_stream_span_ms": 0.10753981024026871,
+          "synchronized_wall_ms": 0.10787703125,
+          "round": 1,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 5.819625,
+          "gpu_stream_span_ms": 0.10767102986574173,
+          "synchronized_wall_ms": 0.10801953125,
+          "round": 2,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 13.04865625,
+          "gpu_stream_span_ms": 0.10824384540319443,
+          "synchronized_wall_ms": 0.10857765625,
+          "round": 2,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 5.78059375,
+          "gpu_stream_span_ms": 0.10746347159147263,
+          "synchronized_wall_ms": 0.1080083125,
+          "round": 3,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 12.72803125,
+          "gpu_stream_span_ms": 0.10781190544366837,
+          "synchronized_wall_ms": 0.108141125,
+          "round": 3,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 12.73740625,
+          "gpu_stream_span_ms": 0.10812252759933472,
+          "synchronized_wall_ms": 0.10846296875,
+          "round": 4,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 5.77278125,
+          "gpu_stream_span_ms": 0.10788971930742264,
+          "synchronized_wall_ms": 0.10822703125,
+          "round": 4,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 13.05584375,
+          "gpu_stream_span_ms": 0.10801909118890762,
+          "synchronized_wall_ms": 0.10835640625,
+          "round": 5,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 5.684625,
+          "gpu_stream_span_ms": 0.10783343762159348,
+          "synchronized_wall_ms": 0.10818515625,
+          "round": 5,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 12.97775,
+          "gpu_stream_span_ms": 0.10797471553087234,
+          "synchronized_wall_ms": 0.1083108125,
+          "round": 6,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 6.07684375,
+          "gpu_stream_span_ms": 0.10766346752643585,
+          "synchronized_wall_ms": 0.108008625,
+          "round": 6,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        }
+      ],
+      "max_abs": 0.0,
+      "ctypes_sha256": "7608d2e5e3ca7df156c565b1955ec60a6b1a0f4f37c195ed29e88a3a2ff8e42a",
+      "cpp_sha256": "7608d2e5e3ca7df156c565b1955ec60a6b1a0f4f37c195ed29e88a3a2ff8e42a",
+      "median": {
+        "ctypes": {
+          "host_enqueue_us": 12.97775,
+          "gpu_stream_span_ms": 0.10797471553087234,
+          "synchronized_wall_ms": 0.1083108125
+        },
+        "cpp": {
+          "host_enqueue_us": 5.8018125,
+          "gpu_stream_span_ms": 0.10767102986574173,
+          "synchronized_wall_ms": 0.10801953125
+        }
+      },
+      "ctypes_over_cpp_ratio": {
+        "host_enqueue_us": 2.236844089670254,
+        "gpu_stream_span_ms": 1.002820495592076,
+        "synchronized_wall_ms": 1.0026965609517955
+      }
+    },
+    {
+      "name": "qwen_projection_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "exact_bitwise_equal": true,
+      "expected_split_k": 1,
+      "raw_rounds": [
+        {
+          "host_enqueue_us": 5.94278125,
+          "gpu_stream_span_ms": 1.4089232683181763,
+          "synchronized_wall_ms": 1.40919809375,
+          "round": 0,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 12.16334375,
+          "gpu_stream_span_ms": 1.439368486404419,
+          "synchronized_wall_ms": 1.4398785,
+          "round": 0,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.2155625,
+          "gpu_stream_span_ms": 1.5016155242919922,
+          "synchronized_wall_ms": 1.5021561875,
+          "round": 1,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.79059375,
+          "gpu_stream_span_ms": 1.4977638721466064,
+          "synchronized_wall_ms": 1.49830090625,
+          "round": 1,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 3.67809375,
+          "gpu_stream_span_ms": 1.4961562156677246,
+          "synchronized_wall_ms": 1.49673340625,
+          "round": 2,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 14.03209375,
+          "gpu_stream_span_ms": 1.5096606016159058,
+          "synchronized_wall_ms": 1.51023925,
+          "round": 2,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 4.38809375,
+          "gpu_stream_span_ms": 1.507829189300537,
+          "synchronized_wall_ms": 1.508367375,
+          "round": 3,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 13.79365625,
+          "gpu_stream_span_ms": 1.5072413682937622,
+          "synchronized_wall_ms": 1.507839875,
+          "round": 3,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 13.90084375,
+          "gpu_stream_span_ms": 1.5121127367019653,
+          "synchronized_wall_ms": 1.5126983125,
+          "round": 4,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 4.47840625,
+          "gpu_stream_span_ms": 1.5213000774383545,
+          "synchronized_wall_ms": 1.52187696875,
+          "round": 4,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 13.83803125,
+          "gpu_stream_span_ms": 1.4935352802276611,
+          "synchronized_wall_ms": 1.494144375,
+          "round": 5,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 4.39871875,
+          "gpu_stream_span_ms": 1.5064139366149902,
+          "synchronized_wall_ms": 1.5070639375,
+          "round": 5,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 11.8005625,
+          "gpu_stream_span_ms": 1.5256315469741821,
+          "synchronized_wall_ms": 1.52620603125,
+          "round": 6,
+          "backend": "ctypes",
+          "exact_bitwise_equal": true
+        },
+        {
+          "host_enqueue_us": 4.41184375,
+          "gpu_stream_span_ms": 1.511502742767334,
+          "synchronized_wall_ms": 1.51209078125,
+          "round": 6,
+          "backend": "cpp",
+          "exact_bitwise_equal": true
+        }
+      ],
+      "max_abs": 0.0,
+      "ctypes_sha256": "136c783466be2fe6009ac0582d83884f47495ceb2307733dad90fc2ff41abdcb",
+      "cpp_sha256": "136c783466be2fe6009ac0582d83884f47495ceb2307733dad90fc2ff41abdcb",
+      "median": {
+        "ctypes": {
+          "host_enqueue_us": 13.79365625,
+          "gpu_stream_span_ms": 1.5072413682937622,
+          "synchronized_wall_ms": 1.507839875
+        },
+        "cpp": {
+          "host_enqueue_us": 4.39871875,
+          "gpu_stream_span_ms": 1.5064139366149902,
+          "synchronized_wall_ms": 1.5070639375
+        }
+      },
+      "ctypes_over_cpp_ratio": {
+        "host_enqueue_us": 3.135835008773862,
+        "gpu_stream_span_ms": 1.000549272453381,
+        "synchronized_wall_ms": 1.0005148670077577
+      }
+    }
+  ],
+  "pass": true
+}

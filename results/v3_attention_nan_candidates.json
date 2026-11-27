@@ -1,0 +1,310 @@
+{
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "device": "AMD Radeon RX 6900 XT",
+  "production_is_control": true,
+  "pass": true,
+  "libraries": {
+    "production_v3": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+      "sha256": "6d4cf408c6a268824ef53dae068df9f0309710bd609afd1ea02028bb756d0b8f"
+    },
+    "v3_nan_guard": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libv3_nan_guard.so",
+      "sha256": "2087fb69a8943338b5d90de2c232a051032d7aeba05c7363a887e67d62d75b16"
+    },
+    "v3_bm128_nan_guard": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libv3_bm128_nan_guard.so",
+      "sha256": "094d8e50b474512ae8815e975e73da6bcb931ba9d789e80149cb11f0acac8ea2"
+    }
+  },
+  "rows": [
+    {
+      "candidate": "production_v3",
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        64
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.0002370525326114148,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "production_v3",
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        64
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": false,
+      "prefix_nrmse": null,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": false
+    },
+    {
+      "candidate": "v3_nan_guard",
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        64
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.0002370525326114148,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "v3_nan_guard",
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        64
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.00989862997084856,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "v3_bm128_nan_guard",
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        64
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.0002370525326114148,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "v3_bm128_nan_guard",
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        64
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.00989862997084856,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "production_v3",
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        128
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.00023211138613987714,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "production_v3",
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        128
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": false,
+      "prefix_nrmse": null,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": false
+    },
+    {
+      "candidate": "v3_nan_guard",
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        128
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.00023211138613987714,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "v3_nan_guard",
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        128
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.01008119247853756,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "v3_bm128_nan_guard",
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        128
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.00023211138613987714,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    },
+    {
+      "candidate": "v3_bm128_nan_guard",
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        67,
+        128
+      ],
+      "nan_key": [
+        0,
+        0,
+        60,
+        7
+      ],
+      "prefix_finite": true,
+      "prefix_nrmse": 0.01008119247853756,
+      "visible_rows_all_nan": true,
+      "unaffected_head_finite": true,
+      "repeat_equal_nan": true,
+      "finite_input_vs_production_bitwise": true,
+      "pass": true
+    }
+  ]
+}

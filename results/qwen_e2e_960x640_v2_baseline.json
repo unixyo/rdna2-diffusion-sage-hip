@@ -1,0 +1,239 @@
+[
+  {
+    "idx": 0,
+    "mode": "warm",
+    "success": true,
+    "wall": {
+      "denoise": 33.4692560149997,
+      "peak_alloc_mib": 3735.14599609375,
+      "vae": 2.8502748600003542
+    },
+    "request_wall_s": 46.405533272001776,
+    "stats": {
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    }
+  },
+  {
+    "idx": 1,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 19.90514230399276,
+      "peak_alloc_mib": 3736.45849609375,
+      "vae": 2.6473013590002665
+    },
+    "request_wall_s": 22.89667951699812,
+    "stats": {
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    }
+  },
+  {
+    "idx": 2,
+    "mode": "base_qkv_cache",
+    "success": true,
+    "wall": {
+      "denoise": 27.491876297004637,
+      "peak_alloc_mib": 3744.5302734375,
+      "vae": 2.6284115449961973
+    },
+    "request_wall_s": 30.45424558999366,
+    "stats": {
+      "exact_quant": 1024,
+      "triton_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  },
+  {
+    "idx": 3,
+    "mode": "hip_gemm_nocache",
+    "success": true,
+    "wall": {
+      "denoise": 16.054138860999956,
+      "peak_alloc_mib": 3736.45849609375,
+      "vae": 2.644343710009707
+    },
+    "request_wall_s": 19.037131536009838,
+    "stats": {
+      "exact_quant": 1536,
+      "hip_gemm_hit": 1536,
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  },
+  {
+    "idx": 4,
+    "mode": "hip_gemm",
+    "success": true,
+    "wall": {
+      "denoise": 15.8505499259918,
+      "peak_alloc_mib": 3745.8427734375,
+      "vae": 2.6424934640090214
+    },
+    "request_wall_s": 18.836453550000442,
+    "stats": {
+      "exact_quant": 1024,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  },
+  {
+    "idx": 5,
+    "mode": "hip_gemm_ic",
+    "success": true,
+    "wall": {
+      "denoise": 13.016014893000829,
+      "peak_alloc_mib": 1235.14013671875,
+      "vae": 2.634315682007582
+    },
+    "request_wall_s": 15.998453362000873,
+    "stats": {
+      "exact_quant": 1024,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "attn_base": 64,
+      "ic_attn_hit": 288
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 3.5613598823547363,
+      "rmse": 0.1958409994840622,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.6963292360305786,
+      "rmse": 0.020294489338994026,
+      "sha256_eq": false
+    }
+  },
+  {
+    "idx": 6,
+    "mode": "hip_full",
+    "success": true,
+    "wall": {
+      "denoise": 12.074963612001739,
+      "peak_alloc_mib": 905.9560546875,
+      "vae": 2.6519809759920463
+    },
+    "request_wall_s": 15.050574540000525,
+    "stats": {
+      "hip_convrot_act0": 768,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "attn_base": 64,
+      "ic_attn_hit": 288,
+      "hip_convrot_act1": 256
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 3.9575705528259277,
+      "rmse": 0.2412884533405304,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.5941568613052368,
+      "rmse": 0.025953928008675575,
+      "sha256_eq": false
+    }
+  },
+  {
+    "idx": 7,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 19.85876208699483,
+      "peak_alloc_mib": 3736.45849609375,
+      "vae": 2.6664982110087294
+    },
+    "request_wall_s": 22.847097694000695,
+    "stats": {
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  }
+]

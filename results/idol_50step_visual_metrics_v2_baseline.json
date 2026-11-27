@@ -1,0 +1,18 @@
+{
+  "sage_rdna2_vs_triton": {
+    "mean_rgb_diff_255": 0.439,
+    "pct_channels_gt10": 0.875
+  },
+  "hip_flash_v2_vs_triton": {
+    "mean_rgb_diff_255": 0.385,
+    "pct_channels_gt10": 0.673
+  },
+  "hip_sage_v2_vs_triton": {
+    "mean_rgb_diff_255": 0.412,
+    "pct_channels_gt10": 0.733
+  },
+  "hip_sage_v2_vs_sage_rdna2": {
+    "mean_rgb_diff_255": 0.455,
+    "pct_channels_gt10": 0.833
+  }
+}

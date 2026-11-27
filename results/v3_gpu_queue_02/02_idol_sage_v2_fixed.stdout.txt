@@ -1,0 +1,69 @@
+{
+  "ply": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/obj-lunchbox.ply",
+  "bytes": 17826208,
+  "sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+  "gaussians": 262144,
+  "field_names": [
+    "x",
+    "y",
+    "z",
+    "nx",
+    "ny",
+    "nz",
+    "f_dc_0",
+    "f_dc_1",
+    "f_dc_2",
+    "opacity",
+    "scale_0",
+    "scale_1",
+    "scale_2",
+    "rot_0",
+    "rot_1",
+    "rot_2",
+    "rot_3"
+  ],
+  "finite_all": true,
+  "aabb_min": [
+    -0.4796889126300812,
+    -0.39878320693969727,
+    -0.4988257586956024
+  ],
+  "aabb_max": [
+    0.4795916676521301,
+    0.3937630355358124,
+    0.49941492080688477
+  ],
+  "opacity_percentiles": {
+    "p01": 0.009999792743474243,
+    "p05": 0.15464884713292124,
+    "p50": 0.9567985534667969,
+    "p95": 0.999998927116394,
+    "p99": 0.999998927116394
+  },
+  "scale_percentiles": {
+    "p01": 0.000899999460671097,
+    "p50": 0.0009279292135033756,
+    "p95": 0.009388298634439704,
+    "p99": 0.01697526849806299
+  },
+  "quaternion_norm_minmax": [
+    0.9999998211860657,
+    1.0000001192092896
+  ],
+  "rgb_mean": [
+    0.4291105568408966,
+    0.5910048484802246,
+    0.6769731044769287
+  ]
+}
+obj-lunchbox: ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/obj-lunchbox.ply
+orbit_00_000.png: PASS input_splats=262144 visible_splats=259881 blended_samples=10958413 duration_s=0.24
+orbit_01_045.png: PASS input_splats=262144 visible_splats=259881 blended_samples=9509552 duration_s=0.22
+orbit_02_090.png: PASS input_splats=262144 visible_splats=259881 blended_samples=11388748 duration_s=0.25
+orbit_03_135.png: PASS input_splats=262144 visible_splats=259881 blended_samples=12221918 duration_s=0.25
+orbit_04_180.png: PASS input_splats=262144 visible_splats=259881 blended_samples=11281832 duration_s=0.24
+orbit_05_225.png: PASS input_splats=262144 visible_splats=259881 blended_samples=9483040 duration_s=0.22
+orbit_06_270.png: PASS input_splats=262144 visible_splats=259881 blended_samples=11067870 duration_s=0.24
+orbit_07_315.png: PASS input_splats=262144 visible_splats=259881 blended_samples=11646862 duration_s=0.25
+PREVIEW_COMPLETE ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/preview/orbit_contact_sheet.png
+IDOL_50STEP_DONE {"variant": "hip_sage_v2", "steps": 50, "wall_total_s": 121.85467767200316, "denoise_s": 101.90462099699653, "timing_not_for_speedup": false, "peak_alloc_mib": 6918.00830078125, "hip_attn_hits": {"n": 2864}, "ply_sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae"}

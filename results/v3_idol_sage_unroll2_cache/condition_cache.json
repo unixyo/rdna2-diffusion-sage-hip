@@ -1,0 +1,37 @@
+{
+  "kind": "exact immutable condition subgraph memoization",
+  "counts": {
+    "misses": 2,
+    "hits": 98
+  },
+  "module_hits": {
+    "cond_projection_1": 98,
+    "cond_projection_2": 98,
+    "context_rope_0": 98,
+    "context_refiner_0": 98,
+    "context_rope_1": 98,
+    "context_refiner_1": 98
+  },
+  "module_misses": {
+    "cond_projection_1": 2,
+    "cond_projection_2": 2,
+    "context_rope_0": 2,
+    "context_refiner_0": 2,
+    "context_rope_1": 2,
+    "context_refiner_1": 2
+  },
+  "cold_build_gpu_ms_by_module": {
+    "cond_projection_1": 1.2479559779167175,
+    "cond_projection_2": 0.23211799561977386,
+    "context_rope_0": 1.043237030506134,
+    "context_refiner_0": 14.325708866119385,
+    "context_rope_1": 1.0465959906578064,
+    "context_refiner_1": 14.160429000854492
+  },
+  "cold_build_gpu_ms_total": 32.05604486167431,
+  "peak_entries": 2,
+  "peak_cached_mib": 160.1953125,
+  "capacity": 2,
+  "cleared_at_lifecycle_exit": true,
+  "note": "Cold-build cost is measured; its extrapolation is not an E2E speedup. Input/model in-place changes must use versioned PyTorch operations."
+}

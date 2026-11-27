@@ -1,0 +1,113 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_01.png"
+    }
+  },
+  "3": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Two girls from the reference image sitting close together on a cozy sofa in a warm library at night. The girl on the left has short dark purple hair with a silver key hairpin and wears a black hoodie; she leans her head on the other girl's shoulder and holds a small cup of caramel pudding with a spoon. The girl on the right has long wavy ash-beige hair with orange highlights, a braid with a black ribbon, purple eyes, white blouse, wine-red cravat and black gold-trimmed vest; she reads a book aloud with a soft smile and a slight blush. Teacups on a small wooden table, warm lamp light, tall bookshelves, anime illustration, same art style as the reference.",
+      "negative_prompt": "low quality, blurry, extra fingers, deformed hands, text, watermark",
+      "vae": [
+        "6",
+        0
+      ],
+      "resolution": 0,
+      "images.image_1": [
+        "11",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "cpu",
+      "dtype": "default"
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261106,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "12",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "3",
+        1
+      ],
+      "latent_image": [
+        "3",
+        2
+      ]
+    }
+  },
+  "9": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "qwen_ab_1_base",
+      "images": [
+        "9",
+        0
+      ]
+    }
+  }
+}

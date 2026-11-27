@@ -1,0 +1,84 @@
+{
+  "gpu_execution": false,
+  "hypothesis": "XOR rows replace LDS padding: BK64 33792 to 32768B, retain aligned int4 reads and exact arithmetic",
+  "variants": [
+    {
+      "name": "swizzle",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 5.526174797996646,
+      "source_sha256": "499cca11d339c3895154e7d8471fdd539435569a1eb88084660e4ebe0a09894f",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle.hip",
+      "pass": true,
+      "library_sha256": "b82f48cd625fa5965949f10074bd1c396c3553aff4b65da48f2d4b9d16c87a28"
+    },
+    {
+      "name": "swizzle_unroll2",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle_unroll2.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle_unroll2.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.639456536999205,
+      "source_sha256": "e2be16583e0401f8deb16e4cf17cf09c1c85add7f6fbb0c47947540c4ed99847",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle_unroll2.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle_unroll2.hip",
+      "pass": true,
+      "library_sha256": "fde1a97b59f581d1a8795ef46afa2ff3fcb82723c5223fa2de2d5ae335e7316a"
+    },
+    {
+      "name": "swizzle_unroll4",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle_unroll4.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle_unroll4.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.902497492992552,
+      "source_sha256": "eb08c6029a5a9e3085240060b180d538011cdbd9e3c728c4f096c00f4bba0d85",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle_unroll4.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle_unroll4.hip",
+      "pass": true,
+      "library_sha256": "024cb9efc7482f3ee94d29c277e8f988b47e52a5f7b54ffb166d28f97eb26ce0"
+    }
+  ]
+}

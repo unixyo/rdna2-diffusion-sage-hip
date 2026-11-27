@@ -1,0 +1,69 @@
+obj-lunchbox: ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/obj-lunchbox.ply
+IDOL_PROFILE {"method": "nested CUDA events over every complete denoiser forward", "timing_not_for_speedup": true, "limitations": "Python hooks and CUDA event insertion add overhead; unclassified includes modulation, residuals, tensor layout, dispatch gaps and other ops.", "denoiser_forward_calls": 100, "recorded_regions": 57400, "denoiser_gpu_event_ms": 100965.57604980469, "attention_exclusive_ms": 62878.12552690506, "non_attention_exclusive_ms": 38087.45052289963, "attention_fraction": 0.6227679570301099, "categories": {"denoiser_unclassified": {"calls": 100, "inclusive_ms": 100965.57604980469, "exclusive_ms": 1964.2521117823198, "exclusive_fraction": 0.019454671469545087}, "linear": {"calls": 20600, "inclusive_ms": 27216.51472913474, "exclusive_ms": 27216.51472913474, "exclusive_fraction": 0.2695623181083944}, "rope": {"calls": 8400, "inclusive_ms": 5725.830905847251, "exclusive_ms": 3859.1736957505345, "exclusive_fraction": 0.03822266802941694}, "norm": {"calls": 22600, "inclusive_ms": 5098.594973969273, "exclusive_ms": 4311.2946821069345, "exclusive_fraction": 0.04270063967128997}, "attention": {"calls": 2800, "inclusive_ms": 62878.12552690506, "exclusive_ms": 62878.12552690506, "exclusive_fraction": 0.6227679570301099}, "mlp_activation": {"calls": 2900, "inclusive_ms": 17978.94779353589, "exclusive_ms": 736.2153041251004, "exclusive_fraction": 0.0072917456912436895}}, "instrumented_forward_host_span_s": 100.01177072199062, "denoise_wall_s": 100.98738856198906}
+{
+  "ply": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/obj-lunchbox.ply",
+  "bytes": 17826208,
+  "sha256": "9469b70a196c5c057e0d904eef088b4aa8f049b44924a648659d9b889cb35770",
+  "gaussians": 262144,
+  "field_names": [
+    "x",
+    "y",
+    "z",
+    "nx",
+    "ny",
+    "nz",
+    "f_dc_0",
+    "f_dc_1",
+    "f_dc_2",
+    "opacity",
+    "scale_0",
+    "scale_1",
+    "scale_2",
+    "rot_0",
+    "rot_1",
+    "rot_2",
+    "rot_3"
+  ],
+  "finite_all": true,
+  "aabb_min": [
+    -0.4809624254703522,
+    -0.399042546749115,
+    -0.49904370307922363
+  ],
+  "aabb_max": [
+    0.48058760166168213,
+    0.3936990797519684,
+    0.49949538707733154
+  ],
+  "opacity_percentiles": {
+    "p01": 0.010373740550130605,
+    "p05": 0.15771864131093025,
+    "p50": 0.9562075436115265,
+    "p95": 0.999998927116394,
+    "p99": 0.999998927116394
+  },
+  "scale_percentiles": {
+    "p01": 0.000899999460671097,
+    "p50": 0.0009284456609748304,
+    "p95": 0.009387521678581824,
+    "p99": 0.016996274404227713
+  },
+  "quaternion_norm_minmax": [
+    0.9999998211860657,
+    1.0000001192092896
+  ],
+  "rgb_mean": [
+    0.42827489972114563,
+    0.5899631977081299,
+    0.675845742225647
+  ]
+}
+orbit_00_000.png: PASS input_splats=262144 visible_splats=259957 blended_samples=10961064 duration_s=0.24
+orbit_01_045.png: PASS input_splats=262144 visible_splats=259957 blended_samples=9544995 duration_s=0.21
+orbit_02_090.png: PASS input_splats=262144 visible_splats=259957 blended_samples=11380172 duration_s=0.25
+orbit_03_135.png: PASS input_splats=262144 visible_splats=259957 blended_samples=12201919 duration_s=0.25
+orbit_04_180.png: PASS input_splats=262144 visible_splats=259957 blended_samples=11288670 duration_s=0.24
+orbit_05_225.png: PASS input_splats=262144 visible_splats=259957 blended_samples=9502766 duration_s=0.21
+orbit_06_270.png: PASS input_splats=262144 visible_splats=259957 blended_samples=11052850 duration_s=0.24
+orbit_07_315.png: PASS input_splats=262144 visible_splats=259957 blended_samples=11616005 duration_s=0.25
+PREVIEW_COMPLETE ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/preview/orbit_contact_sheet.png

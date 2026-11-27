@@ -1,0 +1,9 @@
+{
+  "source_sha256": "5d0db0a4e6f1988dac2d7100f72f4164f699763f99a4509c19c5a4a07cf36da5",
+  "library_sha256": "f81ffa89233f218b209ae7b06b5e4e5d6dcb282fa5648748d58ce8942092cc37",
+  "returncode": 0,
+  "kernels": 69,
+  "gate_pass": true,
+  "base_source_sha256": "a8334b35d806967a740f3595e5cfdd373a81a7cb80083760e6bc340a3cb1914a",
+  "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_situ_prologue/build.log"
+}

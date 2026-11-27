@@ -1,0 +1,150 @@
+{
+  "variant": "hip_sage_v2",
+  "passed": true,
+  "full_model_results": [
+    {
+      "name": "conditional_cold",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "8b7516243fde97a1ae329663ff073167b54121f492857f1b171305c69095bb22"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "48fb492b15ad65415a9b955100a7aea4470c93c191aba05863ee50beb6e7254b"
+        }
+      }
+    },
+    {
+      "name": "conditional_hit",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "8b7516243fde97a1ae329663ff073167b54121f492857f1b171305c69095bb22"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "48fb492b15ad65415a9b955100a7aea4470c93c191aba05863ee50beb6e7254b"
+        }
+      }
+    },
+    {
+      "name": "unconditional_cold",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "35f3e88b3a21734584733880439a9d1e63e9967107c049dcb5660cb14000938c"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "2cbf586ea2bdae8f71488fe75126668840cdf3947f2e2d9758f0dcf61044fddf"
+        }
+      }
+    },
+    {
+      "name": "unconditional_hit",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "35f3e88b3a21734584733880439a9d1e63e9967107c049dcb5660cb14000938c"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "2cbf586ea2bdae8f71488fe75126668840cdf3947f2e2d9758f0dcf61044fddf"
+        }
+      }
+    },
+    {
+      "name": "conditional_return_hit",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "8b7516243fde97a1ae329663ff073167b54121f492857f1b171305c69095bb22"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "48fb492b15ad65415a9b955100a7aea4470c93c191aba05863ee50beb6e7254b"
+        }
+      }
+    },
+    {
+      "name": "input_version_invalidation",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "b70ab27cd9bcab9591112b7c6cefeca415a17c0d6e974d43b5974b5f94825f8f"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "fa047fdb5f0e6a92ddc5cf145da00935eec8960fe4b5695513edf6afcb3e3813"
+        }
+      }
+    },
+    {
+      "name": "parameter_version_invalidation",
+      "outputs": {
+        "latent": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "b70ab27cd9bcab9591112b7c6cefeca415a17c0d6e974d43b5974b5f94825f8f"
+        },
+        "camera": {
+          "bitwise_eq": true,
+          "max_abs": 0.0,
+          "sha256": "fa047fdb5f0e6a92ddc5cf145da00935eec8960fe4b5695513edf6afcb3e3813"
+        }
+      }
+    }
+  ],
+  "cache": {
+    "kind": "exact immutable condition subgraph memoization",
+    "counts": {
+      "misses": 4,
+      "hits": 3,
+      "evictions": 2
+    },
+    "module_hits": {
+      "cond_projection_1": 3,
+      "cond_projection_2": 3,
+      "context_rope_0": 3,
+      "context_refiner_0": 3,
+      "context_rope_1": 3,
+      "context_refiner_1": 3
+    },
+    "module_misses": {
+      "cond_projection_1": 4,
+      "cond_projection_2": 4,
+      "context_rope_0": 4,
+      "context_refiner_0": 4,
+      "context_rope_1": 4,
+      "context_refiner_1": 4
+    },
+    "cold_build_gpu_ms_by_module": {
+      "cond_projection_1": 2.626317024230957,
+      "cond_projection_2": 0.46723899990320206,
+      "context_rope_0": 2.1909980177879333,
+      "context_refiner_0": 30.271883964538574,
+      "context_rope_1": 2.0871569514274597,
+      "context_refiner_1": 30.17272424697876
+    },
+    "cold_build_gpu_ms_total": 67.81631920486689,
+    "peak_entries": 2,
+    "peak_cached_mib": 160.1953125,
+    "capacity": 2,
+    "cleared_at_lifecycle_exit": true,
+    "note": "Cold-build cost is measured; its extrapolation is not an E2E speedup. Input/model in-place changes must use versioned PyTorch operations."
+  },
+  "note": "Synthetic full-shape conditions; real 50-step E2E visual acceptance is a separate gate."
+}

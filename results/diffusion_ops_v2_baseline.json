@@ -1,0 +1,118 @@
+{
+  "library": {
+    "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+    "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+    "so_mtime": 1795726458.3092115,
+    "so_bytes": 675720
+  },
+  "gemm": [
+    {
+      "name": "Qwen_proj_2400",
+      "M": 2400,
+      "N": 4096,
+      "K": 4096,
+      "triton_ms": 2.3253,
+      "hip_ms": 1.3196,
+      "speedup": 1.762,
+      "hip_tops": 61.03,
+      "max_abs": 0.0,
+      "bitwise_eq": true
+    },
+    {
+      "name": "Qwen_up_4964",
+      "M": 4964,
+      "N": 24576,
+      "K": 4096,
+      "triton_ms": 27.0147,
+      "hip_ms": 15.1394,
+      "speedup": 1.784,
+      "hip_tops": 66.01,
+      "max_abs": 0.0,
+      "bitwise_eq": true
+    },
+    {
+      "name": "Qwen_down_4964",
+      "M": 4964,
+      "N": 4096,
+      "K": 12288,
+      "triton_ms": 13.3244,
+      "hip_ms": 8.0373,
+      "speedup": 1.658,
+      "hip_tops": 62.17,
+      "max_abs": 0.0,
+      "bitwise_eq": true
+    },
+    {
+      "name": "MOSS_up_1061",
+      "M": 1061,
+      "N": 16384,
+      "K": 3072,
+      "triton_ms": 3.1039,
+      "hip_ms": 1.7163,
+      "speedup": 1.808,
+      "hip_tops": 62.23,
+      "max_abs": 0.0,
+      "bitwise_eq": true
+    },
+    {
+      "name": "MOSS_down_1061",
+      "M": 1061,
+      "N": 3072,
+      "K": 8192,
+      "triton_ms": 2.3858,
+      "hip_ms": 0.8488,
+      "speedup": 2.811,
+      "hip_tops": 62.92,
+      "max_abs": 0.0,
+      "bitwise_eq": true
+    }
+  ],
+  "convrot_quant": [
+    {
+      "name": "RotQ_4964x4096",
+      "M": 4964,
+      "W": 4096,
+      "act": "none",
+      "base_ms": 0.5626,
+      "hip_ms": 0.1465,
+      "speedup": 3.841,
+      "scale_max_abs": 3.3527612686157227e-08,
+      "i8_exact_match_pct": 99.999
+    },
+    {
+      "name": "SwiGLU_4964x12288",
+      "M": 4964,
+      "W": 24576,
+      "act": "swiglu",
+      "base_ms": 5.8015,
+      "hip_ms": 1.1722,
+      "speedup": 4.949,
+      "scale_max_abs": 2.2351741790771484e-08,
+      "i8_exact_match_pct": 99.999
+    }
+  ],
+  "head_chunked_attention": [
+    {
+      "name": "Qwen_960x640",
+      "S": 2656,
+      "H": 32,
+      "D": 128,
+      "attention_split_ms": 17.181,
+      "head_chunked_ms": 13.298,
+      "speedup": 1.292,
+      "max_abs": 5.4016709327697754e-08,
+      "full_score_mib": 861.1
+    },
+    {
+      "name": "Qwen_1152x768_2ref",
+      "S": 7168,
+      "H": 32,
+      "D": 128,
+      "attention_split_ms": 140.962,
+      "head_chunked_ms": 128.249,
+      "speedup": 1.099,
+      "max_abs": 6.426125764846802e-08,
+      "full_score_mib": 6272.0
+    }
+  ]
+}

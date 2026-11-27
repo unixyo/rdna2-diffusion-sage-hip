@@ -1,0 +1,42 @@
+[
+  {
+    "name": "v3_bm128",
+    "source_sha256": "a49fdccbb48f34dce12da681b61c0eddd6378798f5c0aea1773398c3d26ec569",
+    "returncode": 0,
+    "kernels": 14,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_bm128_build.log"
+  },
+  {
+    "name": "v3_unroll2",
+    "source_sha256": "ec9fa1ba6aeef10bae599d8e3f193e48c6a64a619590df986e54f3faa6aa0903",
+    "returncode": 0,
+    "kernels": 14,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_unroll2_build.log"
+  },
+  {
+    "name": "d64_v2_lds32",
+    "source_sha256": "58fc4b908e6d39dd36a6144bcbb4ddb10e0f62036acb449adc5d1cf5ac70168c",
+    "returncode": 0,
+    "kernels": 3,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_lds32_build.log"
+  },
+  {
+    "name": "d64_v2_lds32_u2",
+    "source_sha256": "f2f456a3dfa0ad7cbbb57c40f325342cc8cc7c9c04b02d913544e22e267e6334",
+    "returncode": 0,
+    "kernels": 3,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_lds32_u2_build.log"
+  },
+  {
+    "name": "d64_v2_unroll2",
+    "source_sha256": "ef613d6d92299baf53d988c1a9fa37c3eb26243eddb3313bfa5b657f81317ab2",
+    "returncode": 0,
+    "kernels": 3,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_unroll2_build.log"
+  }
+]

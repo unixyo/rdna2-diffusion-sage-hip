@@ -1,0 +1,328 @@
+{
+  "method": "nested CUDA events over every complete denoiser forward",
+  "timing_not_for_speedup": true,
+  "limitations": "Diagnostic CUDA events and Python wrappers add overhead. Event intervals follow the current stream; asynchronous transfers may overlap. Fused norm/RoPE cannot be split exactly. int8_linear_overhead excludes recorded Direct HIP GEMM and recorded prologues; in base mode it includes the original Triton GEMM. Unclassified work includes unwrapped ops, layout, loading and host dispatch gaps.",
+  "recorded_regions": 3617,
+  "denoiser_gpu_event_ms": 4634.69287109375,
+  "attention_exclusive_ms": 1257.5249344035983,
+  "non_attention_exclusive_ms": 3377.1679366901517,
+  "attention_fraction": 0.2713286445034345,
+  "categories": {
+    "denoiser_unclassified": {
+      "calls": 1,
+      "inclusive_ms": 4634.69287109375,
+      "exclusive_ms": 124.21934433095157,
+      "exclusive_fraction": 0.02680206602377016
+    },
+    "float_linear": {
+      "calls": 572,
+      "inclusive_ms": 1550.5598076209426,
+      "exclusive_ms": 39.771181367337704,
+      "exclusive_fraction": 0.008581190269454041
+    },
+    "fused_norm_rope": {
+      "calls": 176,
+      "inclusive_ms": 85.37517880089581,
+      "exclusive_ms": 85.37517880089581,
+      "exclusive_fraction": 0.01842089242490581
+    },
+    "attention": {
+      "calls": 176,
+      "inclusive_ms": 1257.5249344035983,
+      "exclusive_ms": 1257.5249344035983,
+      "exclusive_fraction": 0.2713286445034345
+    },
+    "norm_modulation": {
+      "calls": 340,
+      "inclusive_ms": 41.607849940657616,
+      "exclusive_ms": 41.607849940657616,
+      "exclusive_fraction": 0.008977477277979479
+    },
+    "int8_linear_overhead": {
+      "calls": 672,
+      "inclusive_ms": 3086.194382250309,
+      "exclusive_ms": 10.229286633431911,
+      "exclusive_fraction": 0.002207112082276529
+    },
+    "activation_rotation_quant": {
+      "calls": 1008,
+      "inclusive_ms": 1102.2367660179734,
+      "exclusive_ms": 1102.2367660179734,
+      "exclusive_fraction": 0.23782304387256076
+    },
+    "direct_int8_gemm": {
+      "calls": 672,
+      "inclusive_ms": 1973.7283295989037,
+      "exclusive_ms": 1973.7283295989037,
+      "exclusive_fraction": 0.4258595735456187
+    }
+  },
+  "attention_shapes": [
+    {
+      "batch": 1,
+      "heads": 24,
+      "Sq": 37,
+      "Sk": 37,
+      "head_dim": 128,
+      "dtype": "torch.float32",
+      "calls": 8
+    },
+    {
+      "batch": 1,
+      "heads": 24,
+      "Sq": 3493,
+      "Sk": 3493,
+      "head_dim": 128,
+      "dtype": "torch.float32",
+      "calls": 168
+    }
+  ],
+  "instrumented_forward_host_span_s": 4.636558237994905,
+  "model": "moss",
+  "scope": "one complete KSampler invocation including all diffusion steps",
+  "installed_callables": [
+    "rdna2_hip_ops.hip_int8_gemm_dequant",
+    "rdna2_hip_ops.hip_convrot256_quant",
+    "comfy_kitchen.backends.eager.quantization._apply_input_act",
+    "comfy_kitchen.backends.eager.quantization._rotate_activation",
+    "comfy_kitchen.backends.eager.quantization.quantize_int8_rowwise",
+    "torch.nn.functional.linear",
+    "torch.nn.functional.layer_norm",
+    "comfy.rmsnorm.rms_norm",
+    "comfy_kitchen.rms_rope",
+    "comfy_kitchen.rms_rope1",
+    "comfy_kitchen.rms_rope_split_half",
+    "comfy_kitchen.rms_rope_split_half1",
+    "comfy_kitchen.adaln",
+    "comfy_kitchen.rms_adaln",
+    "comfy_kitchen.backends.eager.int8_linear",
+    "comfy.ops.scaled_dot_product_attention"
+  ],
+  "missing_optional_callables": [
+    "rms_norm"
+  ],
+  "gemm_shapes": [
+    {
+      "category": "direct_int8_gemm",
+      "M": 3493,
+      "N": 3072,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.int8",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "direct_int8_gemm",
+      "M": 3493,
+      "N": 3072,
+      "K": 8192,
+      "input_width_before_activation": 8192,
+      "input_dtype": "torch.int8",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "direct_int8_gemm",
+      "M": 3493,
+      "N": 9216,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.int8",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "direct_int8_gemm",
+      "M": 3493,
+      "N": 16384,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.int8",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "float_linear",
+      "M": 1,
+      "N": 3072,
+      "K": 256,
+      "input_width_before_activation": 256,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 1,
+      "N": 3072,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 1,
+      "N": 6144,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 1,
+      "N": 18432,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 37,
+      "N": 3072,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 8
+    },
+    {
+      "category": "float_linear",
+      "M": 37,
+      "N": 3072,
+      "K": 4096,
+      "input_width_before_activation": 4096,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 37,
+      "N": 3072,
+      "K": 8192,
+      "input_width_before_activation": 8192,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 8
+    },
+    {
+      "category": "float_linear",
+      "M": 37,
+      "N": 8192,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 16
+    },
+    {
+      "category": "float_linear",
+      "M": 37,
+      "N": 9216,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 8
+    },
+    {
+      "category": "float_linear",
+      "M": 3456,
+      "N": 128,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 3456,
+      "N": 3072,
+      "K": 128,
+      "input_width_before_activation": 128,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 4
+    },
+    {
+      "category": "float_linear",
+      "M": 3493,
+      "N": 3072,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 168
+    },
+    {
+      "category": "float_linear",
+      "M": 3493,
+      "N": 9216,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 168
+    },
+    {
+      "category": "float_linear",
+      "M": 3493,
+      "N": 16384,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.float32",
+      "calls": 168
+    },
+    {
+      "category": "int8_linear_overhead",
+      "M": 3493,
+      "N": 3072,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "int8_linear_overhead",
+      "M": 3493,
+      "N": 3072,
+      "K": 8192,
+      "input_width_before_activation": 16384,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "int8_linear_overhead",
+      "M": 3493,
+      "N": 9216,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    },
+    {
+      "category": "int8_linear_overhead",
+      "M": 3493,
+      "N": 16384,
+      "K": 3072,
+      "input_width_before_activation": 3072,
+      "input_dtype": "torch.float32",
+      "weight_dtype": "torch.int8",
+      "calls": 168
+    }
+  ],
+  "metadata_errors": {},
+  "shape_count_note": "Observed callable entries. Nested categories are not additive; Direct HIP attempts must be read with harness hit/fallback counters."
+}

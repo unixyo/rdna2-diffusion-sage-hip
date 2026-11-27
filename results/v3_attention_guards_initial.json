@@ -1,0 +1,451 @@
+{
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "device": "AMD Radeon RX 6900 XT",
+  "pass": true,
+  "rows": [
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        3,
+        31,
+        67,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.00026191052165813744,
+      "max_abs": 0.00026673078536987305,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        3,
+        31,
+        67,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.010972656309604645,
+      "max_abs": 0.010362744331359863,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        2,
+        2,
+        65,
+        33,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.0002580064465291798,
+      "max_abs": 0.0006034374237060547,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        2,
+        2,
+        65,
+        33,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.009872321970760822,
+      "max_abs": 0.02089938521385193,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        65,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.0002624387270770967,
+      "max_abs": 0.00039446353912353516,
+      "finite": true,
+      "repeat_equal_16": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        65,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.01222397293895483,
+      "max_abs": 0.019136786460876465,
+      "finite": true,
+      "repeat_equal_16": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        33,
+        129,
+        64
+      ],
+      "causal": true,
+      "nrmse": 0.00022717213141731918,
+      "max_abs": 0.0006265640258789062,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        33,
+        129,
+        64
+      ],
+      "causal": true,
+      "nrmse": 0.007655774243175983,
+      "max_abs": 0.020785868167877197,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        1,
+        129,
+        33,
+        64
+      ],
+      "causal": true,
+      "nrmse": 0.0002441934193484485,
+      "max_abs": 0.0006582736968994141,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        1,
+        129,
+        33,
+        64
+      ],
+      "causal": true,
+      "nrmse": 0.010667339898645878,
+      "max_abs": 0.0331152081489563,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        256,
+        257,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.00026823187363334,
+      "max_abs": 0.00015157461166381836,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        256,
+        257,
+        64
+      ],
+      "causal": false,
+      "nrmse": 0.011591359972953796,
+      "max_abs": 0.007165923714637756,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "d": 64,
+      "guards": "dtype/device/empty/mismatch/layout/alignment/scale",
+      "nan": "Q/K/V propagated; other head finite"
+    },
+    {
+      "mode": "sage",
+      "d": 64,
+      "guards": "dtype/device/empty/mismatch/layout/alignment/scale",
+      "nan": "Q/K/V propagated; other head finite"
+    },
+    {
+      "mode": "sage",
+      "d": 64,
+      "k_mean_shift": true,
+      "nrmse": 0.01280973944813013,
+      "max_abs": 0.018086791038513184,
+      "finite": true
+    },
+    {
+      "d": 64,
+      "per_stream_scratch_equal": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        1,
+        1,
+        1,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        3,
+        31,
+        67,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.0002607721835374832,
+      "max_abs": 0.00035250186920166016,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        3,
+        31,
+        67,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.01262661349028349,
+      "max_abs": 0.015568211674690247,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        2,
+        2,
+        65,
+        33,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.00025792172527872026,
+      "max_abs": 0.00047767162322998047,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        2,
+        2,
+        65,
+        33,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.010794170200824738,
+      "max_abs": 0.025088071823120117,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        129,
+        65,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.0002627434441819787,
+      "max_abs": 0.00040209293365478516,
+      "finite": true,
+      "repeat_equal_16": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        129,
+        65,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.01093257125467062,
+      "max_abs": 0.01817399263381958,
+      "finite": true,
+      "repeat_equal_16": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        33,
+        129,
+        128
+      ],
+      "causal": true,
+      "nrmse": 0.00022490814444608986,
+      "max_abs": 0.0006930828094482422,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        33,
+        129,
+        128
+      ],
+      "causal": true,
+      "nrmse": 0.007875856943428516,
+      "max_abs": 0.017424941062927246,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        1,
+        129,
+        33,
+        128
+      ],
+      "causal": true,
+      "nrmse": 0.0002408489235676825,
+      "max_abs": 0.0005552768707275391,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        1,
+        129,
+        33,
+        128
+      ],
+      "causal": true,
+      "nrmse": 0.010995403863489628,
+      "max_abs": 0.024499058723449707,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "shape": [
+        1,
+        2,
+        256,
+        257,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.0002682459307834506,
+      "max_abs": 0.0001659095287322998,
+      "finite": true
+    },
+    {
+      "mode": "sage",
+      "shape": [
+        1,
+        2,
+        256,
+        257,
+        128
+      ],
+      "causal": false,
+      "nrmse": 0.0125657944008708,
+      "max_abs": 0.008421897888183594,
+      "finite": true
+    },
+    {
+      "mode": "flash",
+      "d": 128,
+      "guards": "dtype/device/empty/mismatch/layout/alignment/scale",
+      "nan": "Q/K/V propagated; other head finite"
+    },
+    {
+      "mode": "sage",
+      "d": 128,
+      "guards": "dtype/device/empty/mismatch/layout/alignment/scale",
+      "nan": "Q/K/V propagated; other head finite"
+    },
+    {
+      "mode": "sage",
+      "d": 128,
+      "k_mean_shift": true,
+      "nrmse": 0.01178627461194992,
+      "max_abs": 0.01603764295578003,
+      "finite": true
+    },
+    {
+      "d": 128,
+      "per_stream_scratch_equal": true
+    }
+  ]
+}

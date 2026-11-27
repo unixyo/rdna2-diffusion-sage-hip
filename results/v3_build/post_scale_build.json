@@ -1,0 +1,1233 @@
+{
+  "created_utc": "2026-11-27T07:50:45.871134+00:00",
+  "kind": "post_build_provenance_and_resource_gate",
+  "gpu_execution": false,
+  "build_script": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/build.sh",
+    "exists": true,
+    "bytes": 1670,
+    "mtime_ns": 1795761908187737693,
+    "sha256": "ef8e210db36e4ef83db8235e47aa67648706603c86a741ce085a3f5387188d4e"
+  },
+  "compiler_probe_scope": "current post-build environment; run in the same environment as build.sh",
+  "environment": {
+    "GPU_ARCH": null,
+    "HIPCC": null,
+    "HIP_CLANG_PATH": null,
+    "ROCM_PATH": null,
+    "HIP_PATH": null,
+    "CXX": null,
+    "PYTHON_BIN": null
+  },
+  "hip": [
+    {
+      "source": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_attention_v3.hip",
+        "exists": true,
+        "bytes": 18256,
+        "mtime_ns": 1795765690054040118,
+        "sha256": "b3eec2c362ba4096d561cc0e3ff70374aa2304ff0ac924396008ac7a6fd9658f"
+      },
+      "binary": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "bytes": 219928,
+        "mtime_ns": 1795765824025093024,
+        "sha256": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba"
+      },
+      "resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_attention_v3_build.log",
+        "exists": true,
+        "bytes": 23089,
+        "mtime_ns": 1795765823394482284,
+        "sha256": "c51bd6a8c4f0547b4b5d0118350158e56e1f4c065c94ec59d63f779b487a43bf"
+      },
+      "tracked_resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/rdna2_attention_v3_resources.txt",
+        "exists": true,
+        "bytes": 23089,
+        "mtime_ns": 1795765845871736088,
+        "sha256": "c51bd6a8c4f0547b4b5d0118350158e56e1f4c065c94ec59d63f779b487a43bf"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb0ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 224,
+            "sgprs": 29,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb0ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 216,
+            "sgprs": 29,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb0ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 41,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb0ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 42,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z14rdna2_kmean_v3ILi128EEvPK6__halfPfi",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 12,
+            "sgprs": 12,
+            "lds_bytes_per_block": 1024,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi128ELb0EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi128ELb1EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb1ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 217,
+            "sgprs": 62,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb1ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 210,
+            "sgprs": 61,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z14rdna2_kmean_v3ILi64EEvPK6__halfPfi",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 12,
+            "lds_bytes_per_block": 1024,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi64ELb0EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 27,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi64ELb1EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 27,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb1ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 62,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb1ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 61,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 6
+          }
+        ],
+        "kernel_count": 14,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip",
+        "exists": true,
+        "bytes": 35143,
+        "mtime_ns": 1795763837089656680,
+        "sha256": "a8334b35d806967a740f3595e5cfdd373a81a7cb80083760e6bc340a3cb1914a"
+      },
+      "binary": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "bytes": 981792,
+        "mtime_ns": 1795765830484467582,
+        "sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05"
+      },
+      "resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_diffusion_build.log",
+        "exists": true,
+        "bytes": 107163,
+        "mtime_ns": 1795765829637469339,
+        "sha256": "bca0214f72fac4e248e3a59a8b1a12fbda3d5271356ea7582f09c90a672539f9"
+      },
+      "tracked_resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/rdna2_diffusion_resources.txt",
+        "exists": true,
+        "bytes": 107163,
+        "mtime_ns": 1795765845874211191,
+        "sha256": "bca0214f72fac4e248e3a59a8b1a12fbda3d5271356ea7582f09c90a672539f9"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z34rdna2_sdot4_128x128x64_splitk_prodPKaS0_Piiiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 23,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb0ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb0ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb1ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 34,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb1ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 34,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb0ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 19,
+            "sgprs": 33,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb0ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 19,
+            "sgprs": 33,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb1ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 36,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb1ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 36,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 106,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 106,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 32,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 32,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 120,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 105,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 104,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 118,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 103,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi0ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 18,
+            "lds_bytes_per_block": 36,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi1ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 40,
+            "sgprs": 20,
+            "lds_bytes_per_block": 36,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi2ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 19,
+            "lds_bytes_per_block": 36,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi0ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 18,
+            "lds_bytes_per_block": 36,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi1ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 38,
+            "sgprs": 20,
+            "lds_bytes_per_block": 36,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi2ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 20,
+            "lds_bytes_per_block": 36,
+            "occupancy_waves_per_simd": 16
+          }
+        ],
+        "kernel_count": 67,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_idol_attention_v3.hip",
+        "exists": true,
+        "bytes": 25424,
+        "mtime_ns": 1795765690054143818,
+        "sha256": "9b8b53b6ac6be6bb1f4c716e92a65df44a4da68e000355136cb1ee7b8c911027"
+      },
+      "binary": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "bytes": 62088,
+        "mtime_ns": 1795765831843464764,
+        "sha256": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+      },
+      "resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_idol_attention_v3_build.log",
+        "exists": true,
+        "bytes": 5048,
+        "mtime_ns": 1795765831255465983,
+        "sha256": "8dae31f373d85edcb212a48145e88a49e43d5f021ae8b72106aed0430732c35a"
+      },
+      "tracked_resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/rdna2_idol_attention_v3_resources.txt",
+        "exists": true,
+        "bytes": 5048,
+        "mtime_ns": 1795765845879176246,
+        "sha256": "8dae31f373d85edcb212a48145e88a49e43d5f021ae8b72106aed0430732c35a"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z31rdna2_idol_quant_block64_d64_v3PK6__halfPaPfiifb",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 30,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16448,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z26rdna2_idol_sage_d64_v3_fwdPKaS0_PK6__halfS3_PKfS5_PS1_iiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 38,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z27rdna2_idol_flash_d64_v3_fwdPK6__halfS1_S1_PS_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 178,
+            "sgprs": 31,
+            "lds_bytes_per_block": 51200,
+            "occupancy_waves_per_simd": 4
+          }
+        ],
+        "kernel_count": 3,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip",
+        "exists": true,
+        "bytes": 28108,
+        "mtime_ns": 1795760111630002703,
+        "sha256": "7428f441206d8e2d70406f3738d14ef709a0dbd2806f7f06fdda91c6b6ed164d"
+      },
+      "binary": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_sage_flash_d64_v2.so",
+        "exists": true,
+        "bytes": 53888,
+        "mtime_ns": 1795765833150413984,
+        "sha256": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+      },
+      "resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2_build.log",
+        "exists": true,
+        "bytes": 5009,
+        "mtime_ns": 1795765832552463294,
+        "sha256": "d113fdfbee36b75be0f027f723050293ba2e1180b8eac18ebf2d206e61e325b2"
+      },
+      "tracked_resource_log": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/rdna2_sage_flash_d64_v2_resources.txt",
+        "exists": true,
+        "bytes": 5009,
+        "mtime_ns": 1795765845879735792,
+        "sha256": "d113fdfbee36b75be0f027f723050293ba2e1180b8eac18ebf2d206e61e325b2"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z26rdna2_quant_block64_d64_v2PK6__halfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 18,
+            "lds_bytes_per_block": 16416,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z30rdna2_sage_attn_d64_128x64_fwdPKaS0_PK6__halfPKfS5_PS1_iiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 118,
+            "sgprs": 32,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_flash_attn_d64_128x64_fwdPK6__halfS1_S1_PS_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 127,
+            "sgprs": 25,
+            "lds_bytes_per_block": 34304,
+            "occupancy_waves_per_simd": 6
+          }
+        ],
+        "kernel_count": 3,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    }
+  ],
+  "compilers": {
+    "hipcc": {
+      "requested": "hipcc",
+      "resolved": "/usr/bin/hipcc",
+      "executable": {
+        "path": "/usr/bin/hipcc",
+        "exists": true,
+        "bytes": 265640,
+        "mtime_ns": 1780244736000000000,
+        "sha256": "e476d4f6ca32c116698c2de09be5736ddade71b9435bb2e28e874d1ed9999ac1"
+      },
+      "exit_code": 0,
+      "stdout": "HIP version: 7.15.0-0000000\nUbuntu clang version 22.1.8 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-22/bin\n",
+      "stderr": "",
+      "pass_": true
+    },
+    "cxx": {
+      "requested": "g++",
+      "resolved": "/usr/bin/g++",
+      "executable": {
+        "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+        "exists": true,
+        "bytes": 1325784,
+        "mtime_ns": 1789715024000000000,
+        "sha256": "938bf01003e39bb273db5fd6293d639344429931616adf69749f4c43f804f887"
+      },
+      "exit_code": 0,
+      "stdout": "g++ (Ubuntu 15.3.0-4ubuntu1) 15.3.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "pass_": true
+    }
+  },
+  "cpp": {
+    "source_sha256": "5e0ddc41aeb180a5fd7e49b5594b8d661f382092ae0c0e46f6311e807c0c6724",
+    "source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "5e0ddc41aeb180a5fd7e49b5594b8d661f382092ae0c0e46f6311e807c0c6724",
+      "rdna2_idol_cpp.inc": "d73ce397a4f041ccb6dceb4baaa214a8a400be3bc1c2e0b41f726e4e9dc9b517"
+    },
+    "compile_command": [
+      "g++",
+      "-O3",
+      "-fPIC",
+      "-std=c++17",
+      "-D__HIP_PLATFORM_AMD__",
+      "-DUSE_ROCM",
+      "-D_GLIBCXX_USE_CXX11_ABI=1",
+      "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-unused-parameter",
+      "-isystem",
+      "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+      "-isystem",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+      "-isystem",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+      "-c",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+      "-o",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+    ],
+    "torch_version": "2.12.0+rocm10.2.0a20261011",
+    "torch_hip": "7.17.26405",
+    "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+    "cxx11_abi": true,
+    "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+    "extension_sha256": "4de2bf8d2eb3d01786df8f56cb0d2fc1af744eadbcd267a67c9c835e15c52502",
+    "hip_library_sha256": {
+      "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+      "librdna2_attention_v3.so": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+      "librdna2_idol_attention_v3.so": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+    },
+    "link_command": [
+      "g++",
+      "-shared",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+      "-L~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src",
+      "-lrdna2_diffusion",
+      "-lrdna2_attention_v3",
+      "-lrdna2_idol_attention_v3",
+      "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+      "-ltorch",
+      "-ltorch_python",
+      "-lc10",
+      "-lc10_hip",
+      "-Wl,-rpath,$ORIGIN/../..",
+      "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+      "-o",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+    ],
+    "compile_reused": false,
+    "compile_stderr_bytes": 0,
+    "link_stderr_bytes": 0,
+    "build_wall_s": 11.63113944500219,
+    "extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+    "extension_exists": true,
+    "actual_extension_sha256": "4de2bf8d2eb3d01786df8f56cb0d2fc1af744eadbcd267a67c9c835e15c52502",
+    "manifest_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+    "manifest_exists": true,
+    "manifest_sha256": "86bd628372b3ab9abea4b4136fc9226b64830aaf77d1f75d405ffe9bed48e48a",
+    "loaded": false,
+    "loaded_extension_path": null,
+    "runtime_abi": {
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "python_cache_tag": "cpython-312",
+      "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "cxx11_abi": true
+    },
+    "actual_source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "5e0ddc41aeb180a5fd7e49b5594b8d661f382092ae0c0e46f6311e807c0c6724",
+      "rdna2_idol_cpp.inc": "d73ce397a4f041ccb6dceb4baaa214a8a400be3bc1c2e0b41f726e4e9dc9b517"
+    },
+    "source_files_match_manifest": true,
+    "extension_matches_manifest": true,
+    "actual_hip_libraries": {
+      "librdna2_diffusion.so": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "bytes": 981792,
+        "mtime_ns": 1795765830484467582,
+        "sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05"
+      },
+      "librdna2_attention_v3.so": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "bytes": 219928,
+        "mtime_ns": 1795765824025093024,
+        "sha256": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba"
+      },
+      "librdna2_idol_attention_v3.so": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "bytes": 62088,
+        "mtime_ns": 1795765831843464764,
+        "sha256": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+      }
+    },
+    "stderr_logs": {
+      "compile": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/cpp_cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1.stderr.log",
+        "exists": true,
+        "bytes": 0,
+        "mtime_ns": 1795765845608436221,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tracked_copy": {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/cpp_compile_stderr.txt",
+          "exists": true,
+          "bytes": 0,
+          "mtime_ns": 1795765846759433834,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "link": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/cpp_cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1.link.stderr.log",
+        "exists": true,
+        "bytes": 0,
+        "mtime_ns": 1795765845659436115,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tracked_copy": {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/cpp_link_stderr.txt",
+          "exists": true,
+          "bytes": 0,
+          "mtime_ns": 1795765846759433834,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "manifest_copy": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_build/resource_logs/cpp_manifest.json",
+      "exists": true,
+      "bytes": 2880,
+      "mtime_ns": 1795765846760935598,
+      "sha256": "86bd628372b3ab9abea4b4136fc9226b64830aaf77d1f75d405ffe9bed48e48a"
+    }
+  },
+  "total_kernels": 87,
+  "errors": [],
+  "pass": true
+}

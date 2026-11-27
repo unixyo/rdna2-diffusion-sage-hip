@@ -1,0 +1,31 @@
+{
+  "variant": "triton_ref",
+  "steps": 50,
+  "wall_total_s": 287.1199756309943,
+  "denoise_s": 263.279397507009,
+  "preprocess_s": 0.0004583370027830824,
+  "preprocessing_included": false,
+  "timing_not_for_speedup": false,
+  "peak_alloc_mib": 6918.00830078125,
+  "hip_attn_hits": {
+    "n": 0,
+    "triton_ref": 2864
+  },
+  "condition_cache": null,
+  "timing_scope": "prepared_input_replay",
+  "libraries_sha256_before_sample": {
+    "librdna2_attention_v3.so": "6d4cf408c6a268824ef53dae068df9f0309710bd609afd1ea02028bb756d0b8f",
+    "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+    "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+  },
+  "input": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/obj-lunchbox_input.png",
+    "shape": [
+      1024,
+      1024,
+      3
+    ],
+    "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+    "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "final_build": "results/v3_build/final_build.json",
+  "post_scale_reference": "results/v3_scale_patch_normal_parity.json",
+  "gpu_execution": false,
+  "total_kernels": 89,
+  "cpp_compile_stderr_bytes": 0,
+  "cpp_link_stderr_bytes": 0,
+  "libraries": [
+    {
+      "kind": "general",
+      "post_scale_sha256": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+      "final_sha256": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+      "unchanged": true
+    },
+    {
+      "kind": "idol",
+      "post_scale_sha256": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2",
+      "final_sha256": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2",
+      "unchanged": true
+    }
+  ]
+}

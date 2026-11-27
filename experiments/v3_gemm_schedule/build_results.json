@@ -1,0 +1,112 @@
+{
+  "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip",
+  "source_sha256": "4bb9db09c2d55d685c15629b9af8da313893d0b296ffd96d63b952e60668754d",
+  "hypothesis": "Reduce kk loop/scheduler constraints without changing int32 arithmetic or epilogue",
+  "gpu_execution": false,
+  "variants": [
+    {
+      "name": "baseline",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/baseline.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_baseline.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.454976278997492,
+      "source_sha256": "f7ce99a232362240242cd32af787c37c35615ab6ee53417c0359bb30d64c4f0a",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_baseline.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/baseline.hip",
+      "pass": true,
+      "library_sha256": "c5669a1cc7ef3df96eff8f76ffc685dadbfcb1188cc63e146f98a8748262b70e"
+    },
+    {
+      "name": "unroll2",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/unroll2.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_unroll2.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.510253057000227,
+      "source_sha256": "24f5c873b933f4e047c29b0e290c0bddca7b89c82eaa5b83a40dacd963e506a0",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_unroll2.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/unroll2.hip",
+      "pass": true,
+      "library_sha256": "d84800cc9eb2f17154635b4bb62f6b1a087bcfe1fd906a5edb5b8ee2de1c6fda"
+    },
+    {
+      "name": "unroll4",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/unroll4.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_unroll4.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.6622971479955595,
+      "source_sha256": "00064280c0d086a56c319068fd1fa6c95ab07ce08ae3a886bafa55877af1f9a8",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_unroll4.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/unroll4.hip",
+      "pass": true,
+      "library_sha256": "929b3b121a3a23dcc3a089e78f2d7f7bb9d7bad3385dea1cd41edbc908c8f08b"
+    },
+    {
+      "name": "free_unroll2",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/free_unroll2.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_free_unroll2.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.505839128003572,
+      "source_sha256": "d52958d2fed6b35b87d50663f59eee8f0d761288dc14d31e8767825261ec368b",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_free_unroll2.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/free_unroll2.hip",
+      "pass": true,
+      "library_sha256": "521f8b5110501c2747f80f5ced39c7c94c474d157ce85e1838673da30dd2e029"
+    }
+  ]
+}

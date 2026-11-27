@@ -1,0 +1,81 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "selected_idol_cpp_guards",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_attention_schedule/test_selected_idol.py",
+        "--cpp",
+        "--out",
+        "results/v3_idol_selected_guards.json"
+      ]
+    },
+    {
+      "name": "cpp_dispatch",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_cpp_dispatch.py",
+        "--out",
+        "results/v3_cpp_dispatch.json"
+      ]
+    },
+    {
+      "name": "build_provenance",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/summarize_build.py"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "selected_idol_cpp_guards",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_attention_schedule/test_selected_idol.py",
+        "--cpp",
+        "--out",
+        "results/v3_idol_selected_guards.json"
+      ],
+      "started_unix": 1795764480.5212536,
+      "wall_s": 2.966893064993201,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_04/00_selected_idol_cpp_guards.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_04/00_selected_idol_cpp_guards.stderr.txt"
+    },
+    {
+      "name": "cpp_dispatch",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_cpp_dispatch.py",
+        "--out",
+        "results/v3_cpp_dispatch.json"
+      ],
+      "started_unix": 1795764483.4884717,
+      "wall_s": 2.238691883001593,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_04/01_cpp_dispatch.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_04/01_cpp_dispatch.stderr.txt"
+    },
+    {
+      "name": "build_provenance",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/summarize_build.py"
+      ],
+      "started_unix": 1795764485.7274568,
+      "wall_s": 1.0627209000085713,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_04/02_build_provenance.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_04/02_build_provenance.stderr.txt"
+    }
+  ],
+  "passed": true
+}

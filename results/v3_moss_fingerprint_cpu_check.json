@@ -1,0 +1,9 @@
+{
+  "cpu_only": true,
+  "gpu_initialized": false,
+  "fingerprint_solver_passthrough": true,
+  "restore_on_exception": true,
+  "recorder_absent_passthrough": true,
+  "python_ast_files": 25,
+  "report_missing_relative_links": []
+}

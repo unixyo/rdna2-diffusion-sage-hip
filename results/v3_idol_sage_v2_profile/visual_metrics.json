@@ -1,0 +1,123 @@
+{
+  "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/preview_512",
+  "reference": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/preview",
+  "views": [
+    {
+      "name": "orbit_00_000.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.6435737609863281,
+      "rmse_rgb_255": 3.4906697273254395,
+      "max_rgb_diff_255": 120.0,
+      "pct_channels_gt10": 1.4905293782552085,
+      "candidate_sha256": "40bf7d855c8ef625bfb080e493cb628ed13203b28a1805347540b3433db59bce",
+      "reference_sha256": "d0274874c083c23830151e6c688e44e483b3c2f667dedb0a2236d50665277020"
+    },
+    {
+      "name": "orbit_01_045.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.781365692615509,
+      "rmse_rgb_255": 4.751201152801514,
+      "max_rgb_diff_255": 187.0,
+      "pct_channels_gt10": 2.082061767578125,
+      "candidate_sha256": "e7d1d02c40daa178a55a1c629cec9974477201e70899f4e512642765510ce8a2",
+      "reference_sha256": "790da9cc1e253612e73208e8ec60fc35a6eebb9211c679a28bde30b1c4f0cf01"
+    },
+    {
+      "name": "orbit_02_090.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.7267634272575378,
+      "rmse_rgb_255": 3.734030246734619,
+      "max_rgb_diff_255": 134.0,
+      "pct_channels_gt10": 1.84173583984375,
+      "candidate_sha256": "eae1fb3af1e344b87545cda716595ddae89ef8deac3b3ac72b4a2f57ff332157",
+      "reference_sha256": "3b8bff01758bf01c7f76d35aef02702e9b45e9c6186f9f68c6d3eb6978353b81"
+    },
+    {
+      "name": "orbit_03_135.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.5540962219238281,
+      "rmse_rgb_255": 2.893890619277954,
+      "max_rgb_diff_255": 97.0,
+      "pct_channels_gt10": 1.2354532877604165,
+      "candidate_sha256": "393414e549242edd904af4acddb63df7e210a25373013f8f4a888b2f08aa62f7",
+      "reference_sha256": "98c5095cb28a1ce5b76650f85a288d2d04ced28e0ae62b6bec492435f93b4101"
+    },
+    {
+      "name": "orbit_04_180.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.7731285095214844,
+      "rmse_rgb_255": 4.070084095001221,
+      "max_rgb_diff_255": 124.0,
+      "pct_channels_gt10": 1.9537607828776042,
+      "candidate_sha256": "32b48654b79814c55723c1f2ccc2373878a5c517f63dbca38c5f8652c46830f7",
+      "reference_sha256": "ed5b751c79e5949bf11e8fedffc339c3272de1e9436ea469109ebb568363e802"
+    },
+    {
+      "name": "orbit_05_225.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.7431221008300781,
+      "rmse_rgb_255": 4.47801399230957,
+      "max_rgb_diff_255": 155.0,
+      "pct_channels_gt10": 2.028401692708333,
+      "candidate_sha256": "67a9a2ecfa33ddb3d21c2da9d6f5792cd0a61acad090d0502e964e8b6d452a9f",
+      "reference_sha256": "bbba3dce0977024c1e2de39615cc833893fa9d91173a81fca0caf0dc226e9a2b"
+    },
+    {
+      "name": "orbit_06_270.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.6151173710823059,
+      "rmse_rgb_255": 3.3199353218078613,
+      "max_rgb_diff_255": 140.0,
+      "pct_channels_gt10": 1.3759613037109375,
+      "candidate_sha256": "20c809b817cd88af7b43c6b3405d7f7a52e97183c6499922f856a63e9adf55cf",
+      "reference_sha256": "3b2695c01eb532dc397fb04ced814bcf6d61694de6c77f80fd862e5086c3e809"
+    },
+    {
+      "name": "orbit_07_315.png",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "mean_rgb_diff_255": 0.4500935971736908,
+      "rmse_rgb_255": 2.229936361312866,
+      "max_rgb_diff_255": 111.0,
+      "pct_channels_gt10": 0.7409413655598958,
+      "candidate_sha256": "15647fa49155668761203e8178458d977a5fc5a9d20bd397101fce8032f01d7a",
+      "reference_sha256": "d4a7c94594e2fe1161fc6a7d0b1bf775936fa344e8f80ded842400bd4ebf95a6"
+    }
+  ],
+  "mean_rgb_diff_255": 0.6609075851738453,
+  "pct_channels_gt10": 1.5936056772867837,
+  "threshold": 0.45,
+  "passed": false,
+  "acceptance_applicable": true
+}

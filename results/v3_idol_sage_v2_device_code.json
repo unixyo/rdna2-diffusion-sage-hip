@@ -1,0 +1,40 @@
+{
+  "old": {
+    "compiler": "\u0000Linker: AMD LLD 23.0.0 (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)\u0000AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)\u0000",
+    "fatbin_elf_offset": 4096,
+    "gpu_sections": {
+      ".rodata": {
+        "bytes": 192,
+        "sha256": "e688c3e649f4f413972bcebd7007ec19f6478246ceb40851e77041575727bf81"
+      },
+      ".text": {
+        "bytes": 19648,
+        "sha256": "f68339fecb1995d0f4e1105b3afb1fe2fc4143703f227d55423c90d5479a1ee8"
+      },
+      ".comment": {
+        "bytes": 220,
+        "sha256": "3db137ca1f901e19085e61607a46ac2fa913a7927dbabdb6d2a2e3f14c36f71e"
+      }
+    },
+    "gpu_compiler": "\u0000Linker: AMD LLD 23.0.0 (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)\u0000AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)\u0000"
+  },
+  "current": {
+    "compiler": "GCC: (Ubuntu 16.2.0-3ubuntu1) 16.2.0\u0000Ubuntu clang version 22.1.8 (1ubuntu1)\u0000",
+    "fatbin_elf_offset": 4096,
+    "gpu_sections": {
+      ".rodata": {
+        "bytes": 192,
+        "sha256": "60f8c4a58154bf6912eafc4348a6a4979a741f661c371375fc76a0946643018b"
+      },
+      ".text": {
+        "bytes": 19968,
+        "sha256": "981332f234257cdf63ba74d0216816621632c86c495e2fa08a5ec09c9552464f"
+      },
+      ".comment": {
+        "bytes": 105,
+        "sha256": "b446b2a6cf33bfb3bf2143e0c4696e63ec4c57e3936516178fb5a240400532c1"
+      }
+    },
+    "gpu_compiler": "Linker: Ubuntu LLD 22.1.8\u0000\u0000Ubuntu clang version 22.1.5 (1ubuntu1)\u0000Ubuntu clang version 22.1.8 (1ubuntu1)\u0000"
+  }
+}

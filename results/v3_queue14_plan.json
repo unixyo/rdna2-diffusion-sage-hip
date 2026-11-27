@@ -1,0 +1,10 @@
+[
+  {
+    "name": "corrected_full_guards",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/test_guards.py"
+    ]
+  }
+]

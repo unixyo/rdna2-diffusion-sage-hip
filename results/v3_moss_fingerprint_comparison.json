@@ -1,0 +1,532 @@
+{
+  "kind": "bounded_MOSS_cross_process_diagnostic",
+  "diagnostic_not_performance": true,
+  "source_processes": [
+    "v3_moss_fingerprint_process_a",
+    "v3_moss_fingerprint_process_b"
+  ],
+  "comparisons": [
+    {
+      "comparison": "a1_vs_a2",
+      "a": {
+        "path": "results/v3_moss_fingerprint_process_a/fingerprint_1_base.json",
+        "sha256": "458b84b7c8e0c205eb1a866f5432b95888d08e80042fec2ce23bef42e5db535f"
+      },
+      "b": {
+        "path": "results/v3_moss_fingerprint_process_a/fingerprint_2_base.json",
+        "sha256": "b3f639bebf9f7287a8802ca181920e4b1c6700076ac13b42e41e92bfe5317145"
+      },
+      "stages": [
+        {
+          "label": "ksampler.positive",
+          "tensor_leaves": 2,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.negative",
+          "tensor_leaves": 2,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.latent_image",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.settings",
+          "tensor_leaves": 0,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.latent_input",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.seed",
+          "tensor_leaves": 0,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.initial_x_after_noise_scaling",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.sigmas",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.output_before_inverse_noise_scaling",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "vae.input",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "vae.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        }
+      ],
+      "first_differing_recorded_boundary": null,
+      "all_recorded_fingerprints_equal": true,
+      "output_png": {
+        "a_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/images/moss_ab_1_base_00001_.png",
+        "b_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/images/moss_ab_2_base_00001_.png",
+        "pixels_equal": true,
+        "rmse_rgb_0_1": 0.0,
+        "mean_rgb_diff_255": 0.0,
+        "a_pixel_sha256": "1781f96906ff49a276c07a4ed11135a646ada2b5ba301d525bfca588accef63b",
+        "b_pixel_sha256": "1781f96906ff49a276c07a4ed11135a646ada2b5ba301d525bfca588accef63b"
+      }
+    },
+    {
+      "comparison": "b1_vs_b2",
+      "a": {
+        "path": "results/v3_moss_fingerprint_process_b/fingerprint_1_base.json",
+        "sha256": "fd961c59c324b6e9cd650d92fe9790f93ba80b8bc842420d3fa503f25090cc18"
+      },
+      "b": {
+        "path": "results/v3_moss_fingerprint_process_b/fingerprint_2_base.json",
+        "sha256": "1395519ad51a6a9292d953cef9307f6a3dec25e187ff53a37730de524d3d6cf2"
+      },
+      "stages": [
+        {
+          "label": "ksampler.positive",
+          "tensor_leaves": 2,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.negative",
+          "tensor_leaves": 2,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.latent_image",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.settings",
+          "tensor_leaves": 0,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.latent_input",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.seed",
+          "tensor_leaves": 0,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.initial_x_after_noise_scaling",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.sigmas",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.output_before_inverse_noise_scaling",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "vae.input",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "vae.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        }
+      ],
+      "first_differing_recorded_boundary": null,
+      "all_recorded_fingerprints_equal": true,
+      "output_png": {
+        "a_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_b/images/moss_ab_1_base_00001_.png",
+        "b_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_b/images/moss_ab_2_base_00001_.png",
+        "pixels_equal": true,
+        "rmse_rgb_0_1": 0.0,
+        "mean_rgb_diff_255": 0.0,
+        "a_pixel_sha256": "4433d5a25e1ab38f5f2dfa0830f89a2a707282d17b470c89f0a2ea31fd4eb08d",
+        "b_pixel_sha256": "4433d5a25e1ab38f5f2dfa0830f89a2a707282d17b470c89f0a2ea31fd4eb08d"
+      }
+    },
+    {
+      "comparison": "a1_vs_b1",
+      "a": {
+        "path": "results/v3_moss_fingerprint_process_a/fingerprint_1_base.json",
+        "sha256": "458b84b7c8e0c205eb1a866f5432b95888d08e80042fec2ce23bef42e5db535f"
+      },
+      "b": {
+        "path": "results/v3_moss_fingerprint_process_b/fingerprint_1_base.json",
+        "sha256": "fd961c59c324b6e9cd650d92fe9790f93ba80b8bc842420d3fa503f25090cc18"
+      },
+      "stages": [
+        {
+          "label": "ksampler.positive",
+          "tensor_leaves": 2,
+          "all_tensor_sha_equal": false,
+          "all_captured_leaves_equal": false,
+          "differences": [
+            {
+              "path": "/0/0",
+              "a": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  37,
+                  4096
+                ],
+                "dtype": "torch.float32",
+                "bytes": 606208,
+                "sha256": "42196a8d7e4a684c3932e86ea2c227f7336507f16bba6d2e527bbaa3d90c090d",
+                "supported": true
+              },
+              "b": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  37,
+                  4096
+                ],
+                "dtype": "torch.float32",
+                "bytes": 606208,
+                "sha256": "389e679a8c6b7cbe464c63fbe8fb128292d981bc95f1c80001b8df11f32bc139",
+                "supported": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "ksampler.negative",
+          "tensor_leaves": 2,
+          "all_tensor_sha_equal": false,
+          "all_captured_leaves_equal": false,
+          "differences": [
+            {
+              "path": "/0/0",
+              "a": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  10,
+                  4096
+                ],
+                "dtype": "torch.float32",
+                "bytes": 163840,
+                "sha256": "3b2017dff047c35e42cb62209919b122e35088d8abf77c18ff0b87e6542ca030",
+                "supported": true
+              },
+              "b": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  10,
+                  4096
+                ],
+                "dtype": "torch.float32",
+                "bytes": 163840,
+                "sha256": "7bf8beec8b92420e2223cf98966ed4dc410482f9c05e351cb2f3fa580529d3c2",
+                "supported": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "ksampler.latent_image",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "ksampler.settings",
+          "tensor_leaves": 0,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.latent_input",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.seed",
+          "tensor_leaves": 0,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "prepare_noise.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.initial_x_after_noise_scaling",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.sigmas",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": true,
+          "all_captured_leaves_equal": true,
+          "differences": []
+        },
+        {
+          "label": "sampler.output_before_inverse_noise_scaling",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": false,
+          "all_captured_leaves_equal": false,
+          "differences": [
+            {
+              "path": "",
+              "a": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  128,
+                  32,
+                  32
+                ],
+                "dtype": "torch.float32",
+                "bytes": 524288,
+                "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4",
+                "supported": true
+              },
+              "b": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  128,
+                  32,
+                  32
+                ],
+                "dtype": "torch.float32",
+                "bytes": 524288,
+                "sha256": "1b0bbb95184e472a1f999293d682909f3b5e5ce73788abc0f116cc46ed4d4b79",
+                "supported": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "ksampler.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": false,
+          "all_captured_leaves_equal": false,
+          "differences": [
+            {
+              "path": "",
+              "a": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  128,
+                  32,
+                  32
+                ],
+                "dtype": "torch.float32",
+                "bytes": 524288,
+                "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4",
+                "supported": true
+              },
+              "b": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  128,
+                  32,
+                  32
+                ],
+                "dtype": "torch.float32",
+                "bytes": 524288,
+                "sha256": "1b0bbb95184e472a1f999293d682909f3b5e5ce73788abc0f116cc46ed4d4b79",
+                "supported": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "vae.input",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": false,
+          "all_captured_leaves_equal": false,
+          "differences": [
+            {
+              "path": "/samples",
+              "a": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  128,
+                  32,
+                  32
+                ],
+                "dtype": "torch.float32",
+                "bytes": 524288,
+                "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4",
+                "supported": true
+              },
+              "b": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  128,
+                  32,
+                  32
+                ],
+                "dtype": "torch.float32",
+                "bytes": 524288,
+                "sha256": "1b0bbb95184e472a1f999293d682909f3b5e5ce73788abc0f116cc46ed4d4b79",
+                "supported": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "vae.output",
+          "tensor_leaves": 1,
+          "all_tensor_sha_equal": false,
+          "all_captured_leaves_equal": false,
+          "differences": [
+            {
+              "path": "",
+              "a": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  512,
+                  512,
+                  3
+                ],
+                "dtype": "torch.float32",
+                "bytes": 3145728,
+                "sha256": "92d121bfca58819af8f181714d0baf17e76591a8f200db4550fcab3f78b0081a",
+                "supported": true
+              },
+              "b": {
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  512,
+                  512,
+                  3
+                ],
+                "dtype": "torch.float32",
+                "bytes": 3145728,
+                "sha256": "1dcc5f67777d984dfbf8a7f7185042a1960844624bd841a06a582630abc915f6",
+                "supported": true
+              }
+            }
+          ]
+        }
+      ],
+      "first_differing_recorded_boundary": "ksampler.positive",
+      "all_recorded_fingerprints_equal": false,
+      "output_png": {
+        "a_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/images/moss_ab_1_base_00001_.png",
+        "b_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_b/images/moss_ab_1_base_00001_.png",
+        "pixels_equal": false,
+        "rmse_rgb_0_1": 0.10830341452039811,
+        "mean_rgb_diff_255": 14.156786600748697,
+        "a_pixel_sha256": "1781f96906ff49a276c07a4ed11135a646ada2b5ba301d525bfca588accef63b",
+        "b_pixel_sha256": "4433d5a25e1ab38f5f2dfa0830f89a2a707282d17b470c89f0a2ea31fd4eb08d"
+      }
+    }
+  ],
+  "scope": "Earliest captured stage difference localizes a boundary, not an unrecorded internal cause. No process-wide RNG seed or model changes were introduced."
+}

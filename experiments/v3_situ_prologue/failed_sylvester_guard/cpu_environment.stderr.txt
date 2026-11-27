@@ -1,0 +1,2 @@
+F1127 17:10:46.404491 1401250 agent.cpp:216] Sequence '-1' in HIP_VISIBLE_DEVICES=-1 not recognized. Expected device ordinal or GPU-XXX where XXX is the hexadecimal UUID
+*** Check failure stack trace: ***

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_guards.py", line 99, in <module>
+    test_situ_prologue_v3.main()
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_situ_prologue_v3.py", line 130, in main
+    run(rows)
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_situ_prologue_v3.py", line 68, in run
+    q,s=checked(x,rot,h,rows,"finite")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_situ_prologue_v3.py", line 48, in checked
+    assert m["q_match"]>=.999,(name,m)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('finite', {'finite_rows': 1, 'q_match': 0.00390625, 'scale_relative_error': 0.012880418449640274, 'dequant_nrmse': 1.3613132238388062})

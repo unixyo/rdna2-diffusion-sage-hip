@@ -1,0 +1,25 @@
+{
+  "readonly_upstreams": {
+    "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+    "~/DevSpace/moss-image-rdna2-lab01": true,
+    "~/DevSpace/idol-rdna2-lab01": true
+  },
+  "mutable_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/temp",
+    "TRITON_CACHE_DIR": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/triton-cache",
+    "TORCH_HOME": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/torch-cache",
+    "HF_HOME": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/hf-cache",
+    "HF_HUB_CACHE": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/hf-cache/hub",
+    "HF_XET_CACHE": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/hf-cache/xet",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "XDG_CACHE_HOME": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/xdg-cache",
+    "MIOPEN_USER_DB_PATH": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/miopen-db",
+    "MIOPEN_CUSTOM_CACHE_DIR": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/miopen-cache",
+    "TORCHINDUCTOR_CACHE_DIR": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/inductor-cache",
+    "TORCH_EXTENSIONS_DIR": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/torch-extensions",
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  }
+}

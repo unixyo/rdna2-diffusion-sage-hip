@@ -1,0 +1,10 @@
+{
+  "size": 448,
+  "frames": 8,
+  "yaw_base": 0.0,
+  "pitch": 15.0,
+  "radius": 2.5,
+  "fov": 34.0,
+  "bg": 27,
+  "flip_x180": true
+}

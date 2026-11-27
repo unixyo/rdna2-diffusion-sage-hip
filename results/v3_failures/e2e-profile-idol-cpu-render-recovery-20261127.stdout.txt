@@ -1,0 +1,10 @@
+orbit_00_000.png: PASS input_splats=262144 visible_splats=259993 blended_samples=13180373 duration_s=0.29
+orbit_01_045.png: PASS input_splats=262144 visible_splats=259993 blended_samples=11350526 duration_s=0.25
+orbit_02_090.png: PASS input_splats=262144 visible_splats=259993 blended_samples=13742368 duration_s=0.29
+orbit_03_135.png: PASS input_splats=262144 visible_splats=259993 blended_samples=14765911 duration_s=0.29
+orbit_04_180.png: PASS input_splats=262144 visible_splats=259993 blended_samples=13603258 duration_s=0.29
+orbit_05_225.png: PASS input_splats=262144 visible_splats=259993 blended_samples=11310529 duration_s=0.25
+orbit_06_270.png: PASS input_splats=262144 visible_splats=259993 blended_samples=13323525 duration_s=0.29
+orbit_07_315.png: PASS input_splats=262144 visible_splats=259993 blended_samples=14011770 duration_s=0.29
+PREVIEW_COMPLETE ~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_reference_render_reproduction/preview/orbit_contact_sheet.png
+REFERENCE_REPRODUCTION 1.1280411034822464 False

@@ -1,0 +1,29 @@
+{
+  "timestamp": 1795761835.6546004,
+  "protection": "bwrap upstream read-only binds plus complete lstat inventory; source SHA only, not full weight hashing",
+  "labs": {
+    "qwen-image-21-rdna2-lab01": {
+      "entries": 57998,
+      "sha256_files": 1646,
+      "sha256_bytes": 52011570,
+      "git_status": "",
+      "git_status_rc": 128
+    },
+    "moss-image-rdna2-lab01": {
+      "entries": 123456,
+      "sha256_files": 1389,
+      "sha256_bytes": 49317599,
+      "git_status": "",
+      "git_status_rc": 128
+    },
+    "idol-rdna2-lab01": {
+      "entries": 9929,
+      "sha256_files": 150,
+      "sha256_bytes": 636431,
+      "git_status": "",
+      "git_status_rc": 128
+    }
+  },
+  "manifest": "results/v3_upstream_before.json.gz",
+  "manifest_sha256": "3d9f828352cb49187963573d8d5fa2c262c2a3cde52903444410dcc4364a0330"
+}

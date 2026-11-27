@@ -1,0 +1,94 @@
+[
+  {
+    "name": "qwen_native_final_960x640",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_qwen_e2e.py",
+      "--out",
+      "results/v3_qwen_native_final_960x640",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+    ]
+  },
+  {
+    "name": "moss_native_final_512",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_native_final_512",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+    ]
+  },
+  {
+    "name": "moss_native_final_768x1152",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_native_final_768x1152",
+      "--workflow",
+      "sft_fast4_int8_768x1152.json",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+    ]
+  },
+  {
+    "name": "qwen_2ref_controlled_accuracy",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_qwen_e2e.py",
+      "--out",
+      "results/v3_qwen_2ref_controlled_accuracy",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,base",
+      "--steps",
+      "8",
+      "--seed",
+      "20261106",
+      "--resolution",
+      "944",
+      "--reference-image",
+      "~/DevSpace/rdna2-pro-research-20261102/rehearsal_qwen_20261106/scripts/input/reference_01.png",
+      "--reference-image",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/inputs/reference_02.png",
+      "--prompt-file",
+      "bench/prompts/qwen_two_ref_text.txt",
+      "--negative-prompt",
+      "low quality, blurry, deformed hands, extra fingers, watermark",
+      "--split-memory-cap-mib",
+      "2560"
+    ]
+  },
+  {
+    "name": "moss_fingerprint_process_a",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_fingerprint_process_a",
+      "--modes",
+      "warm,base,base",
+      "--fingerprint"
+    ]
+  },
+  {
+    "name": "moss_fingerprint_process_b",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v3_moss_fingerprint_process_b",
+      "--modes",
+      "warm,base,base",
+      "--fingerprint"
+    ]
+  }
+]

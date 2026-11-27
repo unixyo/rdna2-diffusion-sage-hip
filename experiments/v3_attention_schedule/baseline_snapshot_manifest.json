@@ -1,0 +1,14 @@
+{
+  "rdna2_sage_flash_d64_v2.hip": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/baseline_snapshot/rdna2_sage_flash_d64_v2.hip",
+    "sha256": "7428f441206d8e2d70406f3738d14ef709a0dbd2806f7f06fdda91c6b6ed164d"
+  },
+  "librdna2_sage_flash_d64_v2.so": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/baseline_snapshot/librdna2_sage_flash_d64_v2.so",
+    "sha256": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+  },
+  "librdna2_attention_v3.so": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/baseline_snapshot/librdna2_attention_v3.so",
+    "sha256": "6d4cf408c6a268824ef53dae068df9f0309710bd609afd1ea02028bb756d0b8f"
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "idol_flash_v2_fixed",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_flash_v2",
+      "--steps",
+      "50",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "--reference",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+      "--out",
+      "results/v3_idol_flash_v2_fixed"
+    ]
+  },
+  {
+    "name": "idol_flash_bn128_cache",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_flash_v2",
+      "--steps",
+      "50",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "--reference",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+      "--out",
+      "results/v3_idol_flash_bn128_cache",
+      "--condition-cache"
+    ],
+    "env": {
+      "RDNA2_IDOL_ATTENTION_LIBRARY": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libd64_v2_bn128.so"
+    }
+  },
+  {
+    "name": "idol_sage_v2_fixed",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_sage_v2",
+      "--steps",
+      "50",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "--reference",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+      "--out",
+      "results/v3_idol_sage_v2_fixed"
+    ]
+  },
+  {
+    "name": "idol_sage_unroll2_cache",
+    "argv": [
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_sage_v2",
+      "--steps",
+      "50",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "--reference",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+      "--out",
+      "results/v3_idol_sage_unroll2_cache",
+      "--condition-cache"
+    ],
+    "env": {
+      "RDNA2_IDOL_ATTENTION_LIBRARY": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libd64_v2_unroll2.so"
+    }
+  }
+]

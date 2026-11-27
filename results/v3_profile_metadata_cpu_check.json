@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "idol": [
+    [
+      1,
+      16,
+      12294,
+      12294,
+      64,
+      "torch.float32",
+      1
+    ]
+  ],
+  "qwen": [
+    [
+      1,
+      24,
+      2656,
+      5312,
+      128,
+      "torch.float32",
+      1
+    ]
+  ],
+  "moss": [
+    [
+      1,
+      24,
+      1024,
+      2048,
+      128,
+      "torch.float32",
+      1
+    ]
+  ],
+  "gemm": [
+    [
+      "direct_int8_gemm",
+      2048,
+      12288,
+      3072,
+      3072,
+      "torch.int8",
+      "torch.int8",
+      1
+    ]
+  ]
+}

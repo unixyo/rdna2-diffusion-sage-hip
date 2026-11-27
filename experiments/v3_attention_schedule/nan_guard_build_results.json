@@ -1,0 +1,22 @@
+[
+  {
+    "name": "v3_nan_guard",
+    "compiler": "/usr/bin/hipcc",
+    "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_nan_guard.hip",
+    "source_sha256": "38d89619b6453499ab9d0914454b0ccc5fb6d89106db9cbce75f1b6b81cdfcba",
+    "returncode": 0,
+    "kernels": 14,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_nan_guard_build.log"
+  },
+  {
+    "name": "v3_bm128_nan_guard",
+    "compiler": "/usr/bin/hipcc",
+    "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_bm128_nan_guard.hip",
+    "source_sha256": "af717ffaea807c60c8528feb8d4f1a47dd973517f1e2788b096026f2f3e78c74",
+    "returncode": 0,
+    "kernels": 14,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_bm128_nan_guard_build.log"
+  }
+]

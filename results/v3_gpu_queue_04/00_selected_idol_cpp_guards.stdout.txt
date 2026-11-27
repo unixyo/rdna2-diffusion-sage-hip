@@ -1,0 +1,1 @@
+{"pass": true, "cases": 23, "out": "results/v3_idol_selected_guards.json"}

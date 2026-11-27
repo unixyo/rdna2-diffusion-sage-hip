@@ -1,0 +1,2656 @@
+{
+  "kind": "final_native_production_e2e",
+  "date_utc": "2026-11-27",
+  "gpu_work_by": "root serialized queue15",
+  "timing_note": "Unprofiled complete sampler wall; request wall includes output work and 0.2-second polling; warm includes first-use work. Two repeated observations are not confidence intervals.",
+  "cases": [
+    {
+      "label": "Qwen 960\u00d7640",
+      "source_json": "v3_qwen_native_final_960x640/runs.json",
+      "source_json_sha256": "e329e2f9abe7dfc70017ff380f13d90e15377b8b488c29811fbb48f5e28fbe52",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "success": true,
+          "wall": {
+            "denoise": 40.15234771599353,
+            "peak_alloc_mib": 3735.14599609375,
+            "vae": 30.256260395006393
+          },
+          "request_wall_s": 104.97905614500633,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bc1ac8ac02273bc4a49c764d97aceca271718e42e54eb605f363166efc1e42ac"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b52ba4883b8d6b1a7517739c0a0c86783202bcddd2f6cbc2c31d17409047cbc8"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_0_warm_00001_.png",
+              "file_sha256": "e565c8d9eb10b5528c77108d9926a8a1a660a440079c2ff91a8ff936ee5eaad1",
+              "pixel_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": false,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 20.573029958002735,
+            "peak_alloc_mib": 3736.45849609375,
+            "vae": 2.6594885750091635
+          },
+          "request_wall_s": 23.57523424399551,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bc1ac8ac02273bc4a49c764d97aceca271718e42e54eb605f363166efc1e42ac"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b52ba4883b8d6b1a7517739c0a0c86783202bcddd2f6cbc2c31d17409047cbc8"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_1_base_00001_.png",
+              "file_sha256": "3ff1afee8004f11e5dd20ba485e65c790ef5dcd8e4585a4af74360c3a1b806e0",
+              "pixel_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": false,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "success": true,
+          "wall": {
+            "denoise": 16.194992446995457,
+            "peak_alloc_mib": 3736.45849609375,
+            "vae": 2.6856914709933335
+          },
+          "request_wall_s": 19.22568923298968,
+          "stats": {
+            "exact_quant": 1536,
+            "hip_gemm_hit": 1536,
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bc1ac8ac02273bc4a49c764d97aceca271718e42e54eb605f363166efc1e42ac"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b52ba4883b8d6b1a7517739c0a0c86783202bcddd2f6cbc2c31d17409047cbc8"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_2_hip_gemm_nocache_00001_.png",
+              "file_sha256": "88f2697c36da4f9686832c064f1d4454690515338b617c6b6ff1b853a4a44c0a",
+              "pixel_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "success": true,
+          "wall": {
+            "denoise": 15.747449161994155,
+            "peak_alloc_mib": 3745.8427734375,
+            "vae": 2.6499699620035244
+          },
+          "request_wall_s": 18.747988629998872,
+          "stats": {
+            "exact_quant": 1024,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bc1ac8ac02273bc4a49c764d97aceca271718e42e54eb605f363166efc1e42ac"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b52ba4883b8d6b1a7517739c0a0c86783202bcddd2f6cbc2c31d17409047cbc8"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_3_hip_gemm_00001_.png",
+              "file_sha256": "f188bf5d7e5c9140b605e4ad8e8a827db5c2ac50b64bc27eff4f4d29eed7bdc2",
+              "pixel_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "success": true,
+          "wall": {
+            "denoise": 12.172242949993233,
+            "peak_alloc_mib": 905.9560546875,
+            "vae": 2.6579562249971787
+          },
+          "request_wall_s": 15.177978662002715,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 64,
+            "ic_attn_hit": 288,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 3.9575705528259277,
+            "rmse": 0.2412884533405304,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5941568613052368,
+            "rmse": 0.025953928008675575,
+            "sha256_eq": false
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8692ded31a954030701da5da8e2a344be41fe8e49839b2683d493741c0f2dbe5"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f4de359f3755ab4f1761cfac6aa6a5128e04b1ce630be1b0a7324aa61574374f"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_4_hip_full_00001_.png",
+              "file_sha256": "8cff1c80fb0b30b90706b2d570fd09d8986c96bae3b79c63cfa24270b32ec46a",
+              "pixel_sha256": "abe503e6d1b1ebc7b6866eb0a89dba62dbd3892c88e138790694279cf4e9e90e",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "wall": {
+            "denoise": 10.564466544994502,
+            "peak_alloc_mib": 906.2490234375,
+            "vae": 2.6293163869995624
+          },
+          "request_wall_s": 13.56257995199121,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 2.8990731239318848,
+            "rmse": 0.14289727807044983,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5976969003677368,
+            "rmse": 0.015572679229080677,
+            "sha256_eq": false
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d297264d7d7f1388fda12531b7e200db17a3ad062e003b503c0e9f51f07ef21e"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e93c0c9fea6122058b454958f3b708e18ea5c75e77dc4ff0c6b3ce9c48564da4"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_5_hip_full_flash_v3_00001_.png",
+              "file_sha256": "e7dccecd814c788d280e5cb6f89c2dc751fd536c27bcd0ee32f8143a9762110f",
+              "pixel_sha256": "99ba4e8ad22f460b802c4d898904d74736fd3f8110e70c5cebc3875e3db5745a",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "wall": {
+            "denoise": 11.334374306999962,
+            "peak_alloc_mib": 935.044921875,
+            "vae": 2.672315054005594
+          },
+          "request_wall_s": 14.375278042003629,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 4.663878440856934,
+            "rmse": 0.2723795473575592,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.6779932975769043,
+            "rmse": 0.028244109824299812,
+            "sha256_eq": false
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "76cb833a054db8417e76a75a8f303e4a6ebf0b567baedb9c3373f494f6be0783"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e23de61133e681c587d85dc64b0ddb92a030a761a9ec29f33d6d9457e0e2e44c"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_6_hip_full_sage_v3_00001_.png",
+              "file_sha256": "c2f30d42a0ded93137445928dc619c2dae8f4d11d4d8bd85db357502c8d21dba",
+              "pixel_sha256": "51aa9fd8925e75a7c6267dc4ffad487d85d8e6d9b2efbbf9b4be410b5b28ff1b",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "wall": {
+            "denoise": 10.437412307990598,
+            "peak_alloc_mib": 935.482421875,
+            "vae": 2.781369418007671
+          },
+          "request_wall_s": 13.604039400001056,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 4.663878440856934,
+            "rmse": 0.2723795473575592,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.6779932975769043,
+            "rmse": 0.028244109824299812,
+            "sha256_eq": false
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "76cb833a054db8417e76a75a8f303e4a6ebf0b567baedb9c3373f494f6be0783"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e23de61133e681c587d85dc64b0ddb92a030a761a9ec29f33d6d9457e0e2e44c"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_7_hip_full_sage_v3_00001_.png",
+              "file_sha256": "f7aff5812b824cc95ab6eb70c08efdb785cd5d3d0ffca5ac3b9a8ee4e21e0204",
+              "pixel_sha256": "51aa9fd8925e75a7c6267dc4ffad487d85d8e6d9b2efbbf9b4be410b5b28ff1b",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "wall": {
+            "denoise": 10.722562954993919,
+            "peak_alloc_mib": 935.482421875,
+            "vae": 2.604944777995115
+          },
+          "request_wall_s": 13.66502417200536,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 2.8990731239318848,
+            "rmse": 0.14289727807044983,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5976969003677368,
+            "rmse": 0.015572679229080677,
+            "sha256_eq": false
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d297264d7d7f1388fda12531b7e200db17a3ad062e003b503c0e9f51f07ef21e"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e93c0c9fea6122058b454958f3b708e18ea5c75e77dc4ff0c6b3ce9c48564da4"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_8_hip_full_flash_v3_00001_.png",
+              "file_sha256": "7e2616e56f872dcdde07909aea6f1930f5c84d2bbab5ecf0e126863414d07aab",
+              "pixel_sha256": "99ba4e8ad22f460b802c4d898904d74736fd3f8110e70c5cebc3875e3db5745a",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 20.088907759010908,
+            "peak_alloc_mib": 3765.04736328125,
+            "vae": 2.6595097170065856
+          },
+          "request_wall_s": 23.106591085001128,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "latent_tensor": {
+            "shape": [
+              1,
+              64,
+              40,
+              60
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bc1ac8ac02273bc4a49c764d97aceca271718e42e54eb605f363166efc1e42ac"
+          },
+          "image_tensor": {
+            "shape": [
+              1,
+              640,
+              960,
+              4
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b52ba4883b8d6b1a7517739c0a0c86783202bcddd2f6cbc2c31d17409047cbc8"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_qwen_native_final_960x640/images/qwen_ab_9_base_00001_.png",
+              "file_sha256": "64e588889eb29f3fe8bde0643d1dfb877dfd3078361924fbd84361be66d874e8",
+              "pixel_sha256": "715794de68ffa08f6a2081c83372481909bc4c7a6d1dae424356a11f26526386",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        }
+      ],
+      "by_mode": {
+        "warm": {
+          "indices": [
+            0
+          ],
+          "denoise_s": [
+            40.15234771599353
+          ],
+          "mean_denoise_s": 40.15234771599353,
+          "min_denoise_s": 40.15234771599353,
+          "max_denoise_s": 40.15234771599353,
+          "mean_request_s": 104.97905614500633
+        },
+        "base": {
+          "indices": [
+            1,
+            9
+          ],
+          "denoise_s": [
+            20.573029958002735,
+            20.088907759010908
+          ],
+          "mean_denoise_s": 20.33096885850682,
+          "min_denoise_s": 20.088907759010908,
+          "max_denoise_s": 20.573029958002735,
+          "mean_request_s": 23.34091266449832
+        },
+        "hip_gemm_nocache": {
+          "indices": [
+            2
+          ],
+          "denoise_s": [
+            16.194992446995457
+          ],
+          "mean_denoise_s": 16.194992446995457,
+          "min_denoise_s": 16.194992446995457,
+          "max_denoise_s": 16.194992446995457,
+          "mean_request_s": 19.22568923298968
+        },
+        "hip_gemm": {
+          "indices": [
+            3
+          ],
+          "denoise_s": [
+            15.747449161994155
+          ],
+          "mean_denoise_s": 15.747449161994155,
+          "min_denoise_s": 15.747449161994155,
+          "max_denoise_s": 15.747449161994155,
+          "mean_request_s": 18.747988629998872
+        },
+        "hip_full": {
+          "indices": [
+            4
+          ],
+          "denoise_s": [
+            12.172242949993233
+          ],
+          "mean_denoise_s": 12.172242949993233,
+          "min_denoise_s": 12.172242949993233,
+          "max_denoise_s": 12.172242949993233,
+          "mean_request_s": 15.177978662002715
+        },
+        "hip_full_flash_v3": {
+          "indices": [
+            5,
+            8
+          ],
+          "denoise_s": [
+            10.564466544994502,
+            10.722562954993919
+          ],
+          "mean_denoise_s": 10.64351474999421,
+          "min_denoise_s": 10.564466544994502,
+          "max_denoise_s": 10.722562954993919,
+          "mean_request_s": 13.613802061998285
+        },
+        "hip_full_sage_v3": {
+          "indices": [
+            6,
+            7
+          ],
+          "denoise_s": [
+            11.334374306999962,
+            10.437412307990598
+          ],
+          "mean_denoise_s": 10.88589330749528,
+          "min_denoise_s": 10.437412307990598,
+          "max_denoise_s": 11.334374306999962,
+          "mean_request_s": 13.989658721002343
+        }
+      },
+      "repeat_pixel_verification": [
+        {
+          "mode": "base",
+          "indices": [
+            1,
+            9
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        },
+        {
+          "mode": "hip_full_flash_v3",
+          "indices": [
+            5,
+            8
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        },
+        {
+          "mode": "hip_full_sage_v3",
+          "indices": [
+            6,
+            7
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        }
+      ],
+      "situ_incremental_comparisons": [],
+      "base_bracket_exact": true,
+      "exact_gemm_both_modes_pass": true
+    },
+    {
+      "label": "MOSS 512\u00d7512",
+      "source_json": "v3_moss_native_final_512/runs.json",
+      "source_json_sha256": "01bb7444ef7836878a6045685cebe3e7c04b934d0a166e311214ac87d425f6c9",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "success": true,
+          "wall": {
+            "denoise": 7.44247192099283,
+            "peak_alloc_mib": 880.89306640625,
+            "vae": 5.818247106988565
+          },
+          "request_wall_s": 21.744571810995694,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_0_warm_00001_.png",
+              "file_sha256": "63a8a136eb15dfcf89cfbc23e798de4711ca728858c5b63dcaed2197e11bc8a9",
+              "pixel_sha256": "765635bbd1ec66d16b95dbbefb9ad3e496f8200d7dac3236cb7647636d3e5b28",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": false,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 2.10440502599522,
+            "peak_alloc_mib": 362.6982421875,
+            "vae": 0.05597814799693879
+          },
+          "request_wall_s": 2.215032642998267,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_1_base_00001_.png",
+              "file_sha256": "5445a1505ea330f040c355758d7918a1a3a378bdb6f23dca4063ade69482aac0",
+              "pixel_sha256": "765635bbd1ec66d16b95dbbefb9ad3e496f8200d7dac3236cb7647636d3e5b28",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": false,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "success": true,
+          "wall": {
+            "denoise": 1.48590570599481,
+            "peak_alloc_mib": 386.3359375,
+            "vae": 0.051269481002236716
+          },
+          "request_wall_s": 1.6144864410016453,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_2_hip_gemm_nocache_00001_.png",
+              "file_sha256": "cf54f02f8a547740d2371d5d31388f3dbb6ec99395487269e20752cbcf157f04",
+              "pixel_sha256": "765635bbd1ec66d16b95dbbefb9ad3e496f8200d7dac3236cb7647636d3e5b28",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "success": true,
+          "wall": {
+            "denoise": 1.4963738349906635,
+            "peak_alloc_mib": 402.58154296875,
+            "vae": 0.0638106459955452
+          },
+          "request_wall_s": 1.6175108199968236,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_3_hip_gemm_00001_.png",
+              "file_sha256": "768f6ea4b4acc7bbd09f77a0822d92c82d6f03edc620a4b41a4246d53418defa",
+              "pixel_sha256": "765635bbd1ec66d16b95dbbefb9ad3e496f8200d7dac3236cb7647636d3e5b28",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "success": true,
+          "wall": {
+            "denoise": 1.2714779050002107,
+            "peak_alloc_mib": 235.33544921875,
+            "vae": 0.050190927999210544
+          },
+          "request_wall_s": 1.4127353239891818,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 4.861928939819336,
+            "rmse": 0.6036116480827332,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.937255859375,
+            "rmse": 0.13839305937290192,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_4_hip_full_00001_.png",
+              "file_sha256": "bb99708bed86b564e24fbf12966b8f99bb8aae3108c768e3098dbffe44b07785",
+              "pixel_sha256": "6b41b9d5dc370d4afb2dbc664e2bf105881b37823d1da1f4c9c8ff4a8aa84d5d",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_situ",
+          "success": true,
+          "wall": {
+            "denoise": 1.1084912049991544,
+            "peak_alloc_mib": 221.34619140625,
+            "vae": 0.05693896299635526
+          },
+          "request_wall_s": 1.4158591630111914,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M1061_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.207644939422607,
+            "rmse": 0.5449468493461609,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.90380859375,
+            "rmse": 0.10949736088514328,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_5_hip_full_situ_00001_.png",
+              "file_sha256": "172e6e3925fbccb1da5e3c9886c3f071bd47b8159dba30d65b9f3f56cd812763",
+              "pixel_sha256": "163fa2625fb261190415ef1d9b898b8f7163ac8d6f719239efa8a1daf8b33cc7",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "wall": {
+            "denoise": 1.2583097550086677,
+            "peak_alloc_mib": 236.9755859375,
+            "vae": 0.058952769002644345
+          },
+          "request_wall_s": 1.6478169540059753,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.451508522033691,
+            "rmse": 0.6468005776405334,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.93701171875,
+            "rmse": 0.15294674038887024,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_6_hip_full_flash_v3_00001_.png",
+              "file_sha256": "4ac6a2f82d5131445b991f86b815aeed527f3343405a3b9c996f56d73754b79c",
+              "pixel_sha256": "679edfea565a8a29de5cb5508301a23450b079962b66a71313e981cc6e3de752",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_flash_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 1.0710424099961529,
+            "peak_alloc_mib": 194.6787109375,
+            "vae": 0.047781354005564936
+          },
+          "request_wall_s": 1.213416270999005,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M1061_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.688745498657227,
+            "rmse": 0.6224732398986816,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.96728515625,
+            "rmse": 0.15423625707626343,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_7_hip_full_flash_v3_situ_00001_.png",
+              "file_sha256": "eaea4cd801ae4e0ad548a945aa200f4cf890fb55395ddd705102fa2990e66ff5",
+              "pixel_sha256": "722fb7c8181f6514b34870ec627fcb18ebe967c70360ff68ebce2f570a1d57b5",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "wall": {
+            "denoise": 1.2262443429935956,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.05153996899025515
+          },
+          "request_wall_s": 1.412782714003697,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 4.992830753326416,
+            "rmse": 0.5820282697677612,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.8388671875,
+            "rmse": 0.1163979172706604,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_8_hip_full_sage_v3_00001_.png",
+              "file_sha256": "23e1314ee02f01b2ce63a4c3bf5201e25965d62a73f2c3f53d7a1a3acd4baee0",
+              "pixel_sha256": "315bb961612adf828695f226c16f1cc5d7ad24053bb7e8b692bc5d398ccd46d8",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 9,
+          "mode": "hip_full_sage_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 1.0714689470041776,
+            "peak_alloc_mib": 200.9111328125,
+            "vae": 0.04790748299274128
+          },
+          "request_wall_s": 1.2113998540007742,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M1061_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.0775370597839355,
+            "rmse": 0.5226720571517944,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.90380859375,
+            "rmse": 0.10936195403337479,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_9_hip_full_sage_v3_situ_00001_.png",
+              "file_sha256": "4fe1e64e778e48c4e08c27abe542a0fb50ed546006a156390800dae09df2f16e",
+              "pixel_sha256": "b47a3b2dc76cdbb73c284a57e031cec70e0beae229bdc70ed4888a8e3c14c589",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 10,
+          "mode": "hip_full_sage_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 1.071547436004039,
+            "peak_alloc_mib": 200.9111328125,
+            "vae": 0.05162641900824383
+          },
+          "request_wall_s": 1.2125324660009937,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M1061_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.0775370597839355,
+            "rmse": 0.5226720571517944,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.90380859375,
+            "rmse": 0.10936195403337479,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_10_hip_full_sage_v3_situ_00001_.png",
+              "file_sha256": "c451e54c11d483d8b9b8932a04e6e12d9c4e1d658bf14a8dc2dc71dc00a8457e",
+              "pixel_sha256": "b47a3b2dc76cdbb73c284a57e031cec70e0beae229bdc70ed4888a8e3c14c589",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 11,
+          "mode": "hip_full_flash_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 1.0600044150050962,
+            "peak_alloc_mib": 200.9111328125,
+            "vae": 0.04964508200646378
+          },
+          "request_wall_s": 1.2108173580054427,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M1061_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.688745498657227,
+            "rmse": 0.6224732398986816,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.96728515625,
+            "rmse": 0.15423625707626343,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_11_hip_full_flash_v3_situ_00001_.png",
+              "file_sha256": "2cf3607e9e5a13704c69508f409604f7bff5b52bb86d28b34b2461e75e8b80eb",
+              "pixel_sha256": "722fb7c8181f6514b34870ec627fcb18ebe967c70360ff68ebce2f570a1d57b5",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 12,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 2.130220070001087,
+            "peak_alloc_mib": 393.36474609375,
+            "vae": 0.04995900999347214
+          },
+          "request_wall_s": 2.415339920000406,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_512/images/moss_ab_12_base_00001_.png",
+              "file_sha256": "38ec99e30bfed3a2e3a51a3089df36244632aab26b6aaacf2e2274ce01087be5",
+              "pixel_sha256": "765635bbd1ec66d16b95dbbefb9ad3e496f8200d7dac3236cb7647636d3e5b28",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        }
+      ],
+      "by_mode": {
+        "warm": {
+          "indices": [
+            0
+          ],
+          "denoise_s": [
+            7.44247192099283
+          ],
+          "mean_denoise_s": 7.44247192099283,
+          "min_denoise_s": 7.44247192099283,
+          "max_denoise_s": 7.44247192099283,
+          "mean_request_s": 21.744571810995694
+        },
+        "base": {
+          "indices": [
+            1,
+            12
+          ],
+          "denoise_s": [
+            2.10440502599522,
+            2.130220070001087
+          ],
+          "mean_denoise_s": 2.1173125479981536,
+          "min_denoise_s": 2.10440502599522,
+          "max_denoise_s": 2.130220070001087,
+          "mean_request_s": 2.3151862814993365
+        },
+        "hip_gemm_nocache": {
+          "indices": [
+            2
+          ],
+          "denoise_s": [
+            1.48590570599481
+          ],
+          "mean_denoise_s": 1.48590570599481,
+          "min_denoise_s": 1.48590570599481,
+          "max_denoise_s": 1.48590570599481,
+          "mean_request_s": 1.6144864410016453
+        },
+        "hip_gemm": {
+          "indices": [
+            3
+          ],
+          "denoise_s": [
+            1.4963738349906635
+          ],
+          "mean_denoise_s": 1.4963738349906635,
+          "min_denoise_s": 1.4963738349906635,
+          "max_denoise_s": 1.4963738349906635,
+          "mean_request_s": 1.6175108199968236
+        },
+        "hip_full": {
+          "indices": [
+            4
+          ],
+          "denoise_s": [
+            1.2714779050002107
+          ],
+          "mean_denoise_s": 1.2714779050002107,
+          "min_denoise_s": 1.2714779050002107,
+          "max_denoise_s": 1.2714779050002107,
+          "mean_request_s": 1.4127353239891818
+        },
+        "hip_full_situ": {
+          "indices": [
+            5
+          ],
+          "denoise_s": [
+            1.1084912049991544
+          ],
+          "mean_denoise_s": 1.1084912049991544,
+          "min_denoise_s": 1.1084912049991544,
+          "max_denoise_s": 1.1084912049991544,
+          "mean_request_s": 1.4158591630111914
+        },
+        "hip_full_flash_v3": {
+          "indices": [
+            6
+          ],
+          "denoise_s": [
+            1.2583097550086677
+          ],
+          "mean_denoise_s": 1.2583097550086677,
+          "min_denoise_s": 1.2583097550086677,
+          "max_denoise_s": 1.2583097550086677,
+          "mean_request_s": 1.6478169540059753
+        },
+        "hip_full_flash_v3_situ": {
+          "indices": [
+            7,
+            11
+          ],
+          "denoise_s": [
+            1.0710424099961529,
+            1.0600044150050962
+          ],
+          "mean_denoise_s": 1.0655234125006245,
+          "min_denoise_s": 1.0600044150050962,
+          "max_denoise_s": 1.0710424099961529,
+          "mean_request_s": 1.2121168145022239
+        },
+        "hip_full_sage_v3": {
+          "indices": [
+            8
+          ],
+          "denoise_s": [
+            1.2262443429935956
+          ],
+          "mean_denoise_s": 1.2262443429935956,
+          "min_denoise_s": 1.2262443429935956,
+          "max_denoise_s": 1.2262443429935956,
+          "mean_request_s": 1.412782714003697
+        },
+        "hip_full_sage_v3_situ": {
+          "indices": [
+            9,
+            10
+          ],
+          "denoise_s": [
+            1.0714689470041776,
+            1.071547436004039
+          ],
+          "mean_denoise_s": 1.0715081915041083,
+          "min_denoise_s": 1.0714689470041776,
+          "max_denoise_s": 1.071547436004039,
+          "mean_request_s": 1.211966160000884
+        }
+      },
+      "repeat_pixel_verification": [
+        {
+          "mode": "base",
+          "indices": [
+            1,
+            12
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        },
+        {
+          "mode": "hip_full_flash_v3_situ",
+          "indices": [
+            7,
+            11
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        },
+        {
+          "mode": "hip_full_sage_v3_situ",
+          "indices": [
+            9,
+            10
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        }
+      ],
+      "situ_incremental_comparisons": [
+        {
+          "control": "hip_full",
+          "candidate": "hip_full_situ",
+          "control_idx": 4,
+          "candidate_indices": [
+            5
+          ],
+          "old_denoise_s": 1.2714779050002107,
+          "new_mean_denoise_s": 1.1084912049991544,
+          "denoise_reduction_pct": 12.818681265328735,
+          "old_latent_rmse_to_base": 0.6036116480827332,
+          "new_latent_rmse_to_base": 0.5449468493461609,
+          "old_image_rmse_to_base": 0.13839305937290192,
+          "new_image_rmse_to_base": 0.10949736088514328,
+          "direct_candidate_control_latent_rmse": null,
+          "direct_latent_note": "Only base tensors were retained; individual candidate/control latents were not saved.",
+          "direct_png": {
+            "mean_rgb_diff_255": 17.863257090250652,
+            "rmse_rgb_255": 31.973338603585866,
+            "rmse_rgb_0_1": 0.12538564158268967,
+            "max_abs_255": 238.0,
+            "pixels_equal": false
+          }
+        },
+        {
+          "control": "hip_full_flash_v3",
+          "candidate": "hip_full_flash_v3_situ",
+          "control_idx": 6,
+          "candidate_indices": [
+            7,
+            11
+          ],
+          "old_denoise_s": 1.2583097550086677,
+          "new_mean_denoise_s": 1.0655234125006245,
+          "denoise_reduction_pct": 15.32105602302314,
+          "old_latent_rmse_to_base": 0.6468005776405334,
+          "new_latent_rmse_to_base": 0.6224732398986816,
+          "old_image_rmse_to_base": 0.15294674038887024,
+          "new_image_rmse_to_base": 0.15423625707626343,
+          "direct_candidate_control_latent_rmse": null,
+          "direct_latent_note": "Only base tensors were retained; individual candidate/control latents were not saved.",
+          "direct_png": {
+            "mean_rgb_diff_255": 12.679795583089193,
+            "rmse_rgb_255": 21.560689951532545,
+            "rmse_rgb_0_1": 0.08455172530012763,
+            "max_abs_255": 231.0,
+            "pixels_equal": false
+          }
+        },
+        {
+          "control": "hip_full_sage_v3",
+          "candidate": "hip_full_sage_v3_situ",
+          "control_idx": 8,
+          "candidate_indices": [
+            9,
+            10
+          ],
+          "old_denoise_s": 1.2262443429935956,
+          "new_mean_denoise_s": 1.0715081915041083,
+          "denoise_reduction_pct": 12.618704614101162,
+          "old_latent_rmse_to_base": 0.5820282697677612,
+          "new_latent_rmse_to_base": 0.5226720571517944,
+          "old_image_rmse_to_base": 0.1163979172706604,
+          "new_image_rmse_to_base": 0.10936195403337479,
+          "direct_candidate_control_latent_rmse": null,
+          "direct_latent_note": "Only base tensors were retained; individual candidate/control latents were not saved.",
+          "direct_png": {
+            "mean_rgb_diff_255": 15.594313303629557,
+            "rmse_rgb_255": 26.30912828022773,
+            "rmse_rgb_0_1": 0.10317305207932442,
+            "max_abs_255": 231.0,
+            "pixels_equal": false
+          }
+        }
+      ],
+      "base_bracket_exact": true,
+      "exact_gemm_both_modes_pass": true
+    },
+    {
+      "label": "MOSS 768\u00d71152",
+      "source_json": "v3_moss_native_final_768x1152/runs.json",
+      "source_json_sha256": "353dce06e52be12a3223f0bc9d76bbeaf7d8eaa6027a03df3e8431d63d466e4e",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "success": true,
+          "wall": {
+            "denoise": 14.349410077993525,
+            "peak_alloc_mib": 2662.4296875,
+            "vae": 13.614098423000542
+          },
+          "request_wall_s": 35.187399059999734,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_0_warm_00001_.png",
+              "file_sha256": "e53e95fe8e99d5e647bceb174a4223a4e0978f64285c0ae824c356b1fc1e8a77",
+              "pixel_sha256": "e6c268ab43cefba3e93f33caf7d12c6290a0bc9dc8b5607378678fa9e6246ac5",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": false,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 9.998579523002263,
+            "peak_alloc_mib": 2662.59375,
+            "vae": 0.16179205899243243
+          },
+          "request_wall_s": 10.661630250004237,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_1_base_00001_.png",
+              "file_sha256": "a7ba3d3a0ff33220c8660de5eb2379512ed26ee083c2f1b3d7a9fe934a3c71f3",
+              "pixel_sha256": "e6c268ab43cefba3e93f33caf7d12c6290a0bc9dc8b5607378678fa9e6246ac5",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": false,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "success": true,
+          "wall": {
+            "denoise": 7.686740309000015,
+            "peak_alloc_mib": 2662.59375,
+            "vae": 0.1633272390026832
+          },
+          "request_wall_s": 8.042836354012252,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_2_hip_gemm_nocache_00001_.png",
+              "file_sha256": "671408507320840069ede086140ab0d1c5f3dc8eaf54b42a158040c0948a4695",
+              "pixel_sha256": "e6c268ab43cefba3e93f33caf7d12c6290a0bc9dc8b5607378678fa9e6246ac5",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "success": true,
+          "wall": {
+            "denoise": 7.718360113998642,
+            "peak_alloc_mib": 2713.7744140625,
+            "vae": 0.17423139400489163
+          },
+          "request_wall_s": 8.296318299006089,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_3_hip_gemm_00001_.png",
+              "file_sha256": "418b28299d0b3a87d6f90ab97338aa97c52a3e09e4ed7b9571e47f2b32b93762",
+              "pixel_sha256": "e6c268ab43cefba3e93f33caf7d12c6290a0bc9dc8b5607378678fa9e6246ac5",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "success": true,
+          "wall": {
+            "denoise": 5.658926242002053,
+            "peak_alloc_mib": 615.08984375,
+            "vae": 0.16090971499215811
+          },
+          "request_wall_s": 6.036406580999028,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.7286601066589355,
+            "rmse": 0.5764811635017395,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.82275390625,
+            "rmse": 0.10244964063167572,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_4_hip_full_00001_.png",
+              "file_sha256": "64b4e8bce91e94db364284a8e943c4efa94ab9d50ed458565d22807d232a09a2",
+              "pixel_sha256": "4ea260a553bc8f34bc09df63c6ac9893c4f1d56aea971ce81e437754d3c06176",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_situ",
+          "success": true,
+          "wall": {
+            "denoise": 4.947909740993055,
+            "peak_alloc_mib": 503.5517578125,
+            "vae": 0.16345649799040984
+          },
+          "request_wall_s": 5.5604110729909735,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M3493_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 6.360389709472656,
+            "rmse": 0.5764618515968323,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.78759765625,
+            "rmse": 0.09869033843278885,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_5_hip_full_situ_00001_.png",
+              "file_sha256": "fab761c06fcc2952c66e3cbea13118c9590c2a69ffb8f5292a4968a5d6a4f372",
+              "pixel_sha256": "89edc1c589c1233776201204a322cf68c73a405099d3469ea7e70a5df3b94999",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "wall": {
+            "denoise": 4.8149760750093265,
+            "peak_alloc_mib": 615.40966796875,
+            "vae": 0.16426441200019326
+          },
+          "request_wall_s": 5.234552110006916,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.44356632232666,
+            "rmse": 0.5734667778015137,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.81640625,
+            "rmse": 0.0994623452425003,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_6_hip_full_flash_v3_00001_.png",
+              "file_sha256": "9294d98ee1f3d192e3639ccf5f431e1f0254e27aa9f2c05bf98f3238a93c0b07",
+              "pixel_sha256": "a006281af91679813990428fcd6a1e1e14409f4b75008836a86a70532dabf26b",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_flash_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 4.047230801996193,
+            "peak_alloc_mib": 478.09423828125,
+            "vae": 0.17250913599855267
+          },
+          "request_wall_s": 4.655860398997902,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M3493_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.780184268951416,
+            "rmse": 0.5253497958183289,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.811767578125,
+            "rmse": 0.08658759295940399,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_7_hip_full_flash_v3_situ_00001_.png",
+              "file_sha256": "74eb9ff975dc034ed6a783d3a6a7121003c4bee2326a60e6fd51d2105e17f6fc",
+              "pixel_sha256": "e1dd7adede7e934fea0c0c3ba57f6c197c9c521c9c721e1a5c71d63617ea6a43",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "wall": {
+            "denoise": 4.612019127991516,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.16244084399659187
+          },
+          "request_wall_s": 5.0281660449982155,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 6.172424793243408,
+            "rmse": 0.6336719393730164,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.862060546875,
+            "rmse": 0.10935422778129578,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_8_hip_full_sage_v3_00001_.png",
+              "file_sha256": "a624b1f73f7f1dbaeb6247c76091459431b92c4d0e799605e494642ea69ea6bd",
+              "pixel_sha256": "f0d971e46a3b496c3dea50a4bd7e03db7644874ae1f16cfa5392c41401d45d99",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 9,
+          "mode": "hip_full_sage_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 3.835815049998928,
+            "peak_alloc_mib": 498.74169921875,
+            "vae": 0.16218756600574125
+          },
+          "request_wall_s": 4.224345776005066,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M3493_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 6.272906303405762,
+            "rmse": 0.5668474435806274,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.837646484375,
+            "rmse": 0.1033158078789711,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_9_hip_full_sage_v3_situ_00001_.png",
+              "file_sha256": "893cf8df73687b1fd87dcfe49b004495ee10e9468d6d70c1febb0567b6f5107b",
+              "pixel_sha256": "796610ffdc59a2b6fb29a99734955c86d9b392ad468079b621f59e0caad955e1",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 10,
+          "mode": "hip_full_sage_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 3.83159852901008,
+            "peak_alloc_mib": 498.74169921875,
+            "vae": 0.1676770089979982
+          },
+          "request_wall_s": 4.408901640010299,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M3493_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 6.272906303405762,
+            "rmse": 0.5668474435806274,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.837646484375,
+            "rmse": 0.1033158078789711,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_10_hip_full_sage_v3_situ_00001_.png",
+              "file_sha256": "2d0f45346350f1dbfab5a17eea1bd8a2bd9ae854bfe2f763c487f1335db2ca6f",
+              "pixel_sha256": "796610ffdc59a2b6fb29a99734955c86d9b392ad468079b621f59e0caad955e1",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 11,
+          "mode": "hip_full_flash_v3_situ",
+          "success": true,
+          "wall": {
+            "denoise": 4.024890853994293,
+            "peak_alloc_mib": 498.74169921875,
+            "vae": 0.17667852700105868
+          },
+          "request_wall_s": 4.425772414993844,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "hip_convrot_situ_hit": 168,
+            "hip_convrot_situ_cpp_hit": 168,
+            "situ_M3493_K8192": 168
+          },
+          "latent_err": {
+            "max_abs": 5.780184268951416,
+            "rmse": 0.5253497958183289,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.811767578125,
+            "rmse": 0.08658759295940399,
+            "sha256_eq": false
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "situ_prologue": {
+            "kind": "native_cpp",
+            "api": "hip_convrot256_quant",
+            "act_mode": 3,
+            "backend": "cpp",
+            "successful_calls": 168,
+            "metadata_snapshot_phase": "after_request_completed",
+            "library": {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+              "exists": true,
+              "sha256": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+              "mtime": 1795766906.3539274,
+              "bytes": 998544
+            },
+            "cpp_extension_loaded": true,
+            "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+          },
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_11_hip_full_flash_v3_situ_00001_.png",
+              "file_sha256": "9f174a166efbde9e200c5d1bc534ac3680ec84ca5ceefaf582692721fc9c25dc",
+              "pixel_sha256": "e1dd7adede7e934fea0c0c3ba57f6c197c9c521c9c721e1a5c71d63617ea6a43",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        },
+        {
+          "idx": 12,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 13.820665526989615,
+            "peak_alloc_mib": 2683.56103515625,
+            "vae": 0.17215727899747435
+          },
+          "request_wall_s": 14.43990596200456,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "library_snapshot_phase": "after_request_completed",
+          "png_artifacts": [
+            {
+              "path": "v3_moss_native_final_768x1152/images/moss_ab_12_base_00001_.png",
+              "file_sha256": "3083347216fbc2cf850437aeea3deabbcc0fe5d901d2530770610ae2868f1346",
+              "pixel_sha256": "e6c268ab43cefba3e93f33caf7d12c6290a0bc9dc8b5607378678fa9e6246ac5",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ],
+          "cpp_loaded": true,
+          "library_sha256": {
+            "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+            "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+            "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2"
+          },
+          "cpp_extension_sha256": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+        }
+      ],
+      "by_mode": {
+        "warm": {
+          "indices": [
+            0
+          ],
+          "denoise_s": [
+            14.349410077993525
+          ],
+          "mean_denoise_s": 14.349410077993525,
+          "min_denoise_s": 14.349410077993525,
+          "max_denoise_s": 14.349410077993525,
+          "mean_request_s": 35.187399059999734
+        },
+        "base": {
+          "indices": [
+            1,
+            12
+          ],
+          "denoise_s": [
+            9.998579523002263,
+            13.820665526989615
+          ],
+          "mean_denoise_s": 11.909622524995939,
+          "min_denoise_s": 9.998579523002263,
+          "max_denoise_s": 13.820665526989615,
+          "mean_request_s": 12.550768106004398
+        },
+        "hip_gemm_nocache": {
+          "indices": [
+            2
+          ],
+          "denoise_s": [
+            7.686740309000015
+          ],
+          "mean_denoise_s": 7.686740309000015,
+          "min_denoise_s": 7.686740309000015,
+          "max_denoise_s": 7.686740309000015,
+          "mean_request_s": 8.042836354012252
+        },
+        "hip_gemm": {
+          "indices": [
+            3
+          ],
+          "denoise_s": [
+            7.718360113998642
+          ],
+          "mean_denoise_s": 7.718360113998642,
+          "min_denoise_s": 7.718360113998642,
+          "max_denoise_s": 7.718360113998642,
+          "mean_request_s": 8.296318299006089
+        },
+        "hip_full": {
+          "indices": [
+            4
+          ],
+          "denoise_s": [
+            5.658926242002053
+          ],
+          "mean_denoise_s": 5.658926242002053,
+          "min_denoise_s": 5.658926242002053,
+          "max_denoise_s": 5.658926242002053,
+          "mean_request_s": 6.036406580999028
+        },
+        "hip_full_situ": {
+          "indices": [
+            5
+          ],
+          "denoise_s": [
+            4.947909740993055
+          ],
+          "mean_denoise_s": 4.947909740993055,
+          "min_denoise_s": 4.947909740993055,
+          "max_denoise_s": 4.947909740993055,
+          "mean_request_s": 5.5604110729909735
+        },
+        "hip_full_flash_v3": {
+          "indices": [
+            6
+          ],
+          "denoise_s": [
+            4.8149760750093265
+          ],
+          "mean_denoise_s": 4.8149760750093265,
+          "min_denoise_s": 4.8149760750093265,
+          "max_denoise_s": 4.8149760750093265,
+          "mean_request_s": 5.234552110006916
+        },
+        "hip_full_flash_v3_situ": {
+          "indices": [
+            7,
+            11
+          ],
+          "denoise_s": [
+            4.047230801996193,
+            4.024890853994293
+          ],
+          "mean_denoise_s": 4.036060827995243,
+          "min_denoise_s": 4.024890853994293,
+          "max_denoise_s": 4.047230801996193,
+          "mean_request_s": 4.540816406995873
+        },
+        "hip_full_sage_v3": {
+          "indices": [
+            8
+          ],
+          "denoise_s": [
+            4.612019127991516
+          ],
+          "mean_denoise_s": 4.612019127991516,
+          "min_denoise_s": 4.612019127991516,
+          "max_denoise_s": 4.612019127991516,
+          "mean_request_s": 5.0281660449982155
+        },
+        "hip_full_sage_v3_situ": {
+          "indices": [
+            9,
+            10
+          ],
+          "denoise_s": [
+            3.835815049998928,
+            3.83159852901008
+          ],
+          "mean_denoise_s": 3.833706789504504,
+          "min_denoise_s": 3.83159852901008,
+          "max_denoise_s": 3.835815049998928,
+          "mean_request_s": 4.316623708007683
+        }
+      },
+      "repeat_pixel_verification": [
+        {
+          "mode": "base",
+          "indices": [
+            1,
+            12
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        },
+        {
+          "mode": "hip_full_flash_v3_situ",
+          "indices": [
+            7,
+            11
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        },
+        {
+          "mode": "hip_full_sage_v3_situ",
+          "indices": [
+            9,
+            10
+          ],
+          "mean_rgb_diff_255": 0.0,
+          "rmse_rgb_255": 0.0,
+          "rmse_rgb_0_1": 0.0,
+          "max_abs_255": 0.0,
+          "pixels_equal": true
+        }
+      ],
+      "situ_incremental_comparisons": [
+        {
+          "control": "hip_full",
+          "candidate": "hip_full_situ",
+          "control_idx": 4,
+          "candidate_indices": [
+            5
+          ],
+          "old_denoise_s": 5.658926242002053,
+          "new_mean_denoise_s": 4.947909740993055,
+          "denoise_reduction_pct": 12.564512605441747,
+          "old_latent_rmse_to_base": 0.5764811635017395,
+          "new_latent_rmse_to_base": 0.5764618515968323,
+          "old_image_rmse_to_base": 0.10244964063167572,
+          "new_image_rmse_to_base": 0.09869033843278885,
+          "direct_candidate_control_latent_rmse": null,
+          "direct_latent_note": "Only base tensors were retained; individual candidate/control latents were not saved.",
+          "direct_png": {
+            "mean_rgb_diff_255": 14.073080557364005,
+            "rmse_rgb_255": 24.34794585158509,
+            "rmse_rgb_0_1": 0.09548214059445134,
+            "max_abs_255": 202.0,
+            "pixels_equal": false
+          }
+        },
+        {
+          "control": "hip_full_flash_v3",
+          "candidate": "hip_full_flash_v3_situ",
+          "control_idx": 6,
+          "candidate_indices": [
+            7,
+            11
+          ],
+          "old_denoise_s": 4.8149760750093265,
+          "new_mean_denoise_s": 4.036060827995243,
+          "denoise_reduction_pct": 16.176928709091765,
+          "old_latent_rmse_to_base": 0.5734667778015137,
+          "new_latent_rmse_to_base": 0.5253497958183289,
+          "old_image_rmse_to_base": 0.0994623452425003,
+          "new_image_rmse_to_base": 0.08658759295940399,
+          "direct_candidate_control_latent_rmse": null,
+          "direct_latent_note": "Only base tensors were retained; individual candidate/control latents were not saved.",
+          "direct_png": {
+            "mean_rgb_diff_255": 15.922694076726467,
+            "rmse_rgb_255": 27.976722877982258,
+            "rmse_rgb_0_1": 0.10971263873718533,
+            "max_abs_255": 216.0,
+            "pixels_equal": false
+          }
+        },
+        {
+          "control": "hip_full_sage_v3",
+          "candidate": "hip_full_sage_v3_situ",
+          "control_idx": 8,
+          "candidate_indices": [
+            9,
+            10
+          ],
+          "old_denoise_s": 4.612019127991516,
+          "new_mean_denoise_s": 3.833706789504504,
+          "denoise_reduction_pct": 16.87573960314338,
+          "old_latent_rmse_to_base": 0.6336719393730164,
+          "new_latent_rmse_to_base": 0.5668474435806274,
+          "old_image_rmse_to_base": 0.10935422778129578,
+          "new_image_rmse_to_base": 0.1033158078789711,
+          "direct_candidate_control_latent_rmse": null,
+          "direct_latent_note": "Only base tensors were retained; individual candidate/control latents were not saved.",
+          "direct_png": {
+            "mean_rgb_diff_255": 14.51475656768422,
+            "rmse_rgb_255": 24.136904037027904,
+            "rmse_rgb_0_1": 0.09465452563540354,
+            "max_abs_255": 212.0,
+            "pixels_equal": false
+          }
+        }
+      ],
+      "base_bracket_exact": true,
+      "exact_gemm_both_modes_pass": true
+    }
+  ],
+  "selected_library_sha256": {
+    "diffusion": "2cd7b0211ce8db0a46f725e0d35bd99425bfe76df97bd33ca565299659220ef2",
+    "attention_v3": "7329623860719b8347adae2310736c1f479109ecbbad9e91d2935c9fbbd2a3ba",
+    "idol_attention_v3": "bb2dffe7f9c7bf4892c01fa1319f504c098e7a06649ef64ec1baf5eef06189d2",
+    "cpp_extension": "3403e9a9e22545e66e4e0946a3e50229afbc4b7fcb95b1787e91ed0bc5003791"
+  }
+}

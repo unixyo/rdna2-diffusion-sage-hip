@@ -1,0 +1,33 @@
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark: Function Name: _Z26rdna2_quant_block64_d64_v2PK6__halfPaPfiif [-Rpass-analysis=kernel-resource-usage]
+   44 | ) {
+      | ^
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     TotalSGPRs: 22 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     VGPRs: 26 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     ScratchSize [bytes/lane]: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     Dynamic Stack: False [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     Occupancy [waves/SIMD]: 14 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     SGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     VGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:44:1: remark:     LDS Size [bytes/block]: 16416 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark: Function Name: _Z30rdna2_sage_attn_d64_128x64_fwdPKaS0_PK6__halfPKfS5_PS1_iiii [-Rpass-analysis=kernel-resource-usage]
+  128 | ) {
+      | ^
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     TotalSGPRs: 33 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     VGPRs: 117 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     ScratchSize [bytes/lane]: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     Dynamic Stack: False [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     Occupancy [waves/SIMD]: 8 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     SGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     VGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:128:1: remark:     LDS Size [bytes/block]: 30208 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark: Function Name: _Z31rdna2_flash_attn_d64_128x64_fwdPK6__halfS1_S1_PS_Pfiif [-Rpass-analysis=kernel-resource-usage]
+  352 | ) {
+      | ^
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     TotalSGPRs: 31 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     VGPRs: 129 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     ScratchSize [bytes/lane]: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     Dynamic Stack: False [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     Occupancy [waves/SIMD]: 6 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     SGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     VGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip:352:1: remark:     LDS Size [bytes/block]: 34304 [-Rpass-analysis=kernel-resource-usage]

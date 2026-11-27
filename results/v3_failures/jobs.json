@@ -1,0 +1,200 @@
+{
+  "scope": "Only this repo's 2026-11-27 failed durable jobs; mathematical/performance rejections are also preserved in experiment results.",
+  "jobs": [
+    {
+      "version": 1,
+      "jobId": "1078f365-867a-4242-ab61-1133cb8aacee",
+      "requestId": "diffusion-v3-attention-io-gpu-20261127",
+      "fingerprint": "ed84d221c464df687d6d1a9c96da696b5613a57cb4866e0a61dcbb6236846071",
+      "mode": "direct",
+      "executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "argv": [
+        "-B",
+        "experiments/v3_attention_io/test_bench.py"
+      ],
+      "cwd": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip",
+      "envKeys": [
+        "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53",
+        "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "state": "failed",
+      "createdAt": "2026-11-27T07:00:01.783Z",
+      "runnerIsolation": "systemd-scope",
+      "runnerUnit": "codexpro2-job-1078f365-867a-4242-ab61-1133cb8aacee.scope",
+      "runnerPid": 1340672,
+      "startedAt": "2026-11-27T07:00:01.828Z",
+      "childPid": 1340688,
+      "finishedAt": "2026-11-27T07:00:04.390Z",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "version": 1,
+      "jobId": "22874a01-8c79-4f46-8fad-711a43103d45",
+      "requestId": "diffusion-v3-qwen-first-960-20261127",
+      "fingerprint": "07066cc25103fcad51e600992a52449b10f57384b5081f5c1bf55b74919c2df4",
+      "mode": "direct",
+      "executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "argv": [
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_first_960x640",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_flash_v3,hip_sage_v3,hip_full_flash_v3,hip_full_sage_v3,base"
+      ],
+      "cwd": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip",
+      "envKeys": [
+        "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53",
+        "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "state": "failed",
+      "createdAt": "2026-11-27T06:53:02.355Z",
+      "runnerIsolation": "systemd-scope",
+      "runnerUnit": "codexpro2-job-22874a01-8c79-4f46-8fad-711a43103d45.scope",
+      "runnerPid": 1335498,
+      "startedAt": "2026-11-27T06:53:02.395Z",
+      "childPid": 1335510,
+      "finishedAt": "2026-11-27T06:53:02.494Z",
+      "exitCode": 2,
+      "signal": null,
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "version": 1,
+      "jobId": "0b0a988f-84c2-47ce-9d26-7225249bff58",
+      "requestId": "e2e-profile-idol-cpu-render-recovery-20261127",
+      "fingerprint": "87cdaf3265e4d00ecc7fc06b592cc8f7902bed646d499c6e1ee9be6785b43cab",
+      "mode": "direct",
+      "executable": "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "argv": [
+        "-B",
+        "bench/upstream_readonly.py",
+        "--",
+        "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json,sys\nsys.path.insert(0,\"bench\")\nfrom bench_idol_50step_ab import _render_preview\nfrom compare_idol_views import compare_views\nrepo=Path.cwd()\nlab=Path(\"~/DevSpace/idol-rdna2-lab01\")\nref=lab/\"outputs/triton_rdna2_full50_20261103\"\naudit=repo/\"results/v3_idol_reference_render_reproduction\"\naudit.mkdir(parents=True,exist_ok=True)\nmeta=_render_preview(ref/\"obj-lunchbox.ply\",audit/\"preview\",audit)\nr=compare_views(audit/\"preview\",ref/\"preview\",0.0)\n(audit/\"reproduction.json\").write_text(json.dumps({\"renderer\":meta,\"comparison\":r},indent=2)+\"\\n\")\nprint(\"REFERENCE_REPRODUCTION\",r[\"mean_rgb_diff_255\"],r[\"passed\"],flush=True)\nif not r[\"passed\"]: raise SystemExit(\"reference render parameters do not reproduce saved views\")\nout=repo/\"results/v3_idol_sage_v2_profile\"\nmeta=_render_preview(out/\"obj-lunchbox.ply\",out/\"preview_512\",out)\nr=compare_views(out/\"preview_512\",ref/\"preview\",0.45)\nr[\"acceptance_applicable\"]=True\n(out/\"visual_metrics.json\").write_text(json.dumps(r,indent=2)+\"\\n\")\n(out/\"renderer_recovery.json\").write_text(json.dumps(meta,indent=2)+\"\\n\")\nprint(\"PROFILE_VISUAL_RECOVERY\",r[\"mean_rgb_diff_255\"],r[\"passed\"],flush=True)\n"
+      ],
+      "cwd": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip",
+      "envKeys": [
+        "HIP_VISIBLE_DEVICES",
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "state": "failed",
+      "createdAt": "2026-11-27T06:49:40.811Z",
+      "runnerIsolation": "systemd-scope",
+      "runnerUnit": "codexpro2-job-0b0a988f-84c2-47ce-9d26-7225249bff58.scope",
+      "runnerPid": 1332987,
+      "startedAt": "2026-11-27T06:49:40.853Z",
+      "childPid": 1333008,
+      "finishedAt": "2026-11-27T06:49:44.950Z",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "version": 1,
+      "jobId": "6f6bfbed-63d4-4e34-bd61-bb1a9416bb87",
+      "requestId": "diffusion-v3-idol-v2-profile-20261127",
+      "fingerprint": "a0e17f75bf0723ce1d7b1efa0f67de94c735d217774ba59df405e2e0d198bf5f",
+      "mode": "direct",
+      "executable": "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "argv": [
+        "-B",
+        "bench/bench_idol_50step_ab.py",
+        "--variant",
+        "hip_sage_v2",
+        "--profile",
+        "--steps",
+        "50",
+        "--out",
+        "results/v3_idol_sage_v2_profile"
+      ],
+      "cwd": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip",
+      "envKeys": [
+        "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53",
+        "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "state": "failed",
+      "createdAt": "2026-11-27T06:45:20.883Z",
+      "runnerIsolation": "systemd-scope",
+      "runnerUnit": "codexpro2-job-6f6bfbed-63d4-4e34-bd61-bb1a9416bb87.scope",
+      "runnerPid": 1329857,
+      "startedAt": "2026-11-27T06:45:20.926Z",
+      "childPid": 1329868,
+      "finishedAt": "2026-11-27T06:47:42.238Z",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    }
+  ],
+  "files": [
+    {
+      "job": "1078f365-867a-4242-ab61-1133cb8aacee",
+      "stream": "stdout",
+      "path": "results/v3_failures/diffusion-v3-attention-io-gpu-20261127.stdout.txt",
+      "chars": 0,
+      "saved": true
+    },
+    {
+      "job": "1078f365-867a-4242-ab61-1133cb8aacee",
+      "stream": "stderr",
+      "path": "results/v3_failures/diffusion-v3-attention-io-gpu-20261127.stderr.txt",
+      "chars": 994,
+      "saved": true
+    },
+    {
+      "job": "22874a01-8c79-4f46-8fad-711a43103d45",
+      "stream": "stdout",
+      "path": "results/v3_failures/diffusion-v3-qwen-first-960-20261127.stdout.txt",
+      "chars": 0,
+      "saved": true
+    },
+    {
+      "job": "22874a01-8c79-4f46-8fad-711a43103d45",
+      "stream": "stderr",
+      "path": "results/v3_failures/diffusion-v3-qwen-first-960-20261127.stderr.txt",
+      "chars": 3527,
+      "saved": true
+    },
+    {
+      "job": "0b0a988f-84c2-47ce-9d26-7225249bff58",
+      "stream": "stdout",
+      "path": "results/v3_failures/e2e-profile-idol-cpu-render-recovery-20261127.stdout.txt",
+      "chars": 1058,
+      "saved": true
+    },
+    {
+      "job": "0b0a988f-84c2-47ce-9d26-7225249bff58",
+      "stream": "stderr",
+      "path": "results/v3_failures/e2e-profile-idol-cpu-render-recovery-20261127.stderr.txt",
+      "chars": 57,
+      "saved": true
+    },
+    {
+      "job": "6f6bfbed-63d4-4e34-bd61-bb1a9416bb87",
+      "stream": "stdout",
+      "path": "results/v3_failures/diffusion-v3-idol-v2-profile-20261127.stdout.txt",
+      "chars": 3838,
+      "saved": true
+    },
+    {
+      "job": "6f6bfbed-63d4-4e34-bd61-bb1a9416bb87",
+      "stream": "stderr",
+      "path": "results/v3_failures/diffusion-v3-idol-v2-profile-20261127.stderr.txt",
+      "chars": 5142,
+      "saved": true
+    }
+  ]
+}

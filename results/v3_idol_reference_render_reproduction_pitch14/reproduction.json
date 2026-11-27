@@ -1,0 +1,138 @@
+{
+  "renderer": {
+    "config": {
+      "size": 512,
+      "frames": 8,
+      "yaw_base": 0.0,
+      "pitch": 14.0,
+      "radius": 2.5,
+      "fov": 34.0,
+      "bg": 27,
+      "flip_x180": true
+    },
+    "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+    "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+  },
+  "comparison": {
+    "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_reference_render_reproduction_pitch14/preview",
+    "reference": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/preview",
+    "views": [
+      {
+        "name": "orbit_00_000.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "d0274874c083c23830151e6c688e44e483b3c2f667dedb0a2236d50665277020",
+        "reference_sha256": "d0274874c083c23830151e6c688e44e483b3c2f667dedb0a2236d50665277020"
+      },
+      {
+        "name": "orbit_01_045.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "790da9cc1e253612e73208e8ec60fc35a6eebb9211c679a28bde30b1c4f0cf01",
+        "reference_sha256": "790da9cc1e253612e73208e8ec60fc35a6eebb9211c679a28bde30b1c4f0cf01"
+      },
+      {
+        "name": "orbit_02_090.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "3b8bff01758bf01c7f76d35aef02702e9b45e9c6186f9f68c6d3eb6978353b81",
+        "reference_sha256": "3b8bff01758bf01c7f76d35aef02702e9b45e9c6186f9f68c6d3eb6978353b81"
+      },
+      {
+        "name": "orbit_03_135.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "98c5095cb28a1ce5b76650f85a288d2d04ced28e0ae62b6bec492435f93b4101",
+        "reference_sha256": "98c5095cb28a1ce5b76650f85a288d2d04ced28e0ae62b6bec492435f93b4101"
+      },
+      {
+        "name": "orbit_04_180.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "ed5b751c79e5949bf11e8fedffc339c3272de1e9436ea469109ebb568363e802",
+        "reference_sha256": "ed5b751c79e5949bf11e8fedffc339c3272de1e9436ea469109ebb568363e802"
+      },
+      {
+        "name": "orbit_05_225.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "bbba3dce0977024c1e2de39615cc833893fa9d91173a81fca0caf0dc226e9a2b",
+        "reference_sha256": "bbba3dce0977024c1e2de39615cc833893fa9d91173a81fca0caf0dc226e9a2b"
+      },
+      {
+        "name": "orbit_06_270.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "3b2695c01eb532dc397fb04ced814bcf6d61694de6c77f80fd862e5086c3e809",
+        "reference_sha256": "3b2695c01eb532dc397fb04ced814bcf6d61694de6c77f80fd862e5086c3e809"
+      },
+      {
+        "name": "orbit_07_315.png",
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "mean_rgb_diff_255": 0.0,
+        "rmse_rgb_255": 0.0,
+        "max_rgb_diff_255": 0.0,
+        "pct_channels_gt10": 0.0,
+        "candidate_sha256": "d4a7c94594e2fe1161fc6a7d0b1bf775936fa344e8f80ded842400bd4ebf95a6",
+        "reference_sha256": "d4a7c94594e2fe1161fc6a7d0b1bf775936fa344e8f80ded842400bd4ebf95a6"
+      }
+    ],
+    "mean_rgb_diff_255": 0.0,
+    "pct_channels_gt10": 0.0,
+    "threshold": 0.0,
+    "passed": true
+  }
+}

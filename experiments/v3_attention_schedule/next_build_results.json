@@ -1,0 +1,22 @@
+[
+  {
+    "name": "d64_v2_sage_bn128",
+    "compiler": "/usr/bin/hipcc",
+    "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_sage_bn128.hip",
+    "source_sha256": "047e3057d40d9299d494081f6ca619488922c7947f2970609e3a2455b2b0ad1d",
+    "returncode": 0,
+    "kernels": 3,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_sage_bn128_build.log"
+  },
+  {
+    "name": "v3_flash_plds",
+    "compiler": "/usr/bin/hipcc",
+    "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_flash_plds.hip",
+    "source_sha256": "cd66fc396462b4bababd301ce8c7b2a6969a59db2505dc819a662ef6a48a95e9",
+    "returncode": 0,
+    "kernels": 14,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/v3_flash_plds_build.log"
+  }
+]

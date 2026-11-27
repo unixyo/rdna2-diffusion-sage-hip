@@ -1,0 +1,384 @@
+[
+  {
+    "idx": 0,
+    "mode": "warm",
+    "success": true,
+    "wall": {
+      "denoise": 38.53335131899803,
+      "peak_alloc_mib": 3735.14599609375,
+      "vae": 29.033949553995626
+    },
+    "request_wall_s": 100.20729513200058,
+    "stats": {
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_0_warm_00001_.png",
+        "sha256": "ef44c2e02723d3bcb12a65d8b943a30eb3454f129fb4796f4587cc0d9c2ce5e5"
+      }
+    ]
+  },
+  {
+    "idx": 1,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 19.885240720992442,
+      "peak_alloc_mib": 3736.45849609375,
+      "vae": 2.654555913002696
+    },
+    "request_wall_s": 22.859383475995855,
+    "stats": {
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_1_base_00001_.png",
+        "sha256": "7df9e5ed657cb9e61f662400a74bb82c23f01d77b988377466749b0d50ce24e0"
+      }
+    ]
+  },
+  {
+    "idx": 2,
+    "mode": "hip_gemm_nocache",
+    "success": true,
+    "wall": {
+      "denoise": 15.841690896006185,
+      "peak_alloc_mib": 3736.45849609375,
+      "vae": 2.8818023140047444
+    },
+    "request_wall_s": 19.03249197799596,
+    "stats": {
+      "exact_quant": 1536,
+      "hip_gemm_hit": 1536,
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_2_hip_gemm_nocache_00001_.png",
+        "sha256": "3b6e4924211f621b0a5632c710e214fcf34b3675f3729ea1cc9418b1eb4feb04"
+      }
+    ],
+    "exact_contract_passed": true
+  },
+  {
+    "idx": 3,
+    "mode": "hip_gemm",
+    "success": true,
+    "wall": {
+      "denoise": 15.874409133990412,
+      "peak_alloc_mib": 3745.8427734375,
+      "vae": 2.616735902003711
+    },
+    "request_wall_s": 18.812620723998407,
+    "stats": {
+      "exact_quant": 1024,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_3_hip_gemm_00001_.png",
+        "sha256": "5b0d2a7190b35d36ff74674aa94a2da2a0d21fdaf8554751df0dd27b14a6ca7d"
+      }
+    ],
+    "exact_contract_passed": true
+  },
+  {
+    "idx": 4,
+    "mode": "hip_full",
+    "success": true,
+    "wall": {
+      "denoise": 12.142390690001776,
+      "peak_alloc_mib": 905.9560546875,
+      "vae": 2.6185794189950684
+    },
+    "request_wall_s": 15.088191626011394,
+    "stats": {
+      "hip_convrot_act0": 768,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "attn_base": 64,
+      "ic_attn_hit": 288,
+      "hip_convrot_act1": 256
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 3.9575705528259277,
+      "rmse": 0.2412884533405304,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.5941568613052368,
+      "rmse": 0.025953928008675575,
+      "sha256_eq": false
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_4_hip_full_00001_.png",
+        "sha256": "aeab6287342f76256274eadd57a5c4f76e136963f5d36a0a781de1d25de298e2"
+      }
+    ]
+  },
+  {
+    "idx": 5,
+    "mode": "hip_flash_v3",
+    "success": true,
+    "wall": {
+      "denoise": 11.787347108998802,
+      "peak_alloc_mib": 1235.43310546875,
+      "vae": 2.6037505639978917
+    },
+    "request_wall_s": 14.70847185200546,
+    "stats": {
+      "exact_quant": 1024,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "direct_d128_attn_fallback": 64,
+      "attn_base": 64,
+      "direct_d128_attn_hit": 288,
+      "direct_d128_H32_Sq2400_Sk2408": 32,
+      "direct_d128_H32_Sq2400_Sk4964": 256
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 3.2556662559509277,
+      "rmse": 0.17501746118068695,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.649136483669281,
+      "rmse": 0.016926206648349762,
+      "sha256_eq": false
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_5_hip_flash_v3_00001_.png",
+        "sha256": "7252927baf6326d33eac3289ee318b99249e2cbb46b4cc226c88554746fb587f"
+      }
+    ]
+  },
+  {
+    "idx": 6,
+    "mode": "hip_sage_v3",
+    "success": true,
+    "wall": {
+      "denoise": 11.24437574899639,
+      "peak_alloc_mib": 1264.22900390625,
+      "vae": 2.6256635379977524
+    },
+    "request_wall_s": 14.174519756998052,
+    "stats": {
+      "exact_quant": 1024,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "direct_d128_attn_fallback": 64,
+      "attn_base": 64,
+      "direct_d128_attn_hit": 288,
+      "direct_d128_H32_Sq2400_Sk2408": 32,
+      "direct_d128_H32_Sq2400_Sk4964": 256
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 4.477388381958008,
+      "rmse": 0.3040637969970703,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.6770987510681152,
+      "rmse": 0.030170122161507607,
+      "sha256_eq": false
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_6_hip_sage_v3_00001_.png",
+        "sha256": "a6fe1b44340b3469b9d3e8bfa1e5a4b3d0ca66c76f9ff1be585308e97a80784e"
+      }
+    ]
+  },
+  {
+    "idx": 7,
+    "mode": "hip_full_flash_v3",
+    "success": true,
+    "wall": {
+      "denoise": 10.969234398988192,
+      "peak_alloc_mib": 935.482421875,
+      "vae": 2.5929858710005647
+    },
+    "request_wall_s": 13.873227434,
+    "stats": {
+      "hip_convrot_act0": 768,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "direct_d128_attn_fallback": 64,
+      "attn_base": 64,
+      "direct_d128_attn_hit": 288,
+      "direct_d128_H32_Sq2400_Sk2408": 32,
+      "direct_d128_H32_Sq2400_Sk4964": 256,
+      "hip_convrot_act1": 256
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 2.8990731239318848,
+      "rmse": 0.14289727807044983,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.5976969003677368,
+      "rmse": 0.015572679229080677,
+      "sha256_eq": false
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_7_hip_full_flash_v3_00001_.png",
+        "sha256": "3b4ea6e08ee7138dca975708c8ca23c24cde84ce87bf64961ed37f38cfe6af2a"
+      }
+    ]
+  },
+  {
+    "idx": 8,
+    "mode": "hip_full_sage_v3",
+    "success": true,
+    "wall": {
+      "denoise": 10.431480101004126,
+      "peak_alloc_mib": 935.482421875,
+      "vae": 2.6231627770030173
+    },
+    "request_wall_s": 13.393937899993034,
+    "stats": {
+      "hip_convrot_act0": 768,
+      "hip_gemm_hit": 1536,
+      "qkv_cache_hit": 512,
+      "direct_d128_attn_fallback": 64,
+      "attn_base": 64,
+      "direct_d128_attn_hit": 288,
+      "direct_d128_H32_Sq2400_Sk2408": 32,
+      "direct_d128_H32_Sq2400_Sk4964": 256,
+      "hip_convrot_act1": 256
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 4.663878440856934,
+      "rmse": 0.2723795473575592,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.6779932975769043,
+      "rmse": 0.028244109824299812,
+      "sha256_eq": false
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_8_hip_full_sage_v3_00001_.png",
+        "sha256": "a26f37448ffdf202ff645cddd4b1cd6611c2f1358ead97bd85096ae809f7ae37"
+      }
+    ]
+  },
+  {
+    "idx": 9,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 20.479525754999486,
+      "peak_alloc_mib": 3765.04736328125,
+      "vae": 2.666820465005003
+    },
+    "request_wall_s": 23.473408720994485,
+    "stats": {
+      "attn_base": 352
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "so_mtime": 1795762120.0572941,
+      "so_bytes": 711056
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "artifacts": [
+      {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_9_base_00001_.png",
+        "sha256": "97066bc820bfdde529a2d819565d2fe0f7684b373d277c454ae3cd01ffcf944b"
+      }
+    ]
+  }
+]

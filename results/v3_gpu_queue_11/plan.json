@@ -1,0 +1,28 @@
+[
+  {
+    "name": "moss_situ_candidate_512",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "experiments/v3_situ_prologue/e2e.py",
+      "--out",
+      "results/v3_moss_situ_512",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+    ]
+  },
+  {
+    "name": "moss_situ_candidate_768",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "experiments/v3_situ_prologue/e2e.py",
+      "--out",
+      "results/v3_moss_situ_768x1152",
+      "--workflow",
+      "sft_fast4_int8_768x1152.json",
+      "--modes",
+      "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "name": "adopted_dispatch",
+  "command": [
+    "hipcc",
+    "-O3",
+    "--offload-arch=gfx1030",
+    "-shared",
+    "-fPIC",
+    "-Rpass-analysis=kernel-resource-usage",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/adopted_dispatch.hip",
+    "-o",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_adopted_dispatch.so"
+  ],
+  "exit_code": 0,
+  "wall_s": 6.137817167007597,
+  "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/adopted_dispatch.hip",
+  "source_sha256": "a8334b35d806967a740f3595e5cfdd373a81a7cb80083760e6bc340a3cb1914a",
+  "production_source_sha256": "a8334b35d806967a740f3595e5cfdd373a81a7cb80083760e6bc340a3cb1914a",
+  "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_adopted_dispatch.so",
+  "gpu_execution": false,
+  "kernel_count": 67,
+  "vgpr_spill_count": 0,
+  "sgpr_spill_count": 0,
+  "scratch_nonzero_count": 0,
+  "warning_count": 0,
+  "pass": true,
+  "library_sha256": "e74c29215bf8d9bdf76f03515e7943bce2a037145d5ceeeb1bee3999372460f4"
+}

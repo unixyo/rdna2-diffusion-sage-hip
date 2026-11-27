@@ -1,0 +1,71 @@
+{
+  "variant": "hip_sage_v2",
+  "steps": 50,
+  "wall_total_s": 119.06617848599853,
+  "denoise_s": 99.31506425401312,
+  "preprocess_s": 0.00031320800189860165,
+  "preprocessing_included": false,
+  "timing_not_for_speedup": false,
+  "peak_alloc_mib": 6918.00830078125,
+  "hip_attn_hits": {
+    "n": 2668
+  },
+  "condition_cache": {
+    "kind": "exact immutable condition subgraph memoization",
+    "counts": {
+      "misses": 2,
+      "hits": 98
+    },
+    "module_hits": {
+      "cond_projection_1": 98,
+      "cond_projection_2": 98,
+      "context_rope_0": 98,
+      "context_refiner_0": 98,
+      "context_rope_1": 98,
+      "context_refiner_1": 98
+    },
+    "module_misses": {
+      "cond_projection_1": 2,
+      "cond_projection_2": 2,
+      "context_rope_0": 2,
+      "context_refiner_0": 2,
+      "context_rope_1": 2,
+      "context_refiner_1": 2
+    },
+    "cold_build_gpu_ms_by_module": {
+      "cond_projection_1": 1.2479559779167175,
+      "cond_projection_2": 0.23211799561977386,
+      "context_rope_0": 1.043237030506134,
+      "context_refiner_0": 14.325708866119385,
+      "context_rope_1": 1.0465959906578064,
+      "context_refiner_1": 14.160429000854492
+    },
+    "cold_build_gpu_ms_total": 32.05604486167431,
+    "peak_entries": 2,
+    "peak_cached_mib": 160.1953125,
+    "capacity": 2,
+    "cleared_at_lifecycle_exit": true,
+    "note": "Cold-build cost is measured; its extrapolation is not an E2E speedup. Input/model in-place changes must use versioned PyTorch operations."
+  },
+  "timing_scope": "prepared_input_replay",
+  "libraries_sha256_before_sample": {
+    "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+    "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+    "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+    "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+  },
+  "selected_attention_library": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libd64_v2_unroll2.so",
+    "sha256": "0f6d780e38efe393012c34e6a123707b23d2e3fb380efc7ed7ca0f244b5f24f7"
+  },
+  "input": {
+    "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/obj-lunchbox_input.png",
+    "shape": [
+      1024,
+      1024,
+      3
+    ],
+    "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+    "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+  }
+}

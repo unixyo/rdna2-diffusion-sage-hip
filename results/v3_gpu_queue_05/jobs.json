@@ -1,0 +1,212 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "qwen_final_960",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_final_960x640",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+      ]
+    },
+    {
+      "name": "moss_final_512",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "bench/bench_moss_e2e.py",
+        "--out",
+        "results/v3_moss_final_512",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+      ]
+    },
+    {
+      "name": "moss_final_768x1152",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "bench/bench_moss_e2e.py",
+        "--out",
+        "results/v3_moss_final_768x1152",
+        "--workflow",
+        "sft_fast4_int8_768x1152.json",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+      ]
+    },
+    {
+      "name": "qwen_final_1152_2ref_text",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_final_1152x768_2ref_text",
+        "--modes",
+        "warm,base,hip_full,hip_full_flash_v3,hip_full_sage_v3,base",
+        "--resolution",
+        "944",
+        "--reference-image",
+        "reference_01.png",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/inputs/reference_02.png",
+        "--prompt-file",
+        "bench/prompts/qwen_two_ref_text.txt",
+        "--negative-prompt",
+        "low quality, blurry, deformed hands, extra fingers, watermark"
+      ]
+    },
+    {
+      "name": "qwen_profile_selected",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_profile",
+        "--profile",
+        "--modes",
+        "warm,base,hip_full_sage_v3"
+      ]
+    },
+    {
+      "name": "moss_profile_selected",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "bench/bench_moss_e2e.py",
+        "--out",
+        "results/v3_moss_profile",
+        "--workflow",
+        "sft_fast4_int8_768x1152.json",
+        "--profile",
+        "--modes",
+        "warm,base,hip_full_sage_v3"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "qwen_final_960",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_final_960x640",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+      ],
+      "started_unix": 1795764578.1145542,
+      "wall_s": 260.9598307550041,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/00_qwen_final_960.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/00_qwen_final_960.stderr.txt"
+    },
+    {
+      "name": "moss_final_512",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "bench/bench_moss_e2e.py",
+        "--out",
+        "results/v3_moss_final_512",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+      ],
+      "started_unix": 1795764839.074636,
+      "wall_s": 43.333089654988726,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/01_moss_final_512.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/01_moss_final_512.stderr.txt"
+    },
+    {
+      "name": "moss_final_768x1152",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "bench/bench_moss_e2e.py",
+        "--out",
+        "results/v3_moss_final_768x1152",
+        "--workflow",
+        "sft_fast4_int8_768x1152.json",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,hip_full_sage_v3,hip_full_flash_v3,base"
+      ],
+      "started_unix": 1795764882.4080195,
+      "wall_s": 104.5508381940017,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/02_moss_final_768x1152.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/02_moss_final_768x1152.stderr.txt"
+    },
+    {
+      "name": "qwen_final_1152_2ref_text",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_final_1152x768_2ref_text",
+        "--modes",
+        "warm,base,hip_full,hip_full_flash_v3,hip_full_sage_v3,base",
+        "--resolution",
+        "944",
+        "--reference-image",
+        "reference_01.png",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/inputs/reference_02.png",
+        "--prompt-file",
+        "bench/prompts/qwen_two_ref_text.txt",
+        "--negative-prompt",
+        "low quality, blurry, deformed hands, extra fingers, watermark"
+      ],
+      "started_unix": 1795764986.9591558,
+      "wall_s": 394.1334737379948,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/03_qwen_final_1152_2ref_text.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/03_qwen_final_1152_2ref_text.stderr.txt"
+    },
+    {
+      "name": "qwen_profile_selected",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "bench/bench_qwen_e2e.py",
+        "--out",
+        "results/v3_qwen_profile",
+        "--profile",
+        "--modes",
+        "warm,base,hip_full_sage_v3"
+      ],
+      "started_unix": 1795765381.0929742,
+      "wall_s": 142.68192101099703,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/04_qwen_profile_selected.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/04_qwen_profile_selected.stderr.txt"
+    },
+    {
+      "name": "moss_profile_selected",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "bench/bench_moss_e2e.py",
+        "--out",
+        "results/v3_moss_profile",
+        "--workflow",
+        "sft_fast4_int8_768x1152.json",
+        "--profile",
+        "--modes",
+        "warm,base,hip_full_sage_v3"
+      ],
+      "started_unix": 1795765523.7751744,
+      "wall_s": 61.77765123799327,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/05_moss_profile_selected.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_05/05_moss_profile_selected.stderr.txt"
+    }
+  ],
+  "passed": true
+}

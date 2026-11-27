@@ -1,0 +1,108 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "d64_bm256_interleaved",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_attention_schedule/bench_interleaved.py",
+        "--only",
+        "d64",
+        "--long-idol",
+        "--candidates",
+        "production_v2,d64_v2_unroll2,d64_v2_bn128,d64_v2_bm256,d64_v2_sage_bm256",
+        "--extra-build",
+        "experiments/v3_attention_schedule/extra_build_results.json",
+        "--extra-build",
+        "experiments/v3_attention_schedule/bm256_build_results.json",
+        "--extra-build",
+        "experiments/v3_attention_schedule/bm256_sage_build_results.json",
+        "--out",
+        "results/v3_attention_bm256_interleaved.json"
+      ]
+    },
+    {
+      "name": "gemm_adopted",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_gemm_schedule/bench_schedule.py",
+        "--adopted-only",
+        "--out",
+        "results/v3_gemm_adopted_dispatch.json"
+      ]
+    },
+    {
+      "name": "idol_rope_full_model",
+      "argv": [
+        "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_idol_fusions/bench.py",
+        "--out",
+        "results/v3_idol_rope_gate",
+        "--full-model"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "d64_bm256_interleaved",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_attention_schedule/bench_interleaved.py",
+        "--only",
+        "d64",
+        "--long-idol",
+        "--candidates",
+        "production_v2,d64_v2_unroll2,d64_v2_bn128,d64_v2_bm256,d64_v2_sage_bm256",
+        "--extra-build",
+        "experiments/v3_attention_schedule/extra_build_results.json",
+        "--extra-build",
+        "experiments/v3_attention_schedule/bm256_build_results.json",
+        "--extra-build",
+        "experiments/v3_attention_schedule/bm256_sage_build_results.json",
+        "--out",
+        "results/v3_attention_bm256_interleaved.json"
+      ],
+      "started_unix": 1795764326.5886128,
+      "wall_s": 24.457089368996094,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_03/00_d64_bm256_interleaved.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_03/00_d64_bm256_interleaved.stderr.txt"
+    },
+    {
+      "name": "gemm_adopted",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_gemm_schedule/bench_schedule.py",
+        "--adopted-only",
+        "--out",
+        "results/v3_gemm_adopted_dispatch.json"
+      ],
+      "started_unix": 1795764351.0459647,
+      "wall_s": 3.757267774999491,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_03/01_gemm_adopted.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_03/01_gemm_adopted.stderr.txt"
+    },
+    {
+      "name": "idol_rope_full_model",
+      "argv": [
+        "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_idol_fusions/bench.py",
+        "--out",
+        "results/v3_idol_rope_gate",
+        "--full-model"
+      ],
+      "started_unix": 1795764354.803515,
+      "wall_s": 16.927829694002867,
+      "exit_code": 2,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_03/02_idol_rope_full_model.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_03/02_idol_rope_full_model.stderr.txt"
+    }
+  ]
+}

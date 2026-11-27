@@ -1,0 +1,95 @@
+{
+  "applied": true,
+  "utc": "2026-11-27T07:48:10.054567+00:00",
+  "plan_sha256": "7f8514204aa63b2b5a48602db886e50171fe15b013bd29067a903bf0eb5d1fa0",
+  "max_abs_scale": 3.8685626227668134e+25,
+  "changes": [
+    {
+      "path": "src/rdna2_attention_v3.hip",
+      "before": "4be60340e738ca40ddded8dc79d5ba752b0f0f7c516eade503d57ca768871307",
+      "after": "b3eec2c362ba4096d561cc0e3ff70374aa2304ff0ac924396008ac7a6fd9658f"
+    },
+    {
+      "path": "src/rdna2_idol_attention_v3.hip",
+      "before": "7ae284863be55578dac22957f90b5714adb4e8c55264ce5bb9cea47f31bf95b5",
+      "after": "9b8b53b6ac6be6bb1f4c716e92a65df44a4da68e000355136cb1ee7b8c911027"
+    },
+    {
+      "path": "src/rdna2_hip_cpp.cpp",
+      "before": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+      "after": "5e0ddc41aeb180a5fd7e49b5594b8d661f382092ae0c0e46f6311e807c0c6724"
+    },
+    {
+      "path": "src/rdna2_idol_cpp.inc",
+      "before": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1",
+      "after": "d73ce397a4f041ccb6dceb4baaa214a8a400be3bc1c2e0b41f726e4e9dc9b517"
+    },
+    {
+      "path": "bench/test_guards.py",
+      "before": "c896633953931048a54d287fc24297683b134c580b6e080df82ac39407ac0ac0",
+      "after": "2fea749956a467453bd3d8737344e176f37e0b61877504fe4649a176887fdc14"
+    },
+    {
+      "path": "bench/test_attention_scale_limits.py",
+      "before": null,
+      "after": "96630c0329767642ed8539a0ff2209f4159a6c5936f9eac0525f6d9f66575562"
+    }
+  ],
+  "prepatch_snapshot": [
+    {
+      "path": "bench/test_guards.py",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/bench/test_guards.py",
+      "sha256": "c896633953931048a54d287fc24297683b134c580b6e080df82ac39407ac0ac0",
+      "bytes": 4645
+    },
+    {
+      "path": "src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "sha256": "7c93befca8bdf47c4bc1884270c833e08a93b6a4f101ca1382c7e23da1ec0ccd",
+      "bytes": 2881
+    },
+    {
+      "path": "src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+      "bytes": 316848
+    },
+    {
+      "path": "src/librdna2_attention_v3.so",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/librdna2_attention_v3.so",
+      "sha256": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+      "bytes": 219928
+    },
+    {
+      "path": "src/librdna2_idol_attention_v3.so",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/librdna2_idol_attention_v3.so",
+      "sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+      "bytes": 62088
+    },
+    {
+      "path": "src/rdna2_attention_v3.hip",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/rdna2_attention_v3.hip",
+      "sha256": "4be60340e738ca40ddded8dc79d5ba752b0f0f7c516eade503d57ca768871307",
+      "bytes": 18171
+    },
+    {
+      "path": "src/rdna2_hip_cpp.cpp",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/rdna2_hip_cpp.cpp",
+      "sha256": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+      "bytes": 11639
+    },
+    {
+      "path": "src/rdna2_idol_attention_v3.hip",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/rdna2_idol_attention_v3.hip",
+      "sha256": "7ae284863be55578dac22957f90b5714adb4e8c55264ce5bb9cea47f31bf95b5",
+      "bytes": 25282
+    },
+    {
+      "path": "src/rdna2_idol_cpp.inc",
+      "snapshot": "experiments/v3_attention_schedule/scale_guard_patch/prepatch/src/rdna2_idol_cpp.inc",
+      "sha256": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1",
+      "bytes": 2787
+    }
+  ],
+  "next": "Whole build for every runtime ABI, full production guards, strict prepatch parity, representative E2E."
+}

@@ -1,0 +1,70 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "moss_situ_candidate_512",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "experiments/v3_situ_prologue/e2e.py",
+        "--out",
+        "results/v3_moss_situ_512",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+      ]
+    },
+    {
+      "name": "moss_situ_candidate_768",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "experiments/v3_situ_prologue/e2e.py",
+        "--out",
+        "results/v3_moss_situ_768x1152",
+        "--workflow",
+        "sft_fast4_int8_768x1152.json",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "moss_situ_candidate_512",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "experiments/v3_situ_prologue/e2e.py",
+        "--out",
+        "results/v3_moss_situ_512",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+      ],
+      "started_unix": 1795766507.3946164,
+      "wall_s": 46.37954554799944,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_11/00_moss_situ_candidate_512.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_11/00_moss_situ_candidate_512.stderr.txt"
+    },
+    {
+      "name": "moss_situ_candidate_768",
+      "argv": [
+        "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "-B",
+        "experiments/v3_situ_prologue/e2e.py",
+        "--out",
+        "results/v3_moss_situ_768x1152",
+        "--workflow",
+        "sft_fast4_int8_768x1152.json",
+        "--modes",
+        "warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_situ,hip_full_flash_v3,hip_full_flash_v3_situ,hip_full_sage_v3,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_flash_v3_situ,base"
+      ],
+      "started_unix": 1795766553.774508,
+      "wall_s": 117.99159943399718,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_11/01_moss_situ_candidate_768.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_11/01_moss_situ_candidate_768.stderr.txt"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,2071 @@
+{
+  "diffusion": [
+    {
+      "case": "v3_qwen_first_960x640",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/runs.json",
+      "source_sha256": "2ce87113dc6bd77e6d76d9b43e0610bfc42cc8af1fbd033f7126ce2850b3f5ff",
+      "libraries": [
+        {
+          "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+          "so_mtime": 1795762120.0572941,
+          "so_bytes": 711056
+        }
+      ],
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "success": true,
+          "wall": {
+            "denoise": 38.53335131899803,
+            "peak_alloc_mib": 3735.14599609375,
+            "vae": 29.033949553995626
+          },
+          "request_wall_s": 100.20729513200058,
+          "stats": {
+            "attn_base": 352
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_0_warm_00001_.png",
+              "sha256": "ef44c2e02723d3bcb12a65d8b943a30eb3454f129fb4796f4587cc0d9c2ce5e5",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 19.885240720992442,
+            "peak_alloc_mib": 3736.45849609375,
+            "vae": 2.654555913002696
+          },
+          "request_wall_s": 22.859383475995855,
+          "stats": {
+            "attn_base": 352
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_1_base_00001_.png",
+              "sha256": "7df9e5ed657cb9e61f662400a74bb82c23f01d77b988377466749b0d50ce24e0",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "success": true,
+          "wall": {
+            "denoise": 15.841690896006185,
+            "peak_alloc_mib": 3736.45849609375,
+            "vae": 2.8818023140047444
+          },
+          "request_wall_s": 19.03249197799596,
+          "stats": {
+            "exact_quant": 1536,
+            "hip_gemm_hit": 1536,
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_2_hip_gemm_nocache_00001_.png",
+              "sha256": "3b6e4924211f621b0a5632c710e214fcf34b3675f3729ea1cc9418b1eb4feb04",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "success": true,
+          "wall": {
+            "denoise": 15.874409133990412,
+            "peak_alloc_mib": 3745.8427734375,
+            "vae": 2.616735902003711
+          },
+          "request_wall_s": 18.812620723998407,
+          "stats": {
+            "exact_quant": 1024,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_3_hip_gemm_00001_.png",
+              "sha256": "5b0d2a7190b35d36ff74674aa94a2da2a0d21fdaf8554751df0dd27b14a6ca7d",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "success": true,
+          "wall": {
+            "denoise": 12.142390690001776,
+            "peak_alloc_mib": 905.9560546875,
+            "vae": 2.6185794189950684
+          },
+          "request_wall_s": 15.088191626011394,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 64,
+            "ic_attn_hit": 288,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 3.9575705528259277,
+            "rmse": 0.2412884533405304,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5941568613052368,
+            "rmse": 0.025953928008675575,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_4_hip_full_00001_.png",
+              "sha256": "aeab6287342f76256274eadd57a5c4f76e136963f5d36a0a781de1d25de298e2",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "hip_flash_v3",
+          "success": true,
+          "wall": {
+            "denoise": 11.787347108998802,
+            "peak_alloc_mib": 1235.43310546875,
+            "vae": 2.6037505639978917
+          },
+          "request_wall_s": 14.70847185200546,
+          "stats": {
+            "exact_quant": 1024,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256
+          },
+          "latent_err": {
+            "max_abs": 3.2556662559509277,
+            "rmse": 0.17501746118068695,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.649136483669281,
+            "rmse": 0.016926206648349762,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_5_hip_flash_v3_00001_.png",
+              "sha256": "7252927baf6326d33eac3289ee318b99249e2cbb46b4cc226c88554746fb587f",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "mode": "hip_sage_v3",
+          "success": true,
+          "wall": {
+            "denoise": 11.24437574899639,
+            "peak_alloc_mib": 1264.22900390625,
+            "vae": 2.6256635379977524
+          },
+          "request_wall_s": 14.174519756998052,
+          "stats": {
+            "exact_quant": 1024,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256
+          },
+          "latent_err": {
+            "max_abs": 4.477388381958008,
+            "rmse": 0.3040637969970703,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.6770987510681152,
+            "rmse": 0.030170122161507607,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_6_hip_sage_v3_00001_.png",
+              "sha256": "a6fe1b44340b3469b9d3e8bfa1e5a4b3d0ca66c76f9ff1be585308e97a80784e",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "wall": {
+            "denoise": 10.969234398988192,
+            "peak_alloc_mib": 935.482421875,
+            "vae": 2.5929858710005647
+          },
+          "request_wall_s": 13.873227434,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 2.8990731239318848,
+            "rmse": 0.14289727807044983,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5976969003677368,
+            "rmse": 0.015572679229080677,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_7_hip_full_flash_v3_00001_.png",
+              "sha256": "3b4ea6e08ee7138dca975708c8ca23c24cde84ce87bf64961ed37f38cfe6af2a",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "wall": {
+            "denoise": 10.431480101004126,
+            "peak_alloc_mib": 935.482421875,
+            "vae": 2.6231627770030173
+          },
+          "request_wall_s": 13.393937899993034,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 4.663878440856934,
+            "rmse": 0.2723795473575592,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.6779932975769043,
+            "rmse": 0.028244109824299812,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_8_hip_full_sage_v3_00001_.png",
+              "sha256": "a26f37448ffdf202ff645cddd4b1cd6611c2f1358ead97bd85096ae809f7ae37",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "success": true,
+          "wall": {
+            "denoise": 20.479525754999486,
+            "peak_alloc_mib": 3765.04736328125,
+            "vae": 2.666820465005003
+          },
+          "request_wall_s": 23.473408720994485,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_first_960x640/images/qwen_ab_9_base_00001_.png",
+              "sha256": "97066bc820bfdde529a2d819565d2fe0f7684b373d277c454ae3cd01ffcf944b",
+              "size": [
+                960,
+                640
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "v3_moss_first_512",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/runs.json",
+      "source_sha256": "6b5e1edd78f3bee86ea5dfc21c6577a7c703e0d6f47fc39bb750bad92f9e6626",
+      "libraries": [
+        {
+          "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+          "so_mtime": 1795762120.0572941,
+          "so_bytes": 711056
+        }
+      ],
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 7.6354726569989,
+            "peak_alloc_mib": 880.89306640625,
+            "vae": 5.911914209995302
+          },
+          "request_wall_s": 22.177209907997167,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_0_warm_00001_.png",
+              "sha256": "c3a0ebf004c335e60863e2bcf1b24ef2998328ec7cdeeb0d5f8058246bcbdf37",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 2.1049878490011906,
+            "peak_alloc_mib": 362.6982421875,
+            "vae": 0.0481413070083363
+          },
+          "request_wall_s": 2.2105445570050506,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_1_base_00001_.png",
+              "sha256": "390a48d1e5102bd27d07b2e28d775c77e26fdc452e9bd26b0b77208088a57913",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.7398109719943022,
+            "peak_alloc_mib": 386.3359375,
+            "vae": 0.046117610996589065
+          },
+          "request_wall_s": 2.0131095639953855,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_2_hip_gemm_nocache_00001_.png",
+              "sha256": "f8af39de60dbf77771597326dce174e3eed2d818abbe15d9bd9a6a3a642e698f",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.5122276839974802,
+            "peak_alloc_mib": 402.58154296875,
+            "vae": 0.04801840700383764
+          },
+          "request_wall_s": 1.6109479000006104,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_3_hip_gemm_00001_.png",
+              "sha256": "d9308ee505618f63bfc1fab827d0e5c965c2e2d633adc1abd239be4e1e68dca8",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.2689575269905617,
+            "peak_alloc_mib": 235.33544921875,
+            "vae": 0.047705080010928214
+          },
+          "request_wall_s": 1.409330337002757,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 6.123639106750488,
+            "rmse": 0.5240674614906311,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.8427734375,
+            "rmse": 0.08539561182260513,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_4_hip_full_00001_.png",
+              "sha256": "6e974aec74fb6309b6addd6cf3c7427e8ee4fbe211538649a1471e6f99a3354c",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "hip_flash_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.3866283790121088,
+            "peak_alloc_mib": 236.9755859375,
+            "vae": 0.04886145099590067
+          },
+          "request_wall_s": 1.6086953049962176,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168
+          },
+          "latent_err": {
+            "max_abs": 6.611435413360596,
+            "rmse": 0.5753518342971802,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.923095703125,
+            "rmse": 0.1257542371749878,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_5_hip_flash_v3_00001_.png",
+              "sha256": "9128608da908eb7582d85221d6969c8398457d964bbcf4f80cdce7b9776be560",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "mode": "hip_sage_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.393687988005695,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.053189831000054255
+          },
+          "request_wall_s": 1.7491821739968145,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168
+          },
+          "latent_err": {
+            "max_abs": 5.506519317626953,
+            "rmse": 0.6055658459663391,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.92919921875,
+            "rmse": 0.12418849766254425,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_6_hip_sage_v3_00001_.png",
+              "sha256": "383818eddafc9684d257dbff771ab51260279c266233c5731b788e0c39b8fad5",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.2460009000060381,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.04727180299232714
+          },
+          "request_wall_s": 1.4086408319999464,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.502298355102539,
+            "rmse": 0.6196290254592896,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.9033203125,
+            "rmse": 0.1196349486708641,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_7_hip_full_flash_v3_00001_.png",
+              "sha256": "fce77144734cecb0e642396659084df908cd783787a99c4f88bcef9db9b4c4dd",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 1.2706142149982043,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.048368075003963895
+          },
+          "request_wall_s": 1.4092739570041886,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.001651763916016,
+            "rmse": 0.4638192355632782,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.756591796875,
+            "rmse": 0.08019702881574631,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_8_hip_full_sage_v3_00001_.png",
+              "sha256": "c15255afb8abe550425073a9c9c63e6bedc9c225c3e2d214281db0235114bf84",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 2.1126125939917983,
+            "peak_alloc_mib": 393.36474609375,
+            "vae": 0.047647259998484515
+          },
+          "request_wall_s": 2.213647894997848,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_512/images/moss_ab_9_base_00001_.png",
+              "sha256": "db6c13b28a6236f040a30f0056e4bbf8d4420db97a5a916492c485dee0eab55d",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "v3_moss_first_768x1152",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/runs.json",
+      "source_sha256": "85cdec9cc09df8d31d9bff377817c229bf2a6aa011b450ef0fcff5c6559cbb77",
+      "libraries": [
+        {
+          "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+          "so_mtime": 1795762120.0572941,
+          "so_bytes": 711056
+        }
+      ],
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 14.904401528008748,
+            "peak_alloc_mib": 2662.4296875,
+            "vae": 13.486626466998132
+          },
+          "request_wall_s": 36.36193256400293,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_0_warm_00001_.png",
+              "sha256": "ab2720b6b366f9360d7f91a230025b6c02b8c946550ec9fe1d00682c86e1e2c3",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 9.816158823989099,
+            "peak_alloc_mib": 2662.59375,
+            "vae": 0.1619534960045712
+          },
+          "request_wall_s": 10.308897014008835,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_1_base_00001_.png",
+              "sha256": "d416796ccd37f1d1ede73311a7d58901968b94d19c252512dd949e66c8d4f062",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 7.736825315994793,
+            "peak_alloc_mib": 2662.59375,
+            "vae": 0.158333451996441
+          },
+          "request_wall_s": 8.232653604005463,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_2_hip_gemm_nocache_00001_.png",
+              "sha256": "166031161b54004ac7502b71c8985b495c4e9269d0b82e9be6c23209970f178b",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 7.835260815001675,
+            "peak_alloc_mib": 2713.7744140625,
+            "vae": 0.1594690039928537
+          },
+          "request_wall_s": 8.36249713000143,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_3_hip_gemm_00001_.png",
+              "sha256": "9beb17b26f22d87c32017db81dfa1b03fd86fbbdb2c671a22e2f61fd2744bf8b",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 5.689192892998108,
+            "peak_alloc_mib": 615.08984375,
+            "vae": 0.15744261800136883
+          },
+          "request_wall_s": 6.0260824730066815,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.8568525314331055,
+            "rmse": 0.5721421241760254,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.82568359375,
+            "rmse": 0.0960947722196579,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_4_hip_full_00001_.png",
+              "sha256": "bc2df49cf539217485b58d4a8834086a97b6c3091387e71dc92723a04d94adc5",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "hip_flash_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 5.400554669002304,
+            "peak_alloc_mib": 615.40966796875,
+            "vae": 0.16922656500537414
+          },
+          "request_wall_s": 5.904218141004094,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168
+          },
+          "latent_err": {
+            "max_abs": 6.548078536987305,
+            "rmse": 0.5640607476234436,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.892333984375,
+            "rmse": 0.09470438957214355,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_5_hip_flash_v3_00001_.png",
+              "sha256": "ee30c2c7a3408ee38ad4d3b4b3015ce8a35f6318bfda2e929058a6aa81d88af2",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "mode": "hip_sage_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 5.108703967998736,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.15903679699113127
+          },
+          "request_wall_s": 5.423049539007479,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168
+          },
+          "latent_err": {
+            "max_abs": 5.984177589416504,
+            "rmse": 0.5853824019432068,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.87744140625,
+            "rmse": 0.10765258222818375,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_6_hip_sage_v3_00001_.png",
+              "sha256": "b11c6d66af1b017345c4fe3be42c6324bb51c124962d3ad36e11300797ceaf04",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_flash_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 5.044650523996097,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.16001194999262225
+          },
+          "request_wall_s": 5.580413807998411,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 6.602085113525391,
+            "rmse": 0.5255961418151855,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.842529296875,
+            "rmse": 0.08351010829210281,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_7_hip_full_flash_v3_00001_.png",
+              "sha256": "b35aeb4831fce0a036e448d1d13cdfd6f068dfd200257ecf1b76ee37a78afcde",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 4.776802931999555,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.15774956700624898
+          },
+          "request_wall_s": 5.222331758996006,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 6.790432929992676,
+            "rmse": 0.5954372882843018,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.858642578125,
+            "rmse": 0.09780040383338928,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_8_hip_full_sage_v3_00001_.png",
+              "sha256": "11d042ce793a1ae6ee9d2ca09d08f778991d8c3e051e9e5bd35979ae7cd506e3",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "success": true,
+          "diagnostic_profile": false,
+          "wall": {
+            "denoise": 9.810461554996436,
+            "peak_alloc_mib": 2683.56103515625,
+            "vae": 0.17835487899719737
+          },
+          "request_wall_s": 10.360028220005916,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_first_768x1152/images/moss_ab_9_base_00001_.png",
+              "sha256": "f384d8a82591e6d26d5f731c1247b9b54eab8ec87da1b50b289f4de617ca6c94",
+              "size": [
+                768,
+                1152
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "idol": [
+    {
+      "case": "v3_idol_triton_ref_fixed_input",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/bench_meta.json",
+      "source_sha256": "90fe0eb028bbd8aee46a100bc317cfc58c4ac415de746386c660ba3292c9c789",
+      "variant": "triton_ref",
+      "steps": 50,
+      "cfg_strength": 3.0,
+      "num_gaussians": 262144,
+      "seed": 42,
+      "wall_total_s": 287.1199756309943,
+      "denoise_s": 263.279397507009,
+      "timing_scope": "prepared_input_replay",
+      "preprocessing_included": false,
+      "hip_attn_hits": {
+        "n": 0,
+        "triton_ref": 2864
+      },
+      "libraries_sha256": {
+        "librdna2_attention_v3.so": "6d4cf408c6a268824ef53dae068df9f0309710bd609afd1ea02028bb756d0b8f",
+        "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+        "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+      },
+      "ply_sha256": "d20cee347e7abea515762a184ccd80554d3b5c54832b017e9bb3e8fc9df9a9a0",
+      "gaussians": 262144,
+      "finite_all": true,
+      "mean_rgb_diff_255": 0.0,
+      "threshold": 0.45,
+      "visual_passed": true,
+      "input_pixels_equal": true,
+      "renderer": {
+        "config": {
+          "size": 448,
+          "frames": 8,
+          "yaw_base": 0.0,
+          "pitch": 15.0,
+          "radius": 2.5,
+          "fov": 34.0,
+          "bg": 27,
+          "flip_x180": true
+        },
+        "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+        "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+      }
+    },
+    {
+      "case": "v3_idol_flash_v2_fixed",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_flash_v2_fixed/bench_meta.json",
+      "source_sha256": "2d6ec01a44e623aa7594d6e14972168ee43ed2a1cad342794dad90fcfdde0404",
+      "variant": "hip_flash_v2",
+      "steps": 50,
+      "cfg_strength": 3.0,
+      "num_gaussians": 262144,
+      "seed": 42,
+      "wall_total_s": 138.14169468999899,
+      "denoise_s": 118.00875613899552,
+      "timing_scope": "prepared_input_replay",
+      "preprocessing_included": false,
+      "hip_attn_hits": {
+        "n": 2864
+      },
+      "libraries_sha256": {
+        "librdna2_attention_v3.so": "6d4cf408c6a268824ef53dae068df9f0309710bd609afd1ea02028bb756d0b8f",
+        "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+        "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+      },
+      "selected_attention_library": {
+        "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_sage_flash_d64_v2.so",
+        "sha256": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+      },
+      "ply_sha256": "814e39c0224f162a3456d981497e6098307b24655f217174a8571f6e78ec409b",
+      "gaussians": 262144,
+      "finite_all": true,
+      "mean_rgb_diff_255": 0.3854297436773777,
+      "threshold": 0.4,
+      "visual_passed": true,
+      "input_pixels_equal": true,
+      "renderer": {
+        "config": {
+          "size": 448,
+          "frames": 8,
+          "yaw_base": 0.0,
+          "pitch": 15.0,
+          "radius": 2.5,
+          "fov": 34.0,
+          "bg": 27,
+          "flip_x180": true
+        },
+        "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+        "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+      }
+    }
+  ],
+  "idol_candidates": [
+    {
+      "case": "v3_idol_flash_bn128_cache",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_flash_bn128_cache/bench_meta.json",
+      "source_sha256": "f6782ae02a6783f18702874f15d26143c369dd9a1bea34ba580404f9468da16d",
+      "bench_meta": {
+        "variant": "hip_flash_v2",
+        "steps": 50,
+        "cfg_strength": 3.0,
+        "num_gaussians": 262144,
+        "seed": 42,
+        "wall_total_s": 134.14180366400979,
+        "denoise_s": 114.35083571600262,
+        "preprocess_s": 0.0003345669974805787,
+        "preprocessing_included": false,
+        "timing_not_for_speedup": false,
+        "timing_scope": "prepared_input_replay",
+        "prepared_input_replay": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+        "condition_cache": {
+          "kind": "exact immutable condition subgraph memoization",
+          "counts": {
+            "misses": 2,
+            "hits": 98
+          },
+          "module_hits": {
+            "cond_projection_1": 98,
+            "cond_projection_2": 98,
+            "context_rope_0": 98,
+            "context_refiner_0": 98,
+            "context_rope_1": 98,
+            "context_refiner_1": 98
+          },
+          "module_misses": {
+            "cond_projection_1": 2,
+            "cond_projection_2": 2,
+            "context_rope_0": 2,
+            "context_refiner_0": 2,
+            "context_rope_1": 2,
+            "context_refiner_1": 2
+          },
+          "cold_build_gpu_ms_by_module": {
+            "cond_projection_1": 1.2239959836006165,
+            "cond_projection_2": 0.23707900196313858,
+            "context_rope_0": 1.0582759976387024,
+            "context_refiner_0": 15.665309429168701,
+            "context_rope_1": 1.0021569728851318,
+            "context_refiner_1": 15.628189086914062
+          },
+          "cold_build_gpu_ms_total": 34.81500647217035,
+          "peak_entries": 2,
+          "peak_cached_mib": 160.1953125,
+          "capacity": 2,
+          "cleared_at_lifecycle_exit": true,
+          "note": "Cold-build cost is measured; its extrapolation is not an E2E speedup. Input/model in-place changes must use versioned PyTorch operations."
+        },
+        "peak_alloc_mib": 6918.00830078125,
+        "hip_attn_hits": {
+          "n": 2668
+        },
+        "libraries_sha256": {
+          "librdna2_attention_v3.so": "0c0e7b5ac9f852e7818bb08ff6cfd2fa9059aaf9530a04ab1edcc0de73a9441e",
+          "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+          "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+          "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+        },
+        "selected_attention_library": {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libd64_v2_bn128.so",
+          "sha256": "ff02b2d0aec13d3cd8b6ff9455e3d16845ebaa9cf05e72d62d60d9490f0a4777"
+        },
+        "ply_sha256": "a1ebb8ace86ed756fa5112b2578421c1f301725223b954463838ee6e3cf1ebb2",
+        "validation": {
+          "ply": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_flash_bn128_cache/obj-lunchbox.ply",
+          "bytes": 17826208,
+          "sha256": "a1ebb8ace86ed756fa5112b2578421c1f301725223b954463838ee6e3cf1ebb2",
+          "gaussians": 262144,
+          "field_names": [
+            "x",
+            "y",
+            "z",
+            "nx",
+            "ny",
+            "nz",
+            "f_dc_0",
+            "f_dc_1",
+            "f_dc_2",
+            "opacity",
+            "scale_0",
+            "scale_1",
+            "scale_2",
+            "rot_0",
+            "rot_1",
+            "rot_2",
+            "rot_3"
+          ],
+          "finite_all": true,
+          "aabb_min": [
+            -0.4788823127746582,
+            -0.39869028329849243,
+            -0.49881184101104736
+          ],
+          "aabb_max": [
+            0.4793465733528137,
+            0.3938840329647064,
+            0.49919527769088745
+          ],
+          "opacity_percentiles": {
+            "p01": 0.009999424181878564,
+            "p05": 0.15251470357179642,
+            "p50": 0.9562870562076569,
+            "p95": 0.999998927116394,
+            "p99": 0.999998927116394
+          },
+          "scale_percentiles": {
+            "p01": 0.000899999460671097,
+            "p50": 0.0009281032253056765,
+            "p95": 0.009383966587483882,
+            "p99": 0.016936255618929842
+          },
+          "quaternion_norm_minmax": [
+            0.9999998211860657,
+            1.0000001192092896
+          ],
+          "rgb_mean": [
+            0.428659051656723,
+            0.5903756022453308,
+            0.6761991381645203
+          ]
+        },
+        "visual": {
+          "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_flash_bn128_cache/preview",
+          "reference": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+          "views": [
+            {
+              "name": "orbit_00_000.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.343936026096344,
+              "rmse_rgb_255": 1.6330796480178833,
+              "max_rgb_diff_255": 112.0,
+              "pct_channels_gt10": 0.5136918048469388,
+              "candidate_sha256": "f99ee966d3dc65d1abd846bff58c642120e2fcecdd8f8a64e707cc2cc852b88f",
+              "reference_sha256": "9b33bd7483bc2c5e1e5f79757f038213fc3c7e46a40b1660c873f26150c87e2a"
+            },
+            {
+              "name": "orbit_01_045.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3373342454433441,
+              "rmse_rgb_255": 1.8386197090148926,
+              "max_rgb_diff_255": 159.0,
+              "pct_channels_gt10": 0.6448966305272109,
+              "candidate_sha256": "a1e105566f35cf2450d910b2094a48d3302bd2119662cbfe315a3f5d4482ed96",
+              "reference_sha256": "41cdf8e918d2547232b7dcf832f87e70962b1a5ffa97137f315ed25a8bb1e5f2"
+            },
+            {
+              "name": "orbit_02_090.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.45785170793533325,
+              "rmse_rgb_255": 2.2742393016815186,
+              "max_rgb_diff_255": 93.0,
+              "pct_channels_gt10": 0.8807331526360543,
+              "candidate_sha256": "131397d048a53757e6f72a22c1bd15ac388f76c64af8d9b279002999c8cc85b6",
+              "reference_sha256": "1866d8ab8e0a88361a0f720fe310c3dfa7c35032272cf1847d5c22e4604c7080"
+            },
+            {
+              "name": "orbit_03_135.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.42538100481033325,
+              "rmse_rgb_255": 2.089085817337036,
+              "max_rgb_diff_255": 105.0,
+              "pct_channels_gt10": 0.7790909332482993,
+              "candidate_sha256": "7195c0737e279cd95f4b03c3f3a4c343de823d5113143c89bc3c6fc454d468cf",
+              "reference_sha256": "db6b1042d9e203eb92b91d35a23dbb0b3152dd0cbbc57f55b252f508c17ddac4"
+            },
+            {
+              "name": "orbit_04_180.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4606584906578064,
+              "rmse_rgb_255": 2.1750266551971436,
+              "max_rgb_diff_255": 76.0,
+              "pct_channels_gt10": 0.8999986713435375,
+              "candidate_sha256": "c2117ab8ac0edf0de17a4ee875655423a07117b51eff111ed5343631480fadbc",
+              "reference_sha256": "09a539d3edb76d2f0a829953d194bb4fd16ca1903fb4d4cfbe1050b031c576a2"
+            },
+            {
+              "name": "orbit_05_225.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.37662428617477417,
+              "rmse_rgb_255": 2.014389753341675,
+              "max_rgb_diff_255": 166.0,
+              "pct_channels_gt10": 0.8081552933673469,
+              "candidate_sha256": "b05589ed50b138be41e2637e4e0c0d4a40c16be7e452070d63aa8de0a01baf90",
+              "reference_sha256": "620b4d60af32ed107f56a29882763696a6b87a53b4d289f44c5ab2fa73c4bba4"
+            },
+            {
+              "name": "orbit_06_270.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3692801296710968,
+              "rmse_rgb_255": 1.7622538805007935,
+              "max_rgb_diff_255": 98.0,
+              "pct_channels_gt10": 0.5937433567176871,
+              "candidate_sha256": "bf28178bcbf6168e30d070a23ea71c841b5f7cabfdcc4ac717bf7b1d2120384a",
+              "reference_sha256": "aa49c2b8def01719a1cd03de90fa2f831a64ef76fe42ead4ce2d27019ee86a89"
+            },
+            {
+              "name": "orbit_07_315.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3158482015132904,
+              "rmse_rgb_255": 1.4686087369918823,
+              "max_rgb_diff_255": 97.0,
+              "pct_channels_gt10": 0.36986474277210885,
+              "candidate_sha256": "23ce2b901febaded0a1e4ed802316decfac01d7b36941e2cea4adcfcb0f05a78",
+              "reference_sha256": "92f56fb95cc279c11ce9de181fc3bd331baaa020aae3d95bf48667aae2a739a3"
+            }
+          ],
+          "mean_rgb_diff_255": 0.3858642615377903,
+          "pct_channels_gt10": 0.686271823182398,
+          "threshold": 0.4,
+          "passed": true,
+          "input": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_flash_bn128_cache/obj-lunchbox_input.png",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+            "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+          },
+          "reference_input": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/obj-lunchbox_input.png",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+            "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+          },
+          "input_pixels_equal": true,
+          "reference_generation": false,
+          "acceptance_applicable": true
+        },
+        "renderer": {
+          "config": {
+            "size": 448,
+            "frames": 8,
+            "yaw_base": 0.0,
+            "pitch": 15.0,
+            "radius": 2.5,
+            "fov": 34.0,
+            "bg": 27,
+            "flip_x180": true
+          },
+          "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+          "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+        },
+        "readonly_upstreams": {
+          "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+          "~/DevSpace/moss-image-rdna2-lab01": true,
+          "~/DevSpace/idol-rdna2-lab01": true
+        }
+      }
+    },
+    {
+      "label": "matched_sage_v2",
+      "source": "results/v3_idol_sage_v2_fixed/bench_meta.json",
+      "source_sha256": "9796473bbeab083f1ff68f6c6f36d0088c306784e9dda782942eb71e8297c45f",
+      "bench_meta": {
+        "variant": "hip_sage_v2",
+        "steps": 50,
+        "cfg_strength": 3.0,
+        "num_gaussians": 262144,
+        "seed": 42,
+        "wall_total_s": 121.85467767200316,
+        "denoise_s": 101.90462099699653,
+        "preprocess_s": 0.000316167002893053,
+        "preprocessing_included": false,
+        "timing_not_for_speedup": false,
+        "timing_scope": "prepared_input_replay",
+        "prepared_input_replay": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+        "condition_cache": null,
+        "peak_alloc_mib": 6918.00830078125,
+        "hip_attn_hits": {
+          "n": 2864
+        },
+        "libraries_sha256": {
+          "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+          "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+          "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+          "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+        },
+        "selected_attention_library": {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_sage_flash_d64_v2.so",
+          "sha256": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+        },
+        "ply_sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+        "validation": {
+          "ply": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/obj-lunchbox.ply",
+          "bytes": 17826208,
+          "sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+          "gaussians": 262144,
+          "field_names": [
+            "x",
+            "y",
+            "z",
+            "nx",
+            "ny",
+            "nz",
+            "f_dc_0",
+            "f_dc_1",
+            "f_dc_2",
+            "opacity",
+            "scale_0",
+            "scale_1",
+            "scale_2",
+            "rot_0",
+            "rot_1",
+            "rot_2",
+            "rot_3"
+          ],
+          "finite_all": true,
+          "aabb_min": [
+            -0.4796889126300812,
+            -0.39878320693969727,
+            -0.4988257586956024
+          ],
+          "aabb_max": [
+            0.4795916676521301,
+            0.3937630355358124,
+            0.49941492080688477
+          ],
+          "opacity_percentiles": {
+            "p01": 0.009999792743474243,
+            "p05": 0.15464884713292124,
+            "p50": 0.9567985534667969,
+            "p95": 0.999998927116394,
+            "p99": 0.999998927116394
+          },
+          "scale_percentiles": {
+            "p01": 0.000899999460671097,
+            "p50": 0.0009279292135033756,
+            "p95": 0.009388298634439704,
+            "p99": 0.01697526849806299
+          },
+          "quaternion_norm_minmax": [
+            0.9999998211860657,
+            1.0000001192092896
+          ],
+          "rgb_mean": [
+            0.4291105568408966,
+            0.5910048484802246,
+            0.6769731044769287
+          ]
+        },
+        "visual": {
+          "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/preview",
+          "reference": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+          "views": [
+            {
+              "name": "orbit_00_000.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3712083399295807,
+              "rmse_rgb_255": 1.7553647756576538,
+              "max_rgb_diff_255": 68.0,
+              "pct_channels_gt10": 0.5880965667517007,
+              "candidate_sha256": "41811db48eb6f15628f91841add7f41877a3a2347c36a2f5d2b83f8f7be209a4",
+              "reference_sha256": "9b33bd7483bc2c5e1e5f79757f038213fc3c7e46a40b1660c873f26150c87e2a"
+            },
+            {
+              "name": "orbit_01_045.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.36049604415893555,
+              "rmse_rgb_255": 1.9207745790481567,
+              "max_rgb_diff_255": 152.0,
+              "pct_channels_gt10": 0.7314253826530612,
+              "candidate_sha256": "6abcab46f5fc9b06d07128ad4cbe369350b2893e3018ecbe860385eb99773c00",
+              "reference_sha256": "41cdf8e918d2547232b7dcf832f87e70962b1a5ffa97137f315ed25a8bb1e5f2"
+            },
+            {
+              "name": "orbit_02_090.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4783860743045807,
+              "rmse_rgb_255": 2.362447500228882,
+              "max_rgb_diff_255": 95.0,
+              "pct_channels_gt10": 0.9229179953231293,
+              "candidate_sha256": "28da57c25db8d699133b46368d447e88c9e4f478d256cfaaffab56156d11957d",
+              "reference_sha256": "1866d8ab8e0a88361a0f720fe310c3dfa7c35032272cf1847d5c22e4604c7080"
+            },
+            {
+              "name": "orbit_03_135.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.43872568011283875,
+              "rmse_rgb_255": 2.185537338256836,
+              "max_rgb_diff_255": 121.0,
+              "pct_channels_gt10": 0.8010137648809524,
+              "candidate_sha256": "e4fc832ec9ebf518d4938ca5aaa2271a51e5def04396f55a4b11c94a4b3cc371",
+              "reference_sha256": "db6b1042d9e203eb92b91d35a23dbb0b3152dd0cbbc57f55b252f508c17ddac4"
+            },
+            {
+              "name": "orbit_04_180.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4963395595550537,
+              "rmse_rgb_255": 2.3011953830718994,
+              "max_rgb_diff_255": 143.0,
+              "pct_channels_gt10": 0.9486607142857142,
+              "candidate_sha256": "c622204bbd3058309b9e7d1b1edfca3b8ecf83b4f548f7e0605b54aeb1c4d0ff",
+              "reference_sha256": "09a539d3edb76d2f0a829953d194bb4fd16ca1903fb4d4cfbe1050b031c576a2"
+            },
+            {
+              "name": "orbit_05_225.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4121691584587097,
+              "rmse_rgb_255": 2.0309760570526123,
+              "max_rgb_diff_255": 97.0,
+              "pct_channels_gt10": 0.8242652529761905,
+              "candidate_sha256": "ed27a20397e00c0713fd3c1fd926761f1f17d36e6a23658244d2697302afae0c",
+              "reference_sha256": "620b4d60af32ed107f56a29882763696a6b87a53b4d289f44c5ab2fa73c4bba4"
+            },
+            {
+              "name": "orbit_06_270.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3972184658050537,
+              "rmse_rgb_255": 1.812874674797058,
+              "max_rgb_diff_255": 93.0,
+              "pct_channels_gt10": 0.6128427933673469,
+              "candidate_sha256": "c1dd5c0ce31caa9186a1d124fb69dc7cda48d9b49a41cc25535ccd764fd5b0e8",
+              "reference_sha256": "aa49c2b8def01719a1cd03de90fa2f831a64ef76fe42ead4ce2d27019ee86a89"
+            },
+            {
+              "name": "orbit_07_315.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3394052982330322,
+              "rmse_rgb_255": 1.6114370822906494,
+              "max_rgb_diff_255": 119.0,
+              "pct_channels_gt10": 0.4338063350340136,
+              "candidate_sha256": "2274d7d38a76b1403201caf5a6cc3b5551ff8ccf7ed0972546ff13f3c77c70c2",
+              "reference_sha256": "92f56fb95cc279c11ce9de181fc3bd331baaa020aae3d95bf48667aae2a739a3"
+            }
+          ],
+          "mean_rgb_diff_255": 0.41174357756972313,
+          "pct_channels_gt10": 0.7328786006590136,
+          "threshold": 0.45,
+          "passed": true,
+          "input": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_fixed/obj-lunchbox_input.png",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+            "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+          },
+          "reference_input": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/obj-lunchbox_input.png",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+            "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+          },
+          "input_pixels_equal": true,
+          "reference_generation": false,
+          "acceptance_applicable": true
+        },
+        "renderer": {
+          "config": {
+            "size": 448,
+            "frames": 8,
+            "yaw_base": 0.0,
+            "pitch": 15.0,
+            "radius": 2.5,
+            "fov": 34.0,
+            "bg": 27,
+            "flip_x180": true
+          },
+          "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+          "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+        },
+        "readonly_upstreams": {
+          "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+          "~/DevSpace/moss-image-rdna2-lab01": true,
+          "~/DevSpace/idol-rdna2-lab01": true
+        }
+      }
+    },
+    {
+      "label": "sage_unroll2_cache",
+      "source": "results/v3_idol_sage_unroll2_cache/bench_meta.json",
+      "source_sha256": "a8768b96d03fd70dbab1cb5e71305dde7503ab582dab04be3ee654a9e878f601",
+      "bench_meta": {
+        "variant": "hip_sage_v2",
+        "steps": 50,
+        "cfg_strength": 3.0,
+        "num_gaussians": 262144,
+        "seed": 42,
+        "wall_total_s": 119.06617848599853,
+        "denoise_s": 99.31506425401312,
+        "preprocess_s": 0.00031320800189860165,
+        "preprocessing_included": false,
+        "timing_not_for_speedup": false,
+        "timing_scope": "prepared_input_replay",
+        "prepared_input_replay": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+        "condition_cache": {
+          "kind": "exact immutable condition subgraph memoization",
+          "counts": {
+            "misses": 2,
+            "hits": 98
+          },
+          "module_hits": {
+            "cond_projection_1": 98,
+            "cond_projection_2": 98,
+            "context_rope_0": 98,
+            "context_refiner_0": 98,
+            "context_rope_1": 98,
+            "context_refiner_1": 98
+          },
+          "module_misses": {
+            "cond_projection_1": 2,
+            "cond_projection_2": 2,
+            "context_rope_0": 2,
+            "context_refiner_0": 2,
+            "context_rope_1": 2,
+            "context_refiner_1": 2
+          },
+          "cold_build_gpu_ms_by_module": {
+            "cond_projection_1": 1.2479559779167175,
+            "cond_projection_2": 0.23211799561977386,
+            "context_rope_0": 1.043237030506134,
+            "context_refiner_0": 14.325708866119385,
+            "context_rope_1": 1.0465959906578064,
+            "context_refiner_1": 14.160429000854492
+          },
+          "cold_build_gpu_ms_total": 32.05604486167431,
+          "peak_entries": 2,
+          "peak_cached_mib": 160.1953125,
+          "capacity": 2,
+          "cleared_at_lifecycle_exit": true,
+          "note": "Cold-build cost is measured; its extrapolation is not an E2E speedup. Input/model in-place changes must use versioned PyTorch operations."
+        },
+        "peak_alloc_mib": 6918.00830078125,
+        "hip_attn_hits": {
+          "n": 2668
+        },
+        "libraries_sha256": {
+          "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+          "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+          "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+          "librdna2_sage_flash_d64_v2.so": "443511698723946a353fb225dc7d9ddb57a2c20a95c571d4aec44bcefcaef360"
+        },
+        "selected_attention_library": {
+          "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/libd64_v2_unroll2.so",
+          "sha256": "0f6d780e38efe393012c34e6a123707b23d2e3fb380efc7ed7ca0f244b5f24f7"
+        },
+        "ply_sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+        "validation": {
+          "ply": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/obj-lunchbox.ply",
+          "bytes": 17826208,
+          "sha256": "231f7232f667e7d2160d6b236772ba5bd40cb736b2252b2f7b1748d817120bae",
+          "gaussians": 262144,
+          "field_names": [
+            "x",
+            "y",
+            "z",
+            "nx",
+            "ny",
+            "nz",
+            "f_dc_0",
+            "f_dc_1",
+            "f_dc_2",
+            "opacity",
+            "scale_0",
+            "scale_1",
+            "scale_2",
+            "rot_0",
+            "rot_1",
+            "rot_2",
+            "rot_3"
+          ],
+          "finite_all": true,
+          "aabb_min": [
+            -0.4796889126300812,
+            -0.39878320693969727,
+            -0.4988257586956024
+          ],
+          "aabb_max": [
+            0.4795916676521301,
+            0.3937630355358124,
+            0.49941492080688477
+          ],
+          "opacity_percentiles": {
+            "p01": 0.009999792743474243,
+            "p05": 0.15464884713292124,
+            "p50": 0.9567985534667969,
+            "p95": 0.999998927116394,
+            "p99": 0.999998927116394
+          },
+          "scale_percentiles": {
+            "p01": 0.000899999460671097,
+            "p50": 0.0009279292135033756,
+            "p95": 0.009388298634439704,
+            "p99": 0.01697526849806299
+          },
+          "quaternion_norm_minmax": [
+            0.9999998211860657,
+            1.0000001192092896
+          ],
+          "rgb_mean": [
+            0.4291105568408966,
+            0.5910048484802246,
+            0.6769731044769287
+          ]
+        },
+        "visual": {
+          "candidate": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/preview",
+          "reference": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/preview",
+          "views": [
+            {
+              "name": "orbit_00_000.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3712083399295807,
+              "rmse_rgb_255": 1.7553647756576538,
+              "max_rgb_diff_255": 68.0,
+              "pct_channels_gt10": 0.5880965667517007,
+              "candidate_sha256": "41811db48eb6f15628f91841add7f41877a3a2347c36a2f5d2b83f8f7be209a4",
+              "reference_sha256": "9b33bd7483bc2c5e1e5f79757f038213fc3c7e46a40b1660c873f26150c87e2a"
+            },
+            {
+              "name": "orbit_01_045.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.36049604415893555,
+              "rmse_rgb_255": 1.9207745790481567,
+              "max_rgb_diff_255": 152.0,
+              "pct_channels_gt10": 0.7314253826530612,
+              "candidate_sha256": "6abcab46f5fc9b06d07128ad4cbe369350b2893e3018ecbe860385eb99773c00",
+              "reference_sha256": "41cdf8e918d2547232b7dcf832f87e70962b1a5ffa97137f315ed25a8bb1e5f2"
+            },
+            {
+              "name": "orbit_02_090.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4783860743045807,
+              "rmse_rgb_255": 2.362447500228882,
+              "max_rgb_diff_255": 95.0,
+              "pct_channels_gt10": 0.9229179953231293,
+              "candidate_sha256": "28da57c25db8d699133b46368d447e88c9e4f478d256cfaaffab56156d11957d",
+              "reference_sha256": "1866d8ab8e0a88361a0f720fe310c3dfa7c35032272cf1847d5c22e4604c7080"
+            },
+            {
+              "name": "orbit_03_135.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.43872568011283875,
+              "rmse_rgb_255": 2.185537338256836,
+              "max_rgb_diff_255": 121.0,
+              "pct_channels_gt10": 0.8010137648809524,
+              "candidate_sha256": "e4fc832ec9ebf518d4938ca5aaa2271a51e5def04396f55a4b11c94a4b3cc371",
+              "reference_sha256": "db6b1042d9e203eb92b91d35a23dbb0b3152dd0cbbc57f55b252f508c17ddac4"
+            },
+            {
+              "name": "orbit_04_180.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4963395595550537,
+              "rmse_rgb_255": 2.3011953830718994,
+              "max_rgb_diff_255": 143.0,
+              "pct_channels_gt10": 0.9486607142857142,
+              "candidate_sha256": "c622204bbd3058309b9e7d1b1edfca3b8ecf83b4f548f7e0605b54aeb1c4d0ff",
+              "reference_sha256": "09a539d3edb76d2f0a829953d194bb4fd16ca1903fb4d4cfbe1050b031c576a2"
+            },
+            {
+              "name": "orbit_05_225.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.4121691584587097,
+              "rmse_rgb_255": 2.0309760570526123,
+              "max_rgb_diff_255": 97.0,
+              "pct_channels_gt10": 0.8242652529761905,
+              "candidate_sha256": "ed27a20397e00c0713fd3c1fd926761f1f17d36e6a23658244d2697302afae0c",
+              "reference_sha256": "620b4d60af32ed107f56a29882763696a6b87a53b4d289f44c5ab2fa73c4bba4"
+            },
+            {
+              "name": "orbit_06_270.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3972184658050537,
+              "rmse_rgb_255": 1.812874674797058,
+              "max_rgb_diff_255": 93.0,
+              "pct_channels_gt10": 0.6128427933673469,
+              "candidate_sha256": "c1dd5c0ce31caa9186a1d124fb69dc7cda48d9b49a41cc25535ccd764fd5b0e8",
+              "reference_sha256": "aa49c2b8def01719a1cd03de90fa2f831a64ef76fe42ead4ce2d27019ee86a89"
+            },
+            {
+              "name": "orbit_07_315.png",
+              "shape": [
+                448,
+                448,
+                3
+              ],
+              "mean_rgb_diff_255": 0.3394052982330322,
+              "rmse_rgb_255": 1.6114370822906494,
+              "max_rgb_diff_255": 119.0,
+              "pct_channels_gt10": 0.4338063350340136,
+              "candidate_sha256": "2274d7d38a76b1403201caf5a6cc3b5551ff8ccf7ed0972546ff13f3c77c70c2",
+              "reference_sha256": "92f56fb95cc279c11ce9de181fc3bd331baaa020aae3d95bf48667aae2a739a3"
+            }
+          ],
+          "mean_rgb_diff_255": 0.41174357756972313,
+          "pct_channels_gt10": 0.7328786006590136,
+          "threshold": 0.45,
+          "passed": true,
+          "input": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_unroll2_cache/obj-lunchbox_input.png",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+            "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+          },
+          "reference_input": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_triton_ref_fixed_input/obj-lunchbox_input.png",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+            "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+          },
+          "input_pixels_equal": true,
+          "reference_generation": false,
+          "acceptance_applicable": true
+        },
+        "renderer": {
+          "config": {
+            "size": 448,
+            "frames": 8,
+            "yaw_base": 0.0,
+            "pitch": 15.0,
+            "radius": 2.5,
+            "fov": 34.0,
+            "bg": 27,
+            "flip_x180": true
+          },
+          "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+          "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+        },
+        "readonly_upstreams": {
+          "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+          "~/DevSpace/moss-image-rdna2-lab01": true,
+          "~/DevSpace/idol-rdna2-lab01": true
+        }
+      }
+    }
+  ]
+}

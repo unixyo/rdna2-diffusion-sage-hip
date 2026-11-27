@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "cpu": {
+    "max_abs_scale": 3.8685626227668134e+25,
+    "derived_ceiling": 5.362966229923092e+25,
+    "next_fp32_rejected": 3.868563083935415e+25,
+    "base2_sage_logit_envelope": 6.136546040734957e+37,
+    "small_qk_old_overflow": {
+      "d": 64,
+      "q": 0.0009765625,
+      "k": 0.0009765625,
+      "scale": 3.4028234663852886e+38,
+      "fp32_reference_logit": 2.0769186196199271e+34,
+      "old_base2_scale_overflow": true,
+      "exact_softmax_for_two_equal_keys": [
+        0.5,
+        0.5
+      ]
+    },
+    "old_idol_sentinel_score": -1.5326386957646599e+37
+  },
+  "rows": []
+}

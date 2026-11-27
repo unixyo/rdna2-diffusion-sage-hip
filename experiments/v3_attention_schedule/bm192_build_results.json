@@ -1,0 +1,12 @@
+[
+  {
+    "name": "d64_v2_sage_bm192",
+    "compiler": "/usr/bin/hipcc",
+    "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_sage_bm192.hip",
+    "source_sha256": "db150c8197bb7b8876059aa1b9307b7cc54cf08e2d9f473d7ba4936b8464db62",
+    "returncode": 0,
+    "kernels": 3,
+    "gate_pass": true,
+    "log": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_schedule/d64_v2_sage_bm192_build.log"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "pass": true,
+  "gpu_execution": false,
+  "snapshot_sha256": {
+    "test_situ_prologue_v3.py": "d6c43ea55ad1aefcc46656b87ef7d8040cbdbdcf0103051bf222169998981873",
+    "result.json": "3cf3ce9f514b485ebe8830449b2cd37c5ed17dcdd73c4cda23899d1ce6e75bec",
+    "stderr.txt": "1ecce68c79be6050e92e9fecb45d35f3f745750f1696814cc76b2a3ec6ed9ac0"
+  },
+  "cause": "Test reference used Sylvester H256; upstream and HIP use regular H4^tensor4/16.",
+  "correct_h256_bitwise_equal_upstream": true,
+  "regular_all_ones_invariant": true,
+  "zero_scale_floor": 1.0000000031710769e-30,
+  "zero_q_all_zero": true,
+  "rows": [
+    {
+      "shape": [
+        1,
+        512
+      ],
+      "rotation": true,
+      "activation_bitwise": true,
+      "rotation_bitwise": true,
+      "scale_quant_bitwise": true
+    },
+    {
+      "shape": [
+        3,
+        1536
+      ],
+      "rotation": true,
+      "activation_bitwise": true,
+      "rotation_bitwise": true,
+      "scale_quant_bitwise": true
+    },
+    {
+      "shape": [
+        3,
+        8
+      ],
+      "rotation": false,
+      "activation_bitwise": true,
+      "rotation_bitwise": true,
+      "scale_quant_bitwise": true
+    }
+  ]
+}

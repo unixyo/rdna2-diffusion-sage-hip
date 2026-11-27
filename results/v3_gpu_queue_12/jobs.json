@@ -1,0 +1,37 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "gemm_three_uncertain_recheck",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_gemm_schedule/bench_focused_recheck.py",
+        "--build-report",
+        "results/v3_build/actual_shape_build.json",
+        "--out",
+        "results/v3_gemm_focused_recheck.json"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "gemm_three_uncertain_recheck",
+      "argv": [
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_gemm_schedule/bench_focused_recheck.py",
+        "--build-report",
+        "results/v3_build/actual_shape_build.json",
+        "--out",
+        "results/v3_gemm_focused_recheck.json"
+      ],
+      "started_unix": 1795766705.52001,
+      "wall_s": 4.042696096003056,
+      "exit_code": 0,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_12/00_gemm_three_uncertain_recheck.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_gpu_queue_12/00_gemm_three_uncertain_recheck.stderr.txt"
+    }
+  ],
+  "passed": true
+}

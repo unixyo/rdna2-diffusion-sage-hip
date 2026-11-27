@@ -1,0 +1,25 @@
+{
+  "prompt": "Two girls from the reference image sitting close together on a cozy sofa in a warm library at night. The girl on the left has short dark purple hair with a silver key hairpin and wears a black hoodie; she leans her head on the other girl's shoulder and holds a small cup of caramel pudding with a spoon. The girl on the right has long wavy ash-beige hair with orange highlights, a braid with a black ribbon, purple eyes, white blouse, wine-red cravat and black gold-trimmed vest; she reads a book aloud with a soft smile and a slight blush. Teacups on a small wooden table, warm lamp light, tall bookshelves, anime illustration, same art style as the reference.",
+  "negative_prompt": "low quality, blurry, extra fingers, deformed hands, text, watermark",
+  "seed": 20261106,
+  "steps": 8,
+  "resolution": 0,
+  "references": [
+    {
+      "slot": 1,
+      "source": "~/DevSpace/rdna2-pro-research-20261102/rehearsal_qwen_20261106/scripts/input/reference_01.png",
+      "staged": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_profile/input/reference_01_eb1a980e3698.png",
+      "image_name": "reference_01_eb1a980e3698.png",
+      "sha256": "eb1a980e3698c498ed97958e84ec68e45e47527c75782fa27a6528903cd53be8",
+      "source_size": [
+        960,
+        640
+      ],
+      "expected_upstream_resize_size": [
+        960,
+        640
+      ]
+    }
+  ],
+  "shape_note": "Expected resize geometry is descriptive; actual attention Sq/Sk comes from runtime hit/profile metadata."
+}

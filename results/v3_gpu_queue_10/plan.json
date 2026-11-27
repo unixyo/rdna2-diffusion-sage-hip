@@ -1,0 +1,26 @@
+[
+  {
+    "name": "production_gemm_nine_shapes",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_gemm_schedule/bench_schedule.py",
+      "--adopted-only",
+      "--production",
+      "--build-report",
+      "results/v3_build/actual_shape_build.json",
+      "--out",
+      "results/v3_gemm_final_production.json"
+    ]
+  },
+  {
+    "name": "situ_prologue_gate_micro",
+    "argv": [
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "experiments/v3_situ_prologue/test_micro.py",
+      "--out",
+      "results/v3_situ_prologue_micro.json"
+    ]
+  }
+]

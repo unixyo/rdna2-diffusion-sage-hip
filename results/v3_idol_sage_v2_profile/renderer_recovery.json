@@ -1,0 +1,14 @@
+{
+  "config": {
+    "size": 512,
+    "frames": 8,
+    "yaw_base": 0.0,
+    "pitch": 14.0,
+    "radius": 2.5,
+    "fov": 34.0,
+    "bg": 27,
+    "flip_x180": true
+  },
+  "source_sha256": "fd0d23a642f35856117f1314af48c6c7f348f974181feb3506b98f622c840592",
+  "binary_sha256": "b2707524a3ee520f566361c9e55eae4351b9c22b198e9c3d1f1ba5ca37dfdb23"
+}

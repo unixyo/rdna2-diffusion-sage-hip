@@ -1,0 +1,51 @@
+{
+  "method": "nested CUDA events over every complete denoiser forward",
+  "timing_not_for_speedup": true,
+  "limitations": "Python hooks and CUDA event insertion add overhead; unclassified includes modulation, residuals, tensor layout, dispatch gaps and other ops.",
+  "denoiser_forward_calls": 100,
+  "recorded_regions": 57400,
+  "denoiser_gpu_event_ms": 100965.57604980469,
+  "attention_exclusive_ms": 62878.12552690506,
+  "non_attention_exclusive_ms": 38087.45052289963,
+  "attention_fraction": 0.6227679570301099,
+  "categories": {
+    "denoiser_unclassified": {
+      "calls": 100,
+      "inclusive_ms": 100965.57604980469,
+      "exclusive_ms": 1964.2521117823198,
+      "exclusive_fraction": 0.019454671469545087
+    },
+    "linear": {
+      "calls": 20600,
+      "inclusive_ms": 27216.51472913474,
+      "exclusive_ms": 27216.51472913474,
+      "exclusive_fraction": 0.2695623181083944
+    },
+    "rope": {
+      "calls": 8400,
+      "inclusive_ms": 5725.830905847251,
+      "exclusive_ms": 3859.1736957505345,
+      "exclusive_fraction": 0.03822266802941694
+    },
+    "norm": {
+      "calls": 22600,
+      "inclusive_ms": 5098.594973969273,
+      "exclusive_ms": 4311.2946821069345,
+      "exclusive_fraction": 0.04270063967128997
+    },
+    "attention": {
+      "calls": 2800,
+      "inclusive_ms": 62878.12552690506,
+      "exclusive_ms": 62878.12552690506,
+      "exclusive_fraction": 0.6227679570301099
+    },
+    "mlp_activation": {
+      "calls": 2900,
+      "inclusive_ms": 17978.94779353589,
+      "exclusive_ms": 736.2153041251004,
+      "exclusive_fraction": 0.0072917456912436895
+    }
+  },
+  "instrumented_forward_host_span_s": 100.01177072199062,
+  "denoise_wall_s": 100.98738856198906
+}

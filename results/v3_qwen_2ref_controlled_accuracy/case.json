@@ -1,0 +1,45 @@
+{
+  "prompt": "Create a clean, detailed anime illustration in the style of reference image 1. The two women from reference image 1 sit together at a small table in a warmly lit night library. Use the dark violet, silver and soft lavender color accents of reference image 2 for a pudding cup and small accessories. Preserve the two women's identities and clothing from image 1. Keep the composition spacious and the faces sharp. On the wall above them, place one large rectangular cream bookstore sign with a dark border. Print exactly two centered lines of large, clean, bold black lettering on the sign: first line \"NIGHT LIBRARY\", second line \"OPEN 21:00\". Every letter and digit must be complete, correctly spelled, evenly spaced and easy to read. The sign faces the viewer straight on. No other lettering, watermark or logo. Warm amber lighting, crisp linework, detailed fabric, gentle expressions.\n",
+  "negative_prompt": "low quality, blurry, deformed hands, extra fingers, watermark",
+  "seed": 20261106,
+  "steps": 8,
+  "resolution": 944,
+  "references": [
+    {
+      "slot": 1,
+      "source": "~/DevSpace/rdna2-pro-research-20261102/rehearsal_qwen_20261106/scripts/input/reference_01.png",
+      "staged": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/input/reference_01_eb1a980e3698.png",
+      "image_name": "reference_01_eb1a980e3698.png",
+      "sha256": "eb1a980e3698c498ed97958e84ec68e45e47527c75782fa27a6528903cd53be8",
+      "source_size": [
+        960,
+        640
+      ],
+      "expected_upstream_resize_size": [
+        1152,
+        768
+      ]
+    },
+    {
+      "slot": 2,
+      "source": "~/DevSpace/qwen-image-21-rdna2-lab01/inputs/reference_02.png",
+      "staged": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_2ref_controlled_accuracy/input/reference_02_ea0beab7502f.png",
+      "image_name": "reference_02_ea0beab7502f.png",
+      "sha256": "ea0beab7502ff250b1cfb83583e67e3ee23008c2b9183e27afcc4546cec49a47",
+      "source_size": [
+        409,
+        1516
+      ],
+      "expected_upstream_resize_size": [
+        480,
+        1824
+      ]
+    }
+  ],
+  "diagnostic_split_trace": true,
+  "diagnostic_split_control": true,
+  "split_memory_cap_mib": 2560.0,
+  "split_memory_cap_bytes": 2684354560,
+  "timing_not_for_speedup": true,
+  "shape_note": "Expected resize geometry is descriptive; actual attention Sq/Sk comes from runtime hit/profile metadata."
+}

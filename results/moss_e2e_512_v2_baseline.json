@@ -1,0 +1,141 @@
+[
+  {
+    "idx": 0,
+    "mode": "warm",
+    "success": true,
+    "wall": {
+      "denoise": 5.355364139992162,
+      "peak_alloc_mib": 880.89306640625,
+      "vae": 0.3759429719939362
+    },
+    "request_wall_s": 11.5749363549985,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    }
+  },
+  {
+    "idx": 1,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 2.0880839379969984,
+      "peak_alloc_mib": 362.6982421875,
+      "vae": 0.04698106201249175
+    },
+    "request_wall_s": 2.2131148069893243,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    }
+  },
+  {
+    "idx": 2,
+    "mode": "hip_gemm",
+    "success": true,
+    "wall": {
+      "denoise": 1.534579315004521,
+      "peak_alloc_mib": 401.88232421875,
+      "vae": 0.048786218991153874
+    },
+    "request_wall_s": 1.8107093060098123,
+    "stats": {
+      "attn_base": 176,
+      "exact_quant": 672,
+      "hip_gemm_hit": 672
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  },
+  {
+    "idx": 3,
+    "mode": "hip_full",
+    "success": true,
+    "wall": {
+      "denoise": 1.258447984000668,
+      "peak_alloc_mib": 235.33544921875,
+      "vae": 0.049273894997895695
+    },
+    "request_wall_s": 1.4118513690045802,
+    "stats": {
+      "attn_base": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "ic_attn_hit": 168,
+      "exact_quant": 168
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 5.184823989868164,
+      "rmse": 0.6094228029251099,
+      "sha256_eq": false
+    },
+    "image_err": {
+      "max_abs": 0.952880859375,
+      "rmse": 0.1423334777355194,
+      "sha256_eq": false
+    }
+  },
+  {
+    "idx": 4,
+    "mode": "base",
+    "success": true,
+    "wall": {
+      "denoise": 2.119765979994554,
+      "peak_alloc_mib": 387.03515625,
+      "vae": 0.04799435399763752
+    },
+    "request_wall_s": 2.413095736003015,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    },
+    "library": {
+      "so_path": "~/DevSpace/forgem/rdna2-hip-kernels/librdna2_diffusion.so",
+      "so_sha256": "25e97945aa9a259e7b3dcd76b7542eb56f906667ae817074fd73c289f453f440",
+      "so_mtime": 1795726458.3092115,
+      "so_bytes": 675720
+    },
+    "latent_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    }
+  }
+]

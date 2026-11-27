@@ -1,0 +1,74 @@
+{
+  "images": {
+    "old_sage": {
+      "path": "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_hip_sage_v2/obj-lunchbox_input.png",
+      "mode": "RGB",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+      "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+    },
+    "current": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_idol_sage_v2_profile/obj-lunchbox_input.png",
+      "mode": "RGB",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "file_sha256": "3f032709bbc1093eef3e6a4afa1c79ac56ab84a483bea95a664742d93fb53cc9",
+      "pixels_sha256": "7fa7adbe10b93f01c3641cbdd9b18642bda41a2e7f1302f13b35f06ce748a279"
+    },
+    "official_triton": {
+      "path": "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png",
+      "mode": "RGB",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+      "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+    },
+    "old_flash": {
+      "path": "~/DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_hip_flash_v2/obj-lunchbox_input.png",
+      "mode": "RGB",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "file_sha256": "53c4d5f6b973aae942e333cd29396da592d8f0e696005c5b8f61686ec275deca",
+      "pixels_sha256": "b5a1138002fd812cfc8e27783625847b91182fa8c8fb7e77704de02abd9ace10"
+    }
+  },
+  "comparisons": {
+    "old_sage_vs_current": {
+      "mean_abs": 0.0013208389282226562,
+      "rmse": 0.03975221179110863,
+      "max_abs": 3.0,
+      "equal_pixels_pct": 99.88059997558594
+    },
+    "current_vs_current": {
+      "mean_abs": 0.0,
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "equal_pixels_pct": 100.0
+    },
+    "official_triton_vs_current": {
+      "mean_abs": 0.0013208389282226562,
+      "rmse": 0.03975221179110863,
+      "max_abs": 3.0,
+      "equal_pixels_pct": 99.88059997558594
+    },
+    "old_flash_vs_current": {
+      "mean_abs": 0.0013208389282226562,
+      "rmse": 0.03975221179110863,
+      "max_abs": 3.0,
+      "equal_pixels_pct": 99.88059997558594
+    }
+  }
+}

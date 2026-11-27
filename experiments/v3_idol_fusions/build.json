@@ -1,0 +1,26 @@
+{
+  "kernels": 9,
+  "warnings": 0,
+  "vgpr_spills": 0,
+  "sgpr_spills": 0,
+  "scratch_gt0": 0,
+  "passed": true,
+  "returncode": 0,
+  "command": [
+    "~/DevSpace/rocm10-gfx1030/install/bin/hipcc",
+    "-O3",
+    "-std=c++17",
+    "--offload-arch=gfx1030",
+    "-shared",
+    "-fPIC",
+    "-ffp-contract=off",
+    "-Werror",
+    "-Rpass-analysis=kernel-resource-usage",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_idol_fusions/rope.hip",
+    "-o",
+    "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_idol_fusions/libidol_rope.so"
+  ],
+  "compiler_version": "HIP version: 7.15.26333-0000000\nAMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: ~/DevSpace/rocm10-gfx1030/install/lib/llvm/bin\n",
+  "source_sha256": "796df269ab643bb11d186e4f109bdb9f2df18e343ca51ae2da1a761232ed1cdc",
+  "library_sha256": "c1406df8a1a205b645298bc7320b2ee60ccde861dc9158ec8fb491b657ad6988"
+}

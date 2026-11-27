@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_io/test_bench.py", line 180, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_io/test_bench.py", line 170, in main
+    result["guards"]=guards()
+                     ^^^^^^^^
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_io/test_bench.py", line 64, in guards
+    ref=original(q,k,v,heads=3,layout=layout,scale=scale,causal=causal,sage=sage)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_attention_io/test_bench.py", line 28, in original
+    return result.to(q.dtype)
+           ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'to'

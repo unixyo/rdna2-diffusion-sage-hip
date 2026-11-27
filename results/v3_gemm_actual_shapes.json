@@ -1,0 +1,1168 @@
+{
+  "kind": "profile_bounded_operator_probe_not_E2E",
+  "pass": true,
+  "variants": [
+    {
+      "name": "baseline",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/baseline.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_baseline.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.454976278997492,
+      "source_sha256": "f7ce99a232362240242cd32af787c37c35615ab6ee53417c0359bb30d64c4f0a",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_baseline.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/baseline.hip",
+      "pass": true,
+      "library_sha256": "c5669a1cc7ef3df96eff8f76ffc685dadbfcb1188cc63e146f98a8748262b70e"
+    },
+    {
+      "name": "unroll2",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/unroll2.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_unroll2.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.510253057000227,
+      "source_sha256": "24f5c873b933f4e047c29b0e290c0bddca7b89c82eaa5b83a40dacd963e506a0",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_unroll2.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/unroll2.hip",
+      "pass": true,
+      "library_sha256": "d84800cc9eb2f17154635b4bb62f6b1a087bcfe1fd906a5edb5b8ee2de1c6fda"
+    },
+    {
+      "name": "swizzle_unroll4",
+      "command": [
+        "hipcc",
+        "-O3",
+        "--offload-arch=gfx1030",
+        "-shared",
+        "-fPIC",
+        "-Rpass-analysis=kernel-resource-usage",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle_unroll4.hip",
+        "-o",
+        "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle_unroll4.so"
+      ],
+      "exit_code": 0,
+      "wall_s": 4.902497492992552,
+      "source_sha256": "eb08c6029a5a9e3085240060b180d538011cdbd9e3c728c4f096c00f4bba0d85",
+      "kernel_count": 51,
+      "vgpr_spill_count": 0,
+      "sgpr_spill_count": 0,
+      "scratch_nonzero_count": 0,
+      "warning_count": 0,
+      "library": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/libdiffusion_swizzle_unroll4.so",
+      "source": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/experiments/v3_gemm_schedule/swizzle_unroll4.hip",
+      "pass": true,
+      "library_sha256": "024cb9efc7482f3ee94d29c277e8f988b47e52a5f7b54ffb166d28f97eb26ce0"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Qwen_up_2400",
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "separate_fma": false,
+      "observed_calls": 224,
+      "rows": [
+        {
+          "variant": "baseline",
+          "median_ms": 7.685995101928711,
+          "raw_ms": [
+            7.693765163421631,
+            7.708465099334717,
+            7.608475208282471,
+            7.657485008239746,
+            7.6900739669799805,
+            7.708425045013428,
+            7.651034832000732,
+            7.685995101928711,
+            7.746335029602051,
+            7.624625205993652,
+            7.687486171722412,
+            7.684744834899902,
+            7.652345180511475,
+            7.665675163269043,
+            7.750635147094727,
+            7.866964817047119,
+            7.704034805297852,
+            7.720164775848389,
+            7.698625087738037,
+            7.717245101928711,
+            7.580774784088135,
+            7.580044746398926,
+            7.6647047996521,
+            7.658706188201904,
+            7.589835166931152,
+            7.6229047775268555,
+            7.6865057945251465
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0,
+          "tops": 62.86548643242703,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "unroll2",
+          "median_ms": 7.550594806671143,
+          "raw_ms": [
+            7.550594806671143,
+            7.527685165405273,
+            7.65603494644165,
+            7.572655200958252,
+            7.552854061126709,
+            7.504885196685791,
+            7.508794784545898,
+            7.597364902496338,
+            7.652063846588135,
+            7.605474948883057,
+            7.532185077667236,
+            7.583254814147949,
+            7.4389448165893555,
+            7.518614768981934,
+            7.543735980987549,
+            7.537586212158203,
+            7.668294906616211,
+            7.428114891052246,
+            7.663226127624512,
+            7.695106029510498,
+            7.507215976715088,
+            7.520425796508789,
+            7.605175971984863,
+            7.523416042327881,
+            7.525986194610596,
+            7.609254837036133,
+            7.601335048675537
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0179324011848627,
+          "tops": 63.992815555814865,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "swizzle_unroll4",
+          "median_ms": 7.621315002441406,
+          "raw_ms": [
+            7.664285182952881,
+            7.612135887145996,
+            7.845524787902832,
+            7.52723503112793,
+            7.547135829925537,
+            7.676875114440918,
+            7.478455066680908,
+            7.594816207885742,
+            7.774314880371094,
+            7.621315002441406,
+            7.646914958953857,
+            7.671734809875488,
+            7.789585113525391,
+            7.524126052856445,
+            7.614106178283691,
+            7.491466045379639,
+            7.689384937286377,
+            7.814334869384766,
+            7.610735893249512,
+            7.735905170440674,
+            7.724265098571777,
+            7.736714839935303,
+            7.567555904388428,
+            7.501265048980713,
+            7.632144927978516,
+            7.573606014251709,
+            7.514855861663818
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0084867374549649,
+          "tops": 63.39900931075769,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Qwen_down_2400",
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "separate_fma": false,
+      "observed_calls": 224,
+      "rows": [
+        {
+          "variant": "baseline",
+          "median_ms": 3.9084019660949707,
+          "raw_ms": [
+            3.9756019115448,
+            3.816772937774658,
+            3.8470020294189453,
+            4.0106329917907715,
+            3.9889519214630127,
+            3.9084019660949707,
+            3.9069628715515137,
+            3.938391923904419,
+            3.827733039855957,
+            3.939542055130005,
+            3.9200119972229004,
+            4.0387420654296875,
+            3.947582960128784,
+            3.7958219051361084,
+            3.875683069229126,
+            3.890583038330078,
+            4.022322177886963,
+            3.863632917404175,
+            4.023353099822998,
+            3.9645020961761475,
+            3.8825619220733643,
+            3.8670029640197754,
+            3.8785719871520996,
+            3.96500301361084,
+            3.9120819568634033,
+            3.8472530841827393,
+            3.8213319778442383
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0,
+          "tops": 61.81347581333438,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "unroll2",
+          "median_ms": 3.835632085800171,
+          "raw_ms": [
+            3.835632085800171,
+            3.818192958831787,
+            3.954561948776245,
+            3.826772928237915,
+            3.796022891998291,
+            3.9101030826568604,
+            3.8090429306030273,
+            3.8469130992889404,
+            3.907792091369629,
+            3.7599029541015625,
+            3.7477030754089355,
+            3.890662908554077,
+            3.8654720783233643,
+            3.853482961654663,
+            3.8111329078674316,
+            3.914952039718628,
+            3.9601728916168213,
+            3.721942901611328,
+            3.9506518840789795,
+            3.825032949447632,
+            3.8043129444122314,
+            3.7797229290008545,
+            3.917222023010254,
+            3.9328229427337646,
+            3.9155330657958984,
+            3.7622430324554443,
+            3.8310420513153076
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0189720699657823,
+          "tops": 62.98620540129314,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "swizzle_unroll4",
+          "median_ms": 3.749763011932373,
+          "raw_ms": [
+            3.6362640857696533,
+            3.89555287361145,
+            3.7049429416656494,
+            3.7350330352783203,
+            3.695183038711548,
+            3.7353830337524414,
+            3.7410030364990234,
+            3.778012990951538,
+            3.7830018997192383,
+            3.861912965774536,
+            3.5996639728546143,
+            3.7839930057525635,
+            3.7223329544067383,
+            3.696913003921509,
+            3.730412006378174,
+            3.749763011932373,
+            3.778963088989258,
+            3.6992430686950684,
+            3.828613042831421,
+            3.7977230548858643,
+            3.7527830600738525,
+            3.802093029022217,
+            3.7489728927612305,
+            3.7735519409179688,
+            3.7631330490112305,
+            3.719083070755005,
+            3.755803108215332
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.042306394739556,
+          "tops": 64.42858112131731,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "name": "MOSS_up_3493",
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "separate_fma": true,
+      "observed_calls": 168,
+      "rows": [
+        {
+          "variant": "baseline",
+          "median_ms": 5.338169097900391,
+          "raw_ms": [
+            5.368000030517578,
+            5.345600128173828,
+            5.353679180145264,
+            5.314719200134277,
+            5.331398963928223,
+            5.355420112609863,
+            5.36322021484375,
+            5.368949890136719,
+            5.34561014175415,
+            5.352290153503418,
+            5.319039821624756,
+            5.338169097900391,
+            5.361079216003418,
+            5.319149971008301,
+            5.334949970245361,
+            5.316030025482178,
+            5.292550086975098,
+            5.378909111022949,
+            5.327789783477783,
+            5.33027982711792,
+            5.363560199737549,
+            5.299890041351318,
+            5.314949989318848,
+            5.358709812164307,
+            5.3306498527526855,
+            5.344839096069336,
+            5.317850112915039
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0,
+          "tops": 65.86844411996952,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "unroll2",
+          "median_ms": 5.262829780578613,
+          "raw_ms": [
+            5.3066301345825195,
+            5.239610195159912,
+            5.293038845062256,
+            5.245870113372803,
+            5.285739898681641,
+            5.272329807281494,
+            5.262829780578613,
+            5.261748790740967,
+            5.285910129547119,
+            5.239749908447266,
+            5.239920139312744,
+            5.265669822692871,
+            5.255919933319092,
+            5.2515997886657715,
+            5.254909992218018,
+            5.261919975280762,
+            5.263649940490723,
+            5.2929887771606445,
+            5.339990139007568,
+            5.27584981918335,
+            5.269269943237305,
+            5.256279945373535,
+            5.226369857788086,
+            5.247459888458252,
+            5.306230068206787,
+            5.245200157165527,
+            5.284289836883545
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0143153627350445,
+          "tops": 66.8113747903399,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "swizzle_unroll4",
+          "median_ms": 5.01501989364624,
+          "raw_ms": [
+            5.068860054016113,
+            5.025280952453613,
+            5.0193610191345215,
+            5.0577898025512695,
+            5.01501989364624,
+            5.030049800872803,
+            5.039210796356201,
+            5.025051116943359,
+            5.027679920196533,
+            5.006589889526367,
+            4.972920894622803,
+            5.0030107498168945,
+            5.002591133117676,
+            4.9687910079956055,
+            5.010349750518799,
+            4.986949920654297,
+            5.007229804992676,
+            5.017429828643799,
+            5.0025200843811035,
+            5.004361152648926,
+            4.997790813446045,
+            4.98868989944458,
+            5.03587007522583,
+            5.064321041107178,
+            5.039090156555176,
+            5.015289783477783,
+            5.00515079498291
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0644362756493873,
+          "tops": 70.11276134188014,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "name": "MOSS_down_3493",
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "separate_fma": true,
+      "observed_calls": 168,
+      "rows": [
+        {
+          "variant": "baseline",
+          "median_ms": 2.91512393951416,
+          "raw_ms": [
+            2.93184494972229,
+            2.881274938583374,
+            2.923733949661255,
+            2.8573849201202393,
+            2.955024003982544,
+            2.888274908065796,
+            2.8508141040802,
+            2.971904993057251,
+            2.9357550144195557,
+            2.9693350791931152,
+            2.8158249855041504,
+            2.875014066696167,
+            2.941895008087158,
+            2.917854070663452,
+            2.903834104537964,
+            2.9100749492645264,
+            2.91512393951416,
+            2.9531140327453613,
+            3.032015085220337,
+            3.075654983520508,
+            2.948064088821411,
+            2.8796439170837402,
+            2.886924982070923,
+            2.9273641109466553,
+            2.9009149074554443,
+            2.9007139205932617,
+            2.883435010910034
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0,
+          "tops": 60.30908123011077,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "unroll2",
+          "median_ms": 2.8810648918151855,
+          "raw_ms": [
+            2.8810648918151855,
+            2.8248939514160156,
+            2.917715072631836,
+            2.930324077606201,
+            2.8934640884399414,
+            2.8729450702667236,
+            2.8366239070892334,
+            2.9145450592041016,
+            2.91046404838562,
+            2.914083957672119,
+            2.855314016342163,
+            2.8269150257110596,
+            2.8186841011047363,
+            2.844794988632202,
+            2.8415539264678955,
+            3.0056540966033936,
+            2.8590750694274902,
+            2.8524038791656494,
+            2.892664909362793,
+            2.7821640968322754,
+            2.8827149868011475,
+            2.8682339191436768,
+            2.931204080581665,
+            2.9693450927734375,
+            2.888953924179077,
+            2.8678340911865234,
+            2.8826348781585693
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.0118216871115027,
+          "tops": 61.022036318395344,
+          "max_abs": 0.0
+        },
+        {
+          "variant": "swizzle_unroll4",
+          "median_ms": 2.7988550662994385,
+          "raw_ms": [
+            2.7711150646209717,
+            3.143333911895752,
+            2.933034896850586,
+            2.6989638805389404,
+            2.722485065460205,
+            2.9022650718688965,
+            2.862313985824585,
+            2.764664888381958,
+            2.8899240493774414,
+            2.7483649253845215,
+            3.028693914413452,
+            2.8188750743865967,
+            2.707753896713257,
+            2.777435064315796,
+            2.7760350704193115,
+            2.803934097290039,
+            2.8124349117279053,
+            2.796834945678711,
+            2.887934923171997,
+            2.785374879837036,
+            2.7804949283599854,
+            2.71795392036438,
+            2.8118350505828857,
+            2.723515033721924,
+            2.854814052581787,
+            2.7988550662994385,
+            2.948744058609009
+          ],
+          "bitwise_eq": true,
+          "speedup": 1.041541584133704,
+          "tops": 62.814416002057804,
+          "max_abs": 0.0
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "baseline",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "unroll2",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        24576,
+        4096
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "baseline",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "unroll2",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        2400,
+        4096,
+        12288
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "baseline",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "unroll2",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "baseline",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "unroll2",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": false,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": false,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "baseline",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "unroll2",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        3493,
+        3072,
+        8192
+      ],
+      "variant": "swizzle_unroll4",
+      "separate_fma": true,
+      "bias": true,
+      "scalar_b": true,
+      "bitwise_eq": true
+    }
+  ],
+  "profile_evidence": {
+    "qwen": "results/v3_qwen_profile/profile_2_hip_full_sage_v3.json",
+    "moss": "owner-reported final MOSS profile: M3493 up/down each168 calls"
+  },
+  "notes": [
+    "Only two dominant missed MLP shapes per model; no new kernel or production source change.",
+    "Qwen timings use separate_fma=False to match its existing baseline epilogue; MOSS uses True.",
+    "Both epilogue settings and bias/scalar scale are also checked against the frozen baseline.",
+    "No activation/quantization/conversion timing is included."
+  ],
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "device": "AMD Radeon RX 6900 XT"
+}

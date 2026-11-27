@@ -1,0 +1,5 @@
+{
+  "pass": false,
+  "rows": [],
+  "error": "Traceback (most recent call last):\n  File \"~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_situ_prologue_v3.py\", line 130, in main\n    run(rows)\n  File \"~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_situ_prologue_v3.py\", line 68, in run\n    q,s=checked(x,rot,h,rows,\"finite\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/bench/test_situ_prologue_v3.py\", line 48, in checked\n    assert m[\"q_match\"]>=.999,(name,m)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('finite', {'finite_rows': 1, 'q_match': 0.00390625, 'scale_relative_error': 0.012880418449640274, 'dequant_nrmse': 1.3613132238388062})\n"
+}

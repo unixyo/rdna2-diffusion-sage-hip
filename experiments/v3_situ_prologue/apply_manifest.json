@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "file": "src/rdna2_diffusion.hip",
+  "before_sha256": "ddd8a17d85f894e4d454a7f3ec14b5f93581c3ff0ccbeb914b9e642351455301",
+  "after_sha256": "9ee4de201e44704d1b3dcf994766f5f7d0098732bdef8f7e13ba1f733d538d1a",
+  "diff": "production_mode3.patch",
+  "candidate_source_sha256": "5d0db0a4e6f1988dac2d7100f72f4164f699763f99a4509c19c5a4a07cf36da5",
+  "pre_adoption_library_sha256": "8cacc328dd40f732a7afa3b0e1bf4fff47ce9685b70c3141f28a1e1c4607a8f5"
+}

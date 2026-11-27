@@ -1,0 +1,122 @@
+{
+  "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+  "so_sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+  "so_mtime": 1795762120.0572941,
+  "so_bytes": 711056,
+  "backend": "cpp",
+  "backends": {
+    "gemm": "cpp",
+    "convrot": "cpp",
+    "attention_v3": "cpp",
+    "idol_attention_v3": "cpp"
+  },
+  "libraries": {
+    "diffusion": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "exists": true,
+      "sha256": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "mtime": 1795762120.0572941,
+      "bytes": 711056
+    },
+    "attention_v3": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+      "exists": true,
+      "sha256": "0c0e7b5ac9f852e7818bb08ff6cfd2fa9059aaf9530a04ab1edcc0de73a9441e",
+      "mtime": 1795763907.2450688,
+      "bytes": 219928
+    },
+    "idol_attention_v3": {
+      "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+      "exists": true,
+      "sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+      "mtime": 1795763908.47898,
+      "bytes": 62088
+    }
+  },
+  "cpp_extension": {
+    "source_sha256": "dd73e6c7efda9a15567a088d987ca4b133df6f11f724503df22415cc71e5eb55",
+    "compile_command": [
+      "g++",
+      "-O3",
+      "-fPIC",
+      "-std=c++17",
+      "-D__HIP_PLATFORM_AMD__",
+      "-DUSE_ROCM",
+      "-D_GLIBCXX_USE_CXX11_ABI=1",
+      "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-unused-parameter",
+      "-isystem",
+      "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+      "-isystem",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+      "-isystem",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+      "-c",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+      "-o",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+    ],
+    "torch_version": "2.12.0+rocm10.2.0a20261011",
+    "torch_hip": "7.17.26405",
+    "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+    "cxx11_abi": true,
+    "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+    "extension_sha256": "8b0117f24733a96abac818c7e0899829e7c8e6870ca6dc45fd8b42c967131ee1",
+    "hip_library_sha256": {
+      "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "librdna2_attention_v3.so": "6d4cf408c6a268824ef53dae068df9f0309710bd609afd1ea02028bb756d0b8f"
+    },
+    "link_command": [
+      "g++",
+      "-shared",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+      "-L~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src",
+      "-lrdna2_diffusion",
+      "-lrdna2_attention_v3",
+      "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+      "-ltorch",
+      "-ltorch_python",
+      "-lc10",
+      "-lc10_hip",
+      "-Wl,-rpath,$ORIGIN/../..",
+      "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+      "-o",
+      "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+    ],
+    "compile_reused": false,
+    "compile_stderr_bytes": 0,
+    "link_stderr_bytes": 0,
+    "build_wall_s": 10.093566830997588,
+    "extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+    "extension_exists": true,
+    "actual_extension_sha256": "8b0117f24733a96abac818c7e0899829e7c8e6870ca6dc45fd8b42c967131ee1",
+    "manifest_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+    "manifest_exists": true,
+    "manifest_sha256": "6b2920a39671a95f2fc3085dfc6cd534a4d791ed5864abf1838b082f4a57bd82",
+    "loaded": false,
+    "loaded_extension_path": null,
+    "runtime_abi": {
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "python_cache_tag": "cpython-312",
+      "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "cxx11_abi": true
+    },
+    "actual_source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350"
+    },
+    "source_files_match_manifest": false,
+    "extension_matches_manifest": true,
+    "actual_hip_library_sha256": {
+      "librdna2_diffusion.so": "3937e8d32e07a51f662117915c067dd57518c913f0a5f71a3c08e608ee7c6eb3",
+      "librdna2_attention_v3.so": "0c0e7b5ac9f852e7818bb08ff6cfd2fa9059aaf9530a04ab1edcc0de73a9441e"
+    },
+    "hip_libraries_match_manifest": false
+  }
+}

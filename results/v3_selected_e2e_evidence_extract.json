@@ -1,0 +1,2256 @@
+{
+  "label": "selected queue05 before bounds-only scale guard patch",
+  "cases": {
+    "v3_qwen_final_960x640": {
+      "source": "results/v3_qwen_final_960x640/runs.json",
+      "source_sha256": "2b1539450704b25980930691fdb0ba9233566070cf3294de794f1fc4c611a3ac",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "wall": {
+            "denoise": 38.33282305600005,
+            "peak_alloc_mib": 3735.14599609375,
+            "vae": 29.225642164004967
+          },
+          "request_wall_s": 100.6872762839921,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_err": null,
+          "image_err": null,
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_0_warm_00001_.png",
+              "sha256": "e565c8d9eb10b5528c77108d9926a8a1a660a440079c2ff91a8ff936ee5eaad1"
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "wall": {
+            "denoise": 19.961252007007715,
+            "peak_alloc_mib": 3736.45849609375,
+            "vae": 2.6494231710094027
+          },
+          "request_wall_s": 22.951835897998535,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_err": null,
+          "image_err": null,
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_1_base_00001_.png",
+              "sha256": "3ff1afee8004f11e5dd20ba485e65c790ef5dcd8e4585a4af74360c3a1b806e0"
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "wall": {
+            "denoise": 15.93602149299113,
+            "peak_alloc_mib": 3736.45849609375,
+            "vae": 2.619960608994006
+          },
+          "request_wall_s": 18.871051638008794,
+          "stats": {
+            "exact_quant": 1536,
+            "hip_gemm_hit": 1536,
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_2_hip_gemm_nocache_00001_.png",
+              "sha256": "88f2697c36da4f9686832c064f1d4454690515338b617c6b6ff1b853a4a44c0a"
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "wall": {
+            "denoise": 15.689116793990252,
+            "peak_alloc_mib": 3745.8427734375,
+            "vae": 2.642868095994345
+          },
+          "request_wall_s": 18.663807888005977,
+          "stats": {
+            "exact_quant": 1024,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_3_hip_gemm_00001_.png",
+              "sha256": "f188bf5d7e5c9140b605e4ad8e8a827db5c2ac50b64bc27eff4f4d29eed7bdc2"
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "wall": {
+            "denoise": 12.424664235004457,
+            "peak_alloc_mib": 905.9560546875,
+            "vae": 2.633612462988822
+          },
+          "request_wall_s": 15.386417550995247,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 64,
+            "ic_attn_hit": 288,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 3.9575705528259277,
+            "rmse": 0.2412884533405304,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5941568613052368,
+            "rmse": 0.025953928008675575,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_4_hip_full_00001_.png",
+              "sha256": "8cff1c80fb0b30b90706b2d570fd09d8986c96bae3b79c63cfa24270b32ec46a"
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 10.467963681992842,
+            "peak_alloc_mib": 906.2490234375,
+            "vae": 2.622329172998434
+          },
+          "request_wall_s": 13.408477228003903,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 2.8990731239318848,
+            "rmse": 0.14289727807044983,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5976969003677368,
+            "rmse": 0.015572679229080677,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_5_hip_full_flash_v3_00001_.png",
+              "sha256": "e7dccecd814c788d280e5cb6f89c2dc751fd536c27bcd0ee32f8143a9762110f"
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 10.113360876988736,
+            "peak_alloc_mib": 935.044921875,
+            "vae": 2.6485232259874465
+          },
+          "request_wall_s": 13.071341048998875,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 4.663878440856934,
+            "rmse": 0.2723795473575592,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.6779932975769043,
+            "rmse": 0.028244109824299812,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_6_hip_full_sage_v3_00001_.png",
+              "sha256": "c2f30d42a0ded93137445928dc619c2dae8f4d11d4d8bd85db357502c8d21dba"
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 10.171503404999385,
+            "peak_alloc_mib": 935.482421875,
+            "vae": 2.6093390839960193
+          },
+          "request_wall_s": 13.114455392991658,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 4.663878440856934,
+            "rmse": 0.2723795473575592,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.6779932975769043,
+            "rmse": 0.028244109824299812,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_7_hip_full_sage_v3_00001_.png",
+              "sha256": "f7aff5812b824cc95ab6eb70c08efdb785cd5d3d0ffca5ac3b9a8ee4e21e0204"
+            }
+          ]
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 10.468191841006046,
+            "peak_alloc_mib": 935.482421875,
+            "vae": 2.598686400000588
+          },
+          "request_wall_s": 13.37672595299955,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 64,
+            "attn_base": 64,
+            "direct_d128_attn_hit": 288,
+            "direct_d128_H32_Sq2400_Sk2408": 32,
+            "direct_d128_H32_Sq2400_Sk4964": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 2.8990731239318848,
+            "rmse": 0.14289727807044983,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.5976969003677368,
+            "rmse": 0.015572679229080677,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_8_hip_full_flash_v3_00001_.png",
+              "sha256": "7e2616e56f872dcdde07909aea6f1930f5c84d2bbab5ecf0e126863414d07aab"
+            }
+          ]
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "wall": {
+            "denoise": 20.60757943300996,
+            "peak_alloc_mib": 3765.04736328125,
+            "vae": 2.6369380990072386
+          },
+          "request_wall_s": 23.564154665000387,
+          "stats": {
+            "attn_base": 352
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_960x640/images/qwen_ab_9_base_00001_.png",
+              "sha256": "64e588889eb29f3fe8bde0643d1dfb877dfd3078361924fbd84361be66d874e8"
+            }
+          ]
+        }
+      ],
+      "library": {
+        "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "so_sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+        "so_mtime": 1795764430.9603956,
+        "so_bytes": 981792,
+        "backend": "cpp",
+        "backends": {
+          "gemm": "cpp",
+          "convrot": "cpp",
+          "attention_v3": "cpp",
+          "idol_attention_v3": "cpp"
+        },
+        "libraries": {
+          "diffusion": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+            "exists": true,
+            "sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "mtime": 1795764430.9603956,
+            "bytes": 981792
+          },
+          "attention_v3": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+            "exists": true,
+            "sha256": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "mtime": 1795764424.9650178,
+            "bytes": 219928
+          },
+          "idol_attention_v3": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+            "exists": true,
+            "sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+            "mtime": 1795764432.2498534,
+            "bytes": 62088
+          }
+        },
+        "cpp_extension": {
+          "source_sha256": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+          "source_files_sha256": {
+            "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+            "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+          },
+          "compile_command": [
+            "g++",
+            "-O3",
+            "-fPIC",
+            "-std=c++17",
+            "-D__HIP_PLATFORM_AMD__",
+            "-DUSE_ROCM",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-Wno-unused-parameter",
+            "-isystem",
+            "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+            "-isystem",
+            "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+            "-isystem",
+            "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+            "-c",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+            "-o",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+          ],
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "cxx11_abi": true,
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+          "hip_library_sha256": {
+            "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+          },
+          "link_command": [
+            "g++",
+            "-shared",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+            "-L~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src",
+            "-lrdna2_diffusion",
+            "-lrdna2_attention_v3",
+            "-lrdna2_idol_attention_v3",
+            "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+            "-ltorch",
+            "-ltorch_python",
+            "-lc10",
+            "-lc10_hip",
+            "-Wl,-rpath,$ORIGIN/../..",
+            "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+            "-o",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+          ],
+          "compile_reused": false,
+          "compile_stderr_bytes": 0,
+          "link_stderr_bytes": 0,
+          "build_wall_s": 10.151716623993707,
+          "extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+          "extension_exists": true,
+          "actual_extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+          "manifest_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+          "manifest_exists": true,
+          "manifest_sha256": "7c93befca8bdf47c4bc1884270c833e08a93b6a4f101ca1382c7e23da1ec0ccd",
+          "loaded": true,
+          "loaded_extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+          "runtime_abi": {
+            "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+            "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+            "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+            "python_cache_tag": "cpython-312",
+            "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+            "torch_version": "2.12.0+rocm10.2.0a20261011",
+            "torch_hip": "7.17.26405",
+            "cxx11_abi": true
+          },
+          "actual_source_files_sha256": {
+            "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+            "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+          },
+          "source_files_match_manifest": true,
+          "extension_matches_manifest": true,
+          "actual_hip_library_sha256": {
+            "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+          },
+          "hip_libraries_match_manifest": true
+        }
+      }
+    },
+    "v3_moss_final_512": {
+      "source": "results/v3_moss_final_512/runs.json",
+      "source_sha256": "243ce2fa8aab9699b0e66f843df18cb7bc254a10f8e47b096eedfab842aa7f0c",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "wall": {
+            "denoise": 7.227467963995878,
+            "peak_alloc_mib": 880.89306640625,
+            "vae": 5.702699047003989
+          },
+          "request_wall_s": 21.537737626000308,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": null,
+          "image_err": null,
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_0_warm_00001_.png",
+              "sha256": "d71442ca48b2a65e5feeec619e891adaa7b69e84bdbf969186e92f86341ec97b"
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "wall": {
+            "denoise": 2.1077631119987927,
+            "peak_alloc_mib": 362.6982421875,
+            "vae": 0.04715811500500422
+          },
+          "request_wall_s": 2.2148472720000427,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": null,
+          "image_err": null,
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_1_base_00001_.png",
+              "sha256": "e8fb1204fd277620a137afc563cb418b534de0081590e2e1a11a01fc095ff0e5"
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "wall": {
+            "denoise": 1.4783593860047404,
+            "peak_alloc_mib": 386.3359375,
+            "vae": 0.05682134699600283
+          },
+          "request_wall_s": 1.6116486899991287,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_2_hip_gemm_nocache_00001_.png",
+              "sha256": "45c364cef2737965960b2bef6139ca9dd3861761423d1d20b63c07d29d890e0a"
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "wall": {
+            "denoise": 1.4959758810000494,
+            "peak_alloc_mib": 402.58154296875,
+            "vae": 0.04849715600721538
+          },
+          "request_wall_s": 1.6114305020018946,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_3_hip_gemm_00001_.png",
+              "sha256": "2f62f4a2d1a30e677406399142744d49144c788d158855ee06f0ef94bccea1b4"
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "wall": {
+            "denoise": 1.2380006809980841,
+            "peak_alloc_mib": 235.33544921875,
+            "vae": 0.048357566993217915
+          },
+          "request_wall_s": 1.4079689450009027,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 4.784149169921875,
+            "rmse": 0.5655283331871033,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.92822265625,
+            "rmse": 0.11614128947257996,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_4_hip_full_00001_.png",
+              "sha256": "4b324cee6e70af154a2a5247f335f7540abdff73e8ba37671e77c1358166c8fc"
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 1.2199169079976855,
+            "peak_alloc_mib": 236.9755859375,
+            "vae": 0.047392923006555066
+          },
+          "request_wall_s": 1.4081615839968435,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.149825572967529,
+            "rmse": 0.5603894591331482,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.937744140625,
+            "rmse": 0.11134043335914612,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_5_hip_full_flash_v3_00001_.png",
+              "sha256": "00776293eeb319431461bd640dd33cee4489d69fecb24afc0b609028ee682acf"
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 1.2400548250006977,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.048228008003206924
+          },
+          "request_wall_s": 1.4100109709979733,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.434420585632324,
+            "rmse": 0.6854034662246704,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.982177734375,
+            "rmse": 0.18446749448776245,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_6_hip_full_sage_v3_00001_.png",
+              "sha256": "2836809b50efa1946ba471cf8f11de0a48e550101456332e5df977a5043e9400"
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 1.2219264239975018,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.05737040399981197
+          },
+          "request_wall_s": 1.597073923010612,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.434420585632324,
+            "rmse": 0.6854034662246704,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.982177734375,
+            "rmse": 0.18446749448776245,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_7_hip_full_sage_v3_00001_.png",
+              "sha256": "9f83467c1d2aa88497d86c35d1445414a469f0853758a3a4ee7a40db6c11630c"
+            }
+          ]
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 1.2240106190001825,
+            "peak_alloc_mib": 243.2080078125,
+            "vae": 0.057140745004289784
+          },
+          "request_wall_s": 1.410475406999467,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq1061_Sk1061": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.149825572967529,
+            "rmse": 0.5603894591331482,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.937744140625,
+            "rmse": 0.11134043335914612,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_8_hip_full_flash_v3_00001_.png",
+              "sha256": "3c9a4a5b560029c9cf5f51be2014850de9e52dd0c2a6e73131796b33ca9c9825"
+            }
+          ]
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "wall": {
+            "denoise": 2.1069174770091195,
+            "peak_alloc_mib": 393.36474609375,
+            "vae": 0.06146744400030002
+          },
+          "request_wall_s": 2.413102787002572,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_512/images/moss_ab_9_base_00001_.png",
+              "sha256": "4849e029f35dbb3b98f2bd49871518df64a95c2d7d0a1e6447e2ae857dd2d8ca"
+            }
+          ]
+        }
+      ],
+      "library": {
+        "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "so_sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+        "so_mtime": 1795764430.9603956,
+        "so_bytes": 981792,
+        "backend": "cpp",
+        "backends": {
+          "gemm": "cpp",
+          "convrot": "cpp",
+          "attention_v3": "cpp",
+          "idol_attention_v3": "cpp"
+        },
+        "libraries": {
+          "diffusion": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+            "exists": true,
+            "sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "mtime": 1795764430.9603956,
+            "bytes": 981792
+          },
+          "attention_v3": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+            "exists": true,
+            "sha256": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "mtime": 1795764424.9650178,
+            "bytes": 219928
+          },
+          "idol_attention_v3": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+            "exists": true,
+            "sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+            "mtime": 1795764432.2498534,
+            "bytes": 62088
+          }
+        },
+        "cpp_extension": {
+          "source_sha256": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+          "source_files_sha256": {
+            "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+            "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+          },
+          "compile_command": [
+            "g++",
+            "-O3",
+            "-fPIC",
+            "-std=c++17",
+            "-D__HIP_PLATFORM_AMD__",
+            "-DUSE_ROCM",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-Wno-unused-parameter",
+            "-isystem",
+            "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+            "-isystem",
+            "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+            "-isystem",
+            "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+            "-c",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+            "-o",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+          ],
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "cxx11_abi": true,
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+          "hip_library_sha256": {
+            "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+          },
+          "link_command": [
+            "g++",
+            "-shared",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+            "-L~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src",
+            "-lrdna2_diffusion",
+            "-lrdna2_attention_v3",
+            "-lrdna2_idol_attention_v3",
+            "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+            "-ltorch",
+            "-ltorch_python",
+            "-lc10",
+            "-lc10_hip",
+            "-Wl,-rpath,$ORIGIN/../..",
+            "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+            "-o",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+          ],
+          "compile_reused": false,
+          "compile_stderr_bytes": 0,
+          "link_stderr_bytes": 0,
+          "build_wall_s": 10.151716623993707,
+          "extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+          "extension_exists": true,
+          "actual_extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+          "manifest_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+          "manifest_exists": true,
+          "manifest_sha256": "7c93befca8bdf47c4bc1884270c833e08a93b6a4f101ca1382c7e23da1ec0ccd",
+          "loaded": true,
+          "loaded_extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+          "runtime_abi": {
+            "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+            "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+            "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+            "python_cache_tag": "cpython-312",
+            "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+            "torch_version": "2.12.0+rocm10.2.0a20261011",
+            "torch_hip": "7.17.26405",
+            "cxx11_abi": true
+          },
+          "actual_source_files_sha256": {
+            "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+            "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+          },
+          "source_files_match_manifest": true,
+          "extension_matches_manifest": true,
+          "actual_hip_library_sha256": {
+            "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+          },
+          "hip_libraries_match_manifest": true
+        }
+      }
+    },
+    "v3_moss_final_768x1152": {
+      "source": "results/v3_moss_final_768x1152/runs.json",
+      "source_sha256": "7b0e4c0461c1465e3cb8ba769b70c45d9bbf39d3eb0965b89e01ba6a6a338543",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "wall": {
+            "denoise": 14.034435438996297,
+            "peak_alloc_mib": 2662.4296875,
+            "vae": 13.396618553000735
+          },
+          "request_wall_s": 33.83228575400426,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": null,
+          "image_err": null,
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_0_warm_00001_.png",
+              "sha256": "edaad78fefd9e5a363a911d51d2a9b13a8635ad907d5cd5d774449fcd763fafb"
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "wall": {
+            "denoise": 9.823457222999423,
+            "peak_alloc_mib": 2662.59375,
+            "vae": 0.15851892600767314
+          },
+          "request_wall_s": 10.317031541999313,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": null,
+          "image_err": null,
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_1_base_00001_.png",
+              "sha256": "9b84c97dd36e702412f73374c40ebfcd77b5458bdd6373430c279fca83654903"
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_gemm_nocache",
+          "wall": {
+            "denoise": 7.708109504004824,
+            "peak_alloc_mib": 2662.59375,
+            "vae": 0.15798444898973685
+          },
+          "request_wall_s": 8.232962381996913,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_2_hip_gemm_nocache_00001_.png",
+              "sha256": "c6e83071eebc95ce33b5acbcf6a1a9fc4e24cdd552769772dc7cc392d52bcb22"
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_gemm",
+          "wall": {
+            "denoise": 7.891010767998523,
+            "peak_alloc_mib": 2713.7744140625,
+            "vae": 0.15888564300257713
+          },
+          "request_wall_s": 8.438268976999098,
+          "stats": {
+            "attn_base": 176,
+            "exact_quant": 672,
+            "hip_gemm_hit": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": true,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_3_hip_gemm_00001_.png",
+              "sha256": "48c5564dd6c204fdb16108fa474b4c531f77e54da589f0d9d96878c349250e02"
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full",
+          "wall": {
+            "denoise": 5.710171063998132,
+            "peak_alloc_mib": 615.08984375,
+            "vae": 0.15725074500369374
+          },
+          "request_wall_s": 6.027477493989863,
+          "stats": {
+            "attn_base": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "ic_attn_hit": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.585644245147705,
+            "rmse": 0.5541900396347046,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.822509765625,
+            "rmse": 0.09036780148744583,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_4_hip_full_00001_.png",
+              "sha256": "73f2ad14aa529533d825318b22d554894232e160f6c6633ce8fd8a4c42ca734c"
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 4.829544949010597,
+            "peak_alloc_mib": 615.40966796875,
+            "vae": 0.17014181400008965
+          },
+          "request_wall_s": 5.346568731998559,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.585090637207031,
+            "rmse": 0.5852043628692627,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.91015625,
+            "rmse": 0.10502296686172485,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_5_hip_full_flash_v3_00001_.png",
+              "sha256": "0cd2bde7a50527dbc6ffcae9b218cd566d1c55cd7256ec683a4b8649b70a8e33"
+            }
+          ]
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 4.63967972600949,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.15746519299864303
+          },
+          "request_wall_s": 5.021388228997239,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.491607666015625,
+            "rmse": 0.5738107562065125,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.8466796875,
+            "rmse": 0.10167246311903,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_6_hip_full_sage_v3_00001_.png",
+              "sha256": "4b637bdd6b188f15f865e5b28b93040a19dab4a1a6f84e1b1b01ad82155e9b20"
+            }
+          ]
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 4.642868333001388,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.1618843019969063
+          },
+          "request_wall_s": 5.140070865993039,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.491607666015625,
+            "rmse": 0.5738107562065125,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.8466796875,
+            "rmse": 0.10167246311903,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_7_hip_full_sage_v3_00001_.png",
+              "sha256": "74cd360b2f87777c9a993bc7f3b7081f73400c41353d443e0f83a5bed1289b6d"
+            }
+          ]
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 4.826124533996335,
+            "peak_alloc_mib": 636.05712890625,
+            "vae": 0.15768449199094903
+          },
+          "request_wall_s": 5.221917037008097,
+          "stats": {
+            "direct_d128_attn_hit": 176,
+            "direct_d128_H24_Sq37_Sk37": 8,
+            "hip_convrot_act0": 504,
+            "hip_gemm_hit": 672,
+            "direct_d128_H24_Sq3493_Sk3493": 168,
+            "exact_quant": 168
+          },
+          "latent_err": {
+            "max_abs": 5.585090637207031,
+            "rmse": 0.5852043628692627,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.91015625,
+            "rmse": 0.10502296686172485,
+            "sha256_eq": false
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_8_hip_full_flash_v3_00001_.png",
+              "sha256": "e5eaea5ad84fc46497775e3d3ad099e0dbbbcc23c769e6433d37b008a0d7e1fb"
+            }
+          ]
+        },
+        {
+          "idx": 9,
+          "mode": "base",
+          "wall": {
+            "denoise": 9.822112202993594,
+            "peak_alloc_mib": 2683.56103515625,
+            "vae": 0.1644415439950535
+          },
+          "request_wall_s": 10.324492289000773,
+          "stats": {
+            "attn_base": 176,
+            "base_int8": 672
+          },
+          "latent_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "image_err": {
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "sha256_eq": true
+          },
+          "exact_contract_passed": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_moss_final_768x1152/images/moss_ab_9_base_00001_.png",
+              "sha256": "0fd98f8e03ff0985160655594952f8d47045737d2836a60aa2fa17a261d988ae"
+            }
+          ]
+        }
+      ],
+      "library": {
+        "so_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "so_sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+        "so_mtime": 1795764430.9603956,
+        "so_bytes": 981792,
+        "backend": "cpp",
+        "backends": {
+          "gemm": "cpp",
+          "convrot": "cpp",
+          "attention_v3": "cpp",
+          "idol_attention_v3": "cpp"
+        },
+        "libraries": {
+          "diffusion": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+            "exists": true,
+            "sha256": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "mtime": 1795764430.9603956,
+            "bytes": 981792
+          },
+          "attention_v3": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+            "exists": true,
+            "sha256": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "mtime": 1795764424.9650178,
+            "bytes": 219928
+          },
+          "idol_attention_v3": {
+            "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+            "exists": true,
+            "sha256": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327",
+            "mtime": 1795764432.2498534,
+            "bytes": 62088
+          }
+        },
+        "cpp_extension": {
+          "source_sha256": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+          "source_files_sha256": {
+            "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+            "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+          },
+          "compile_command": [
+            "g++",
+            "-O3",
+            "-fPIC",
+            "-std=c++17",
+            "-D__HIP_PLATFORM_AMD__",
+            "-DUSE_ROCM",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-Wno-unused-parameter",
+            "-isystem",
+            "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+            "-isystem",
+            "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+            "-isystem",
+            "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+            "-c",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+            "-o",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+          ],
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "cxx11_abi": true,
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+          "hip_library_sha256": {
+            "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+          },
+          "link_command": [
+            "g++",
+            "-shared",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+            "-L~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src",
+            "-lrdna2_diffusion",
+            "-lrdna2_attention_v3",
+            "-lrdna2_idol_attention_v3",
+            "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+            "-ltorch",
+            "-ltorch_python",
+            "-lc10",
+            "-lc10_hip",
+            "-Wl,-rpath,$ORIGIN/../..",
+            "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+            "-o",
+            "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+          ],
+          "compile_reused": false,
+          "compile_stderr_bytes": 0,
+          "link_stderr_bytes": 0,
+          "build_wall_s": 10.151716623993707,
+          "extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+          "extension_exists": true,
+          "actual_extension_sha256": "29b6ab4d8c6a76a0ce9bbe76431e6ef3df424cae1f8785a94d5ea13e65d87553",
+          "manifest_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+          "manifest_exists": true,
+          "manifest_sha256": "7c93befca8bdf47c4bc1884270c833e08a93b6a4f101ca1382c7e23da1ec0ccd",
+          "loaded": true,
+          "loaded_extension_path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+          "runtime_abi": {
+            "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+            "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+            "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+            "python_cache_tag": "cpython-312",
+            "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+            "torch_version": "2.12.0+rocm10.2.0a20261011",
+            "torch_hip": "7.17.26405",
+            "cxx11_abi": true
+          },
+          "actual_source_files_sha256": {
+            "rdna2_hip_cpp.cpp": "211cb7cb32eaea3b4fdb8d33ff65dcd84d2f36133f37004a2f8a491c448bb350",
+            "rdna2_idol_cpp.inc": "4e6f0b6156b712837a31283213c41fab58e78c51af782cb5a2c489cd019565a1"
+          },
+          "source_files_match_manifest": true,
+          "extension_matches_manifest": true,
+          "actual_hip_library_sha256": {
+            "librdna2_diffusion.so": "64821fecf02b9ebe2b1feb111bf580f78604bbd51e6c52fec4e13216649b1e05",
+            "librdna2_attention_v3.so": "4b694bbaef6ef2fd21028fbe9e1249629f5052de65338c19c41d1288be216098",
+            "librdna2_idol_attention_v3.so": "609ed4f54d62f3cfc2328b1dab761fcb688e16a982ba52b4f4f9aef9e8e8a327"
+          },
+          "hip_libraries_match_manifest": true
+        }
+      }
+    },
+    "v3_qwen_final_1152x768_2ref_text": {
+      "status": "baseline_repeatability_failed_accuracy_confounded",
+      "source": "results/v3_qwen_final_1152x768_2ref_text/runs.json",
+      "rows": [
+        {
+          "idx": 0,
+          "mode": "warm",
+          "wall": {
+            "denoise": 67.32127892300196,
+            "peak_alloc_mib": 10549.0478515625,
+            "vae": 48.933379559006426
+          },
+          "request_wall_s": 191.4108185799996,
+          "stats": {
+            "attn_base": 416
+          },
+          "latent_err": null,
+          "image_err": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_0_warm_00001_.png",
+              "sha256": "928a03806cc5b9c64564f4f77f0807a1908a6eb08375b9d9bfb781e179973426"
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "mode": "base",
+          "wall": {
+            "denoise": 45.79238489399722,
+            "peak_alloc_mib": 10549.0478515625,
+            "vae": 3.9786104840022745
+          },
+          "request_wall_s": 50.13513689600222,
+          "stats": {
+            "attn_base": 416
+          },
+          "latent_err": null,
+          "image_err": null,
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_1_base_00001_.png",
+              "sha256": "c9cae655f8c9b9dd93e97c46d9097aef4426d9bc2c07199ddec141264cb9cd5b"
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "mode": "hip_full",
+          "wall": {
+            "denoise": 33.88586102399859,
+            "peak_alloc_mib": 1874.06298828125,
+            "vae": 4.113532926989137
+          },
+          "request_wall_s": 38.36206009899615,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "attn_base": 96,
+            "ic_attn_hit": 320,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 12.636932373046875,
+            "rmse": 0.6145498156547546,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.9998372793197632,
+            "rmse": 0.08061499148607254,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_2_hip_full_00001_.png",
+              "sha256": "8f250ba15d0433c7f7bbe3def39b1c846f35b9784694788151ba58ad2d649abb"
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "mode": "hip_full_flash_v3",
+          "wall": {
+            "denoise": 24.723271513998043,
+            "peak_alloc_mib": 1874.48486328125,
+            "vae": 3.9343388880079146
+          },
+          "request_wall_s": 29.06710593799653,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 96,
+            "attn_base": 96,
+            "direct_d128_attn_hit": 320,
+            "direct_d128_H32_Sq3456_Sk3464": 32,
+            "direct_d128_H32_Sq3420_Sk6890": 32,
+            "direct_d128_H32_Sq3456_Sk10539": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 7.906074523925781,
+            "rmse": 0.5107545256614685,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.99951171875,
+            "rmse": 0.054107215255498886,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_3_hip_full_flash_v3_00001_.png",
+              "sha256": "355e7c3904d236d9c127aa4eda320cae1198b4c9a791d295d87b24b59a32d57c"
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full_sage_v3",
+          "wall": {
+            "denoise": 21.715036658002646,
+            "peak_alloc_mib": 1929.19580078125,
+            "vae": 4.013735155007453
+          },
+          "request_wall_s": 26.197288980998565,
+          "stats": {
+            "hip_convrot_act0": 768,
+            "hip_gemm_hit": 1536,
+            "qkv_cache_hit": 512,
+            "direct_d128_attn_fallback": 96,
+            "attn_base": 96,
+            "direct_d128_attn_hit": 320,
+            "direct_d128_H32_Sq3456_Sk3464": 32,
+            "direct_d128_H32_Sq3420_Sk6890": 32,
+            "direct_d128_H32_Sq3456_Sk10539": 256,
+            "hip_convrot_act1": 256
+          },
+          "latent_err": {
+            "max_abs": 12.13996696472168,
+            "rmse": 0.7714641094207764,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 0.99462890625,
+            "rmse": 0.09670297801494598,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_4_hip_full_sage_v3_00001_.png",
+              "sha256": "379da7d9a507a15732ed2979053affcadda094aa2bd1497a970b569f71481374"
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "mode": "base",
+          "wall": {
+            "denoise": 47.212369893997675,
+            "peak_alloc_mib": 10602.5849609375,
+            "vae": 4.020496326993452
+          },
+          "request_wall_s": 51.63424488400051,
+          "stats": {
+            "attn_base": 416
+          },
+          "latent_err": {
+            "max_abs": 12.821072578430176,
+            "rmse": 0.7837004661560059,
+            "sha256_eq": false
+          },
+          "image_err": {
+            "max_abs": 1.0,
+            "rmse": 0.08904249966144562,
+            "sha256_eq": false
+          },
+          "artifacts": [
+            {
+              "path": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_qwen_final_1152x768_2ref_text/images/qwen_ab_5_base_00001_.png",
+              "sha256": "aae8098ea0e23d2efc698bb78786a26ac4cc0e88b59eca304f165b60277258d2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "qwen": {
+      "method": "nested CUDA events over every complete denoiser forward",
+      "timing_not_for_speedup": true,
+      "limitations": "Diagnostic CUDA events and Python wrappers add overhead. Event intervals follow the current stream; asynchronous transfers may overlap. Fused norm/RoPE cannot be split exactly. int8_linear_overhead excludes recorded Direct HIP GEMM and recorded prologues; in base mode it includes the original Triton GEMM. Unclassified work includes unwrapped ops, layout, loading and host dispatch gaps.",
+      "recorded_regions": 7673,
+      "denoiser_gpu_event_ms": 10335.1728515625,
+      "attention_exclusive_ms": 2967.9392100572586,
+      "non_attention_exclusive_ms": 7367.233641505241,
+      "attention_fraction": 0.28716880236875353,
+      "categories": {
+        "denoiser_unclassified": {
+          "calls": 1,
+          "inclusive_ms": 10335.1728515625,
+          "exclusive_ms": 1408.315395494923,
+          "exclusive_fraction": 0.13626432917200895
+        },
+        "norm": {
+          "calls": 8,
+          "inclusive_ms": 0.5350180044770241,
+          "exclusive_ms": 0.5350180044770241,
+          "exclusive_fraction": 5.1766720514610315e-05
+        },
+        "float_linear": {
+          "calls": 1352,
+          "inclusive_ms": 4086.024756865576,
+          "exclusive_ms": 46.81014450080693,
+          "exclusive_fraction": 0.004529207703935986
+        },
+        "norm_modulation": {
+          "calls": 1096,
+          "inclusive_ms": 233.15095116198063,
+          "exclusive_ms": 122.48208649456501,
+          "exclusive_fraction": 0.011850995455392681
+        },
+        "int8_linear_overhead": {
+          "calls": 1536,
+          "inclusive_ms": 5563.585289359093,
+          "exclusive_ms": 19.079609110951424,
+          "exclusive_fraction": 0.0018460851487420373
+        },
+        "activation_rotation_quant": {
+          "calls": 1024,
+          "inclusive_ms": 272.9187682121992,
+          "exclusive_ms": 272.9187682121992,
+          "exclusive_fraction": 0.026406792816332878
+        },
+        "direct_int8_gemm": {
+          "calls": 1536,
+          "inclusive_ms": 5271.586912035942,
+          "exclusive_ms": 5271.586912035942,
+          "exclusive_fraction": 0.5100627718324972
+        },
+        "fused_norm_rope": {
+          "calls": 256,
+          "inclusive_ms": 107.47361880540848,
+          "exclusive_ms": 107.47361880540848,
+          "exclusive_fraction": 0.010398821611305738
+        },
+        "attention": {
+          "calls": 352,
+          "inclusive_ms": 2967.9392100572586,
+          "exclusive_ms": 2967.9392100572586,
+          "exclusive_fraction": 0.28716880236875353
+        },
+        "residual": {
+          "calls": 512,
+          "inclusive_ms": 118.03208884596825,
+          "exclusive_ms": 118.03208884596825,
+          "exclusive_fraction": 0.01142042717051644
+        }
+      },
+      "attention_shapes": [
+        {
+          "batch": 1,
+          "heads": 32,
+          "Sq": 8,
+          "Sk": 8,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 32
+        },
+        {
+          "batch": 1,
+          "heads": 32,
+          "Sq": 156,
+          "Sk": 2564,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 32
+        },
+        {
+          "batch": 1,
+          "heads": 32,
+          "Sq": 2400,
+          "Sk": 2408,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 32
+        },
+        {
+          "batch": 1,
+          "heads": 32,
+          "Sq": 2400,
+          "Sk": 4964,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 256
+        }
+      ],
+      "instrumented_forward_host_span_s": 10.337176939996425,
+      "model": "qwen",
+      "scope": "one complete KSampler invocation including all diffusion steps",
+      "installed_callables": [
+        "rdna2_hip_ops.hip_int8_gemm_dequant",
+        "rdna2_hip_ops.hip_convrot256_quant",
+        "comfy_kitchen.backends.eager.quantization._apply_input_act",
+        "comfy_kitchen.backends.eager.quantization._rotate_activation",
+        "comfy_kitchen.backends.eager.quantization.quantize_int8_rowwise",
+        "torch.nn.functional.linear",
+        "torch.nn.functional.layer_norm",
+        "comfy.rmsnorm.rms_norm",
+        "comfy_kitchen.rms_rope",
+        "comfy_kitchen.rms_rope1",
+        "comfy_kitchen.rms_rope_split_half",
+        "comfy_kitchen.rms_rope_split_half1",
+        "comfy_kitchen.adaln",
+        "comfy_kitchen.rms_adaln",
+        "comfy.ldm.qwen_image21.model.optimized_attention",
+        "comfy.ldm.qwen_image21.model.apply_rope1",
+        "comfy.ldm.qwen_image21.model._modulated_norm",
+        "comfy.ldm.qwen_image21.model._gated_residual",
+        "comfy_kitchen.backends.eager.quantization.int8_linear",
+        "comfy_kitchen.backends.eager.w4a8_int8.int8_linear"
+      ],
+      "missing_optional_callables": [],
+      "gemm_shapes": [
+        {
+          "category": "direct_int8_gemm",
+          "M": 2400,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 896
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 2400,
+          "N": 4096,
+          "K": 12288,
+          "input_width_before_activation": 12288,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 224
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 2400,
+          "N": 24576,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 224
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 4964,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 128
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 4964,
+          "N": 4096,
+          "K": 12288,
+          "input_width_before_activation": 12288,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 32
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 4964,
+          "N": 24576,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 32
+        },
+        {
+          "category": "float_linear",
+          "M": 1,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 2,
+          "N": 4096,
+          "K": 256,
+          "input_width_before_activation": 256,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 2,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 2,
+          "N": 16384,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 164,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 16
+        },
+        {
+          "category": "float_linear",
+          "M": 2400,
+          "N": 64,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 2400,
+          "N": 4096,
+          "K": 64,
+          "input_width_before_activation": 64,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 16
+        },
+        {
+          "category": "float_linear",
+          "M": 2400,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 896
+        },
+        {
+          "category": "float_linear",
+          "M": 2400,
+          "N": 24576,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 224
+        },
+        {
+          "category": "float_linear",
+          "M": 4964,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 128
+        },
+        {
+          "category": "float_linear",
+          "M": 4964,
+          "N": 24576,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 32
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 2400,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 896
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 2400,
+          "N": 4096,
+          "K": 12288,
+          "input_width_before_activation": 24576,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 224
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 2400,
+          "N": 24576,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 224
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 4964,
+          "N": 4096,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 128
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 4964,
+          "N": 4096,
+          "K": 12288,
+          "input_width_before_activation": 24576,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 32
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 4964,
+          "N": 24576,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 32
+        }
+      ],
+      "metadata_errors": {},
+      "shape_count_note": "Observed callable entries. Nested categories are not additive; Direct HIP attempts must be read with harness hit/fallback counters."
+    },
+    "moss": {
+      "method": "nested CUDA events over every complete denoiser forward",
+      "timing_not_for_speedup": true,
+      "limitations": "Diagnostic CUDA events and Python wrappers add overhead. Event intervals follow the current stream; asynchronous transfers may overlap. Fused norm/RoPE cannot be split exactly. int8_linear_overhead excludes recorded Direct HIP GEMM and recorded prologues; in base mode it includes the original Triton GEMM. Unclassified work includes unwrapped ops, layout, loading and host dispatch gaps.",
+      "recorded_regions": 3617,
+      "denoiser_gpu_event_ms": 4634.69287109375,
+      "attention_exclusive_ms": 1257.5249344035983,
+      "non_attention_exclusive_ms": 3377.1679366901517,
+      "attention_fraction": 0.2713286445034345,
+      "categories": {
+        "denoiser_unclassified": {
+          "calls": 1,
+          "inclusive_ms": 4634.69287109375,
+          "exclusive_ms": 124.21934433095157,
+          "exclusive_fraction": 0.02680206602377016
+        },
+        "float_linear": {
+          "calls": 572,
+          "inclusive_ms": 1550.5598076209426,
+          "exclusive_ms": 39.771181367337704,
+          "exclusive_fraction": 0.008581190269454041
+        },
+        "fused_norm_rope": {
+          "calls": 176,
+          "inclusive_ms": 85.37517880089581,
+          "exclusive_ms": 85.37517880089581,
+          "exclusive_fraction": 0.01842089242490581
+        },
+        "attention": {
+          "calls": 176,
+          "inclusive_ms": 1257.5249344035983,
+          "exclusive_ms": 1257.5249344035983,
+          "exclusive_fraction": 0.2713286445034345
+        },
+        "norm_modulation": {
+          "calls": 340,
+          "inclusive_ms": 41.607849940657616,
+          "exclusive_ms": 41.607849940657616,
+          "exclusive_fraction": 0.008977477277979479
+        },
+        "int8_linear_overhead": {
+          "calls": 672,
+          "inclusive_ms": 3086.194382250309,
+          "exclusive_ms": 10.229286633431911,
+          "exclusive_fraction": 0.002207112082276529
+        },
+        "activation_rotation_quant": {
+          "calls": 1008,
+          "inclusive_ms": 1102.2367660179734,
+          "exclusive_ms": 1102.2367660179734,
+          "exclusive_fraction": 0.23782304387256076
+        },
+        "direct_int8_gemm": {
+          "calls": 672,
+          "inclusive_ms": 1973.7283295989037,
+          "exclusive_ms": 1973.7283295989037,
+          "exclusive_fraction": 0.4258595735456187
+        }
+      },
+      "attention_shapes": [
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 37,
+          "Sk": 37,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 3493,
+          "Sk": 3493,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 168
+        }
+      ],
+      "instrumented_forward_host_span_s": 4.636558237994905,
+      "model": "moss",
+      "scope": "one complete KSampler invocation including all diffusion steps",
+      "installed_callables": [
+        "rdna2_hip_ops.hip_int8_gemm_dequant",
+        "rdna2_hip_ops.hip_convrot256_quant",
+        "comfy_kitchen.backends.eager.quantization._apply_input_act",
+        "comfy_kitchen.backends.eager.quantization._rotate_activation",
+        "comfy_kitchen.backends.eager.quantization.quantize_int8_rowwise",
+        "torch.nn.functional.linear",
+        "torch.nn.functional.layer_norm",
+        "comfy.rmsnorm.rms_norm",
+        "comfy_kitchen.rms_rope",
+        "comfy_kitchen.rms_rope1",
+        "comfy_kitchen.rms_rope_split_half",
+        "comfy_kitchen.rms_rope_split_half1",
+        "comfy_kitchen.adaln",
+        "comfy_kitchen.rms_adaln",
+        "comfy_kitchen.backends.eager.int8_linear",
+        "comfy.ops.scaled_dot_product_attention"
+      ],
+      "missing_optional_callables": [
+        "rms_norm"
+      ],
+      "gemm_shapes": [
+        {
+          "category": "direct_int8_gemm",
+          "M": 3493,
+          "N": 3072,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 3493,
+          "N": 3072,
+          "K": 8192,
+          "input_width_before_activation": 8192,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 3493,
+          "N": 9216,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "direct_int8_gemm",
+          "M": 3493,
+          "N": 16384,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.int8",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "float_linear",
+          "M": 1,
+          "N": 3072,
+          "K": 256,
+          "input_width_before_activation": 256,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 1,
+          "N": 3072,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 1,
+          "N": 6144,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 1,
+          "N": 18432,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 37,
+          "N": 3072,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 37,
+          "N": 3072,
+          "K": 4096,
+          "input_width_before_activation": 4096,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 37,
+          "N": 3072,
+          "K": 8192,
+          "input_width_before_activation": 8192,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 37,
+          "N": 8192,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 16
+        },
+        {
+          "category": "float_linear",
+          "M": 37,
+          "N": 9216,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "category": "float_linear",
+          "M": 3456,
+          "N": 128,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 3456,
+          "N": 3072,
+          "K": 128,
+          "input_width_before_activation": 128,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 4
+        },
+        {
+          "category": "float_linear",
+          "M": 3493,
+          "N": 3072,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 168
+        },
+        {
+          "category": "float_linear",
+          "M": 3493,
+          "N": 9216,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 168
+        },
+        {
+          "category": "float_linear",
+          "M": 3493,
+          "N": 16384,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.float32",
+          "calls": 168
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 3493,
+          "N": 3072,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 3493,
+          "N": 3072,
+          "K": 8192,
+          "input_width_before_activation": 16384,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 3493,
+          "N": 9216,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        },
+        {
+          "category": "int8_linear_overhead",
+          "M": 3493,
+          "N": 16384,
+          "K": 3072,
+          "input_width_before_activation": 3072,
+          "input_dtype": "torch.float32",
+          "weight_dtype": "torch.int8",
+          "calls": 168
+        }
+      ],
+      "metadata_errors": {},
+      "shape_count_note": "Observed callable entries. Nested categories are not additive; Direct HIP attempts must be read with harness hit/fallback counters."
+    }
+  }
+}

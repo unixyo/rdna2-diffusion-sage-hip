@@ -1,0 +1,34 @@
+{
+  "serial": true,
+  "plan": [
+    {
+      "name": "idol_sage_rope6_approx_gate",
+      "argv": [
+        "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_idol_fusions/bench_approx.py",
+        "--out",
+        "results/v3_idol_rope6_approx_gate",
+        "--full-model"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "name": "idol_sage_rope6_approx_gate",
+      "argv": [
+        "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "-B",
+        "experiments/v3_idol_fusions/bench_approx.py",
+        "--out",
+        "results/v3_idol_rope6_approx_gate",
+        "--full-model"
+      ],
+      "started_unix": 1795768454.9252422,
+      "wall_s": 14.040794238986564,
+      "exit_code": 2,
+      "stdout": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_queue16/00_idol_sage_rope6_approx_gate.stdout.txt",
+      "stderr": "~/DevSpace/forgem/github-export/rdna2-diffusion-sage-hip/results/v3_queue16/00_idol_sage_rope6_approx_gate.stderr.txt"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "gemm_three_uncertain_recheck",
+    "argv": [
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "experiments/v3_gemm_schedule/bench_focused_recheck.py",
+      "--build-report",
+      "results/v3_build/actual_shape_build.json",
+      "--out",
+      "results/v3_gemm_focused_recheck.json"
+    ]
+  }
+]
