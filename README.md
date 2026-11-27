@@ -91,3 +91,12 @@ Run these commands sequentially on the GPU. The exact final command lines, ports
 - **Fused ConvRot256 + Act + RNE Quant:** `3.84–4.95×` vs baseline (`99.999%` INT8 exact match, NaN propagating).
 - **Qwen D128 attention before v3 (PyTorch head_chunked):** `S=2656, H=32, D=128` = `13.30 ms` (`1.29×` vs split); `S=7168, H=32, D=128` = `128.25 ms` (`6,272 MiB` full score matrix).
 
+---
+
+## Acknowledgments
+
+- Direction, local model workflows, and visual/3DGS quality inspection: repository owner.
+- `D=128`/`D=64` zero-spill Flash/Sage Attention, `70.1 TOPS` INT8 GEMM, C++ shim, and MOSS `SITU` fusion kernel engineering (`v2.0`/`v3.0`): **GPT Pro**.
+- Independent cross-audit and earlier diffusion operator notes: **Claude**.
+- Queue orchestration, independent verification, path sanitization, and public repository packaging: **Gemini**.
+
