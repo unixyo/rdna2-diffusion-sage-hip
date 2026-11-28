@@ -1,0 +1,511 @@
+{
+  "completed_at_kst": "2026-11-28T16:13:06.747384+09:00",
+  "state": "research_implementation_measurement_reporting_complete_with_unmet_targets",
+  "all_candidates_accepted": false,
+  "project_root": "~/rdna2-diffusion-sage-hip",
+  "git": {
+    "base_commit": "c767a6bcbed3e37f8bf01d1960b2f65be45bd296",
+    "base_revision": "c767a6b",
+    "branch": "main",
+    "head": "c767a6bcbed3e37f8bf01d1960b2f65be45bd296",
+    "head_descends_from_base": true
+  },
+  "git_index_sha256": "bdd8fc2c005b985b5a383e77636dc91310d2de694f37ef54fb2349b375f0d02a",
+  "active_freeze_check": {
+    "actual_file_count": 63,
+    "changed": {},
+    "errors": [],
+    "expected_file_count": 63,
+    "git_changed": {},
+    "missing": [],
+    "passed": true,
+    "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_short_freeze/frozen_manifest.json",
+    "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253",
+    "unexpected": []
+  },
+  "original_frozen_src_build_native_unchanged": true,
+  "primary_performance_native_builds": 1,
+  "harness_snapshots": 3,
+  "build_audit": {
+    "path": "results/v4_final_build/final_build.json",
+    "sha256": "75403432392fb8aaea9275fb29609fe2d96e8359cf649e9b7ab208d7fb210ada",
+    "pass": true,
+    "total_kernels": 330,
+    "vgpr_spills": 0,
+    "sgpr_spills": 0,
+    "scratch_bytes": 0,
+    "owned_compiler_warnings": 0,
+    "cpp_forced_recompile": true,
+    "upstream_runtime_warnings": "Retained; distinct from owned HIP/C++ compile-warning gate."
+  },
+  "accepted_gpu_runs": [
+    {
+      "name": "final_cpp_guards_retry",
+      "record": "results/v4_runs/final_cpp_guards_retry/run.json",
+      "record_sha256": "b34791e9fb42ffe0bcaedc0651cdcce140f3dcb2417ce0e8dc534511a591631b",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm",
+      "record": "results/v4_runs/final_gemm/run.json",
+      "record_sha256": "ca4d690cc9e1ebe696cf5300aa9e1b9204ab0092fe73a9b2ab75d8506dc64090",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_bias",
+      "record": "results/v4_runs/final_gemm_bias/run.json",
+      "record_sha256": "d2b8a6ac48a4d9a30c110a664ba7dd3b591877ff0c8481e9f4ae31d1f02d4ec5",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_samebuild",
+      "record": "results/v4_runs/final_gemm_samebuild/run.json",
+      "record_sha256": "fe309e4ade7a01c1c6b50cf64b1c5f14d44f0039259affc0c5eb18265502700c",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_samebuild_bias",
+      "record": "results/v4_runs/final_gemm_samebuild_bias/run.json",
+      "record_sha256": "71dbd1facd6a7668d2dd916bb7194c75e0fe1b30cd93edb5d5841f724b510f1f",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_samebuild_scalar",
+      "record": "results/v4_runs/final_gemm_samebuild_scalar/run.json",
+      "record_sha256": "971bbee3242b4f19997bc20869b8bdc17535da111c5a9026b328e121716ace70",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_samebuild_scalar_bias",
+      "record": "results/v4_runs/final_gemm_samebuild_scalar_bias/run.json",
+      "record_sha256": "aede007b2cb33f5d0feaaeef165875a7db7f0aae769ecedea47362ad98a5e4fd",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_scalar",
+      "record": "results/v4_runs/final_gemm_scalar/run.json",
+      "record_sha256": "2fd325e0a767169b747434ac0dcba11b166c96a1d2318f88a21eba72ede4e5d8",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_gemm_scalar_bias",
+      "record": "results/v4_runs/final_gemm_scalar_bias/run.json",
+      "record_sha256": "a9e1a3007ed278909fbb0674a69c7c1bfc3375c0b8d96333f74ff79d73cb8b49",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_guards",
+      "record": "results/v4_runs/final_guards/run.json",
+      "record_sha256": "43b8589491ea382da540b3cbdc2c699de485deebeae3cee4e29ddc0eb2f4f267",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_idol50_a1",
+      "record": "results/v4_runs/final_idol50_a1/run.json",
+      "record_sha256": "db92c606d36f1a357c81599f97870fd257c743fcb57f43b71d19c3ffcf595635",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_idol50_a2",
+      "record": "results/v4_runs/final_idol50_a2/run.json",
+      "record_sha256": "093d08a38662bf864ec002215b4f5cab111a995e605f879605546307713cac83",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_idol_denoiser",
+      "record": "results/v4_runs/final_idol_denoiser/run.json",
+      "record_sha256": "a7999985a72b5ae511c5a591d06dfc5a129648e9d287dd3041e8119319e66d02",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_moss512",
+      "record": "results/v4_runs/final_moss512/run.json",
+      "record_sha256": "fe0baa698914a709eb27190b7b8bb23dc967461aeaf3b581eeccf42f9efe0df3",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_moss512_remainder",
+      "record": "results/v4_runs/final_moss512_remainder/run.json",
+      "record_sha256": "4491efc3719eb84bf91c606817d9f626f728b4a9d0774b05515af8ae02d51493",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_moss768",
+      "record": "results/v4_runs/final_moss768/run.json",
+      "record_sha256": "d2f027a9f4aa23e8d97fd115c009f6b1ceae84c553fec908f0b8b2d265fb91b6",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_moss_anime",
+      "record": "results/v4_runs/final_moss_anime/run.json",
+      "record_sha256": "3f7d7647c545ba336f795f14f2153e3197906bcee49dab6cdc309ef3068d279c",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_moss_attention",
+      "record": "results/v4_runs/final_moss_attention/run.json",
+      "record_sha256": "d4f54a66f88fa045ddd0aacb5dd24589e855e300a1d3409b18b1672dc356e402",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_p2",
+      "record": "results/v4_runs/final_p2/run.json",
+      "record_sha256": "8b81fc39698d65e3b12a01ab8e105e70e4c57a544e6f139a0361dc59c5010d10",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_qwen",
+      "record": "results/v4_runs/final_qwen/run.json",
+      "record_sha256": "2e197834c3bc849d85da1e6a2ab7b21c89490b44129647af1079291afe77d2d0",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_sage",
+      "record": "results/v4_runs/final_sage/run.json",
+      "record_sha256": "1fc90a1dfb16cb0a5abce91dfa2462dcf7408de9a6eac34cce19695e3a2174e4",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "final_vae",
+      "record": "results/v4_runs/final_vae/run.json",
+      "record_sha256": "c66426294efccbeffa623374168ac8b361b34bdfc6535a9f6eb0cd36f3e7d450",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    {
+      "name": "trial_moss_layout512",
+      "record": "results/v4_runs/trial_moss_layout512/run.json",
+      "record_sha256": "d2b91655b03449a8de9e3a0de647a28f4de3b3a45c5f98e29ed25bfcc863948e",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57"
+    },
+    {
+      "name": "trial_moss_layout768",
+      "record": "results/v4_runs/trial_moss_layout768/run.json",
+      "record_sha256": "178f408c2062dc71ab651fba5a9aa0235eb85b24dc50a8d06fff189b021d3dfa",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57"
+    },
+    {
+      "name": "trial_moss_layout_anime",
+      "record": "results/v4_runs/trial_moss_layout_anime/run.json",
+      "record_sha256": "1438252aa2f8dac361922ee50c1baafe04e9ee4d34850648a3a0d3c07e7fdbf8",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57"
+    },
+    {
+      "name": "trial_moss_layout_micro",
+      "record": "results/v4_runs/trial_moss_layout_micro/run.json",
+      "record_sha256": "58de4133c1f7e4081c1e5baed2f82dd44b37b338cf1761e83838d3e11308ef85",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57"
+    },
+    {
+      "name": "trial_moss_short512",
+      "record": "results/v4_runs/trial_moss_short512/run.json",
+      "record_sha256": "e1cfeba37b7838e79282936793939387ad4ae3a5ebaedcf834337d89b1cdd5ef",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253"
+    },
+    {
+      "name": "trial_moss_short768",
+      "record": "results/v4_runs/trial_moss_short768/run.json",
+      "record_sha256": "97a434c675f3a9ab7ae222f3b3e030d1f374a6a427ee0b630e72fb8c46b0f44c",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253"
+    },
+    {
+      "name": "trial_moss_short_anime",
+      "record": "results/v4_runs/trial_moss_short_anime/run.json",
+      "record_sha256": "a611a7b580ba5ce196b871a90b4c86a2c3e9f42fecc8a79b44fab7ec0e5368e3",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253"
+    }
+  ],
+  "retained_rejected_gpu_runs": [
+    {
+      "name": "final_cpp_guards",
+      "record": "results/v4_runs/final_cpp_guards/run.json",
+      "record_sha256": "37da1b5f03544011eaad0dbf5393bdc45b760d04a8f6b89449c932025306bc6b",
+      "exit_code": 0,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 260497408,
+      "vram_after_pass": false,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+      "rejection_reason": "Initial post-run VRAM gate failed; original record retained; same-freeze retry passed."
+    },
+    {
+      "name": "final_idol50_b1",
+      "record": "results/v4_runs/final_idol50_b1/run.json",
+      "record_sha256": "2cdd36402ab44e8b459a78aa1f9ba1a805bde605402d68f707172b9e82eebf2d",
+      "exit_code": 1,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 23502848,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+      "rejection_reason": "Historical Idol visual-quality gate failed; candidate not accepted.",
+      "visual_mean_rgb_diff_255": 0.9243105873465538,
+      "visual_threshold": 0.45,
+      "visual_record_sha256": "91d5f2def052559128718c6a817f650dfcc016ac756233b0cdbf2f7df05abd64"
+    },
+    {
+      "name": "final_idol50_b2",
+      "record": "results/v4_runs/final_idol50_b2/run.json",
+      "record_sha256": "6aff8f058b850c4c922a29521744aceea7092ce67fcd0a2b839a5ee746854c18",
+      "exit_code": 1,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 23408640,
+      "vram_after_pass": true,
+      "source_and_native_immutable": true,
+      "isolation_pass": true,
+      "frozen_manifest_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+      "rejection_reason": "Historical Idol visual-quality gate failed; candidate not accepted.",
+      "visual_mean_rgb_diff_255": 0.9243105873465538,
+      "visual_threshold": 0.45,
+      "visual_record_sha256": "db43940cfb44480878d4d7396238f5e471369e10484e4f6bbb8b52aa5810cd56"
+    }
+  ],
+  "accepted_gpu_run_count": 29,
+  "retained_rejected_gpu_run_count": 3,
+  "patch_checks": {
+    "git_diff_whitespace": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "patch_reverse_check": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "unstaged_index": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "visual_pair_count": 95,
+  "visual_integrity_passed": true,
+  "report_local_links_checked": 51,
+  "report_local_links_passed": true,
+  "final_gpu": {
+    "card": "card1",
+    "pci": "0000:03:00.0",
+    "vram_source": "/sys/class/drm/card1/device/mem_info_vram_used",
+    "vram_used_bytes": 17182720,
+    "vram_used_mib": 16.38671875,
+    "under_50_mib": true
+  },
+  "artifacts": {
+    "REPORT_DIFFUSION_V4.md": {
+      "bytes": 48029,
+      "sha256": "cd7057e5dc4453a074cbd80560efa66b10e34f5a3bd67f7d40cd65b073cff4c6"
+    },
+    "DIFFUSION_V4_CODE.patch": {
+      "bytes": 280757,
+      "sha256": "1e201638aff7eb7f33534686aea5afae4e7ae8ae4e8cc446196d13433c39d192"
+    },
+    "results/v4_moss_short_freeze/frozen_manifest.json": {
+      "bytes": 7332,
+      "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253"
+    },
+    "results/v4_patch_manifest.json": {
+      "bytes": 21849,
+      "sha256": "4955630a8602b2c73a51aaa5baf8f7d0c02d3157060cd12cf7c3c00a8a176142"
+    },
+    "results/v4_visual_final/artifact_integrity_all95.json": {
+      "bytes": 66999,
+      "sha256": "9f38b2341d3db3da54e3820d1675a98c669902ce920825d08d2a8e21ff307fea"
+    },
+    "results/v4_visual_final/index.html": {
+      "bytes": 11042,
+      "sha256": "96648a78163a9291047502854abcb85207557fe1f4e1ba7741c1bfe3165f5f21"
+    },
+    "docs/v4_attention_design.md": {
+      "bytes": 24231,
+      "sha256": "ec77aafe21b0f40aecec07228acb78a45b4b91405e3b1b894a1f6f4b447ccb47"
+    },
+    "results/v4_moss_process_repro_audit.json": {
+      "bytes": 31803,
+      "sha256": "e0dcc086dafb4cfce79b41b31eefc061f480b0b3be189511e3963c15c76a6ca7"
+    }
+  },
+  "outcome_scope": {
+    "qwen_exact_cpu_half": "Exact denoiser improved6.669%; VAE lowering separate approximate decode, paired2.896x, RGB75.078dB.",
+    "sage2": "Implemented and operator validated; material image changes; no P2-quality-equivalent promotion.",
+    "gemm": "Selected0-ULP gains;76–84TOPS target unmet.",
+    "moss_short": "Same-process fulltensor exact;512 denoise two-block reduction2.976%; whole request acceleration and stable HND parity not established.",
+    "idol": "Sage2 speed and historical visual quality failed; RePo exact fusion rejected.",
+    "moss_cross_process": "Baseline hashes vary; historical conditioning divergence documented; current internal cause unresolved."
+  }
+}

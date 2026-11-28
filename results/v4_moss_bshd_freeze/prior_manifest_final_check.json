@@ -1,0 +1,12 @@
+{
+  "actual_file_count": 62,
+  "changed": {},
+  "errors": [],
+  "expected_file_count": 62,
+  "git_changed": {},
+  "missing": [],
+  "passed": true,
+  "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+  "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+  "unexpected": []
+}

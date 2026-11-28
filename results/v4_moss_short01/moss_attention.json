@@ -1,0 +1,3710 @@
+{
+  "library": {
+    "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+    "so_sha256": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+    "so_mtime": 1795845936.4429414,
+    "so_bytes": 3233648,
+    "backend": "cpp",
+    "backends": {
+      "gemm": "cpp",
+      "convrot": "cpp",
+      "attention_v3": "cpp",
+      "idol_attention_v3": "cpp"
+    },
+    "libraries": {
+      "diffusion": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "mtime": 1795845936.4429414,
+        "bytes": 3233648
+      },
+      "attention_v3": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "mtime": 1795845914.7852602,
+        "bytes": 874648
+      },
+      "idol_attention_v3": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "mtime": 1795845938.4283104,
+        "bytes": 229560
+      },
+      "attention_v4": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+        "exists": true,
+        "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+        "mtime": 1795845918.0770621,
+        "bytes": 411816
+      }
+    },
+    "cpp_extension": {
+      "source_sha256": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+      "source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "compile_command": [
+        "g++",
+        "-O3",
+        "-fPIC",
+        "-std=c++17",
+        "-D__HIP_PLATFORM_AMD__",
+        "-DUSE_ROCM",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-isystem",
+        "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+        "-c",
+        "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+      ],
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "cxx11_abi": true,
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "hip_library_sha256": {
+        "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "link_command": [
+        "g++",
+        "-shared",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+        "-L~/rdna2-diffusion-sage-hip/src",
+        "-lrdna2_diffusion",
+        "-lrdna2_attention_v3",
+        "-lrdna2_idol_attention_v3",
+        "-lrdna2_attention_v4",
+        "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-ltorch",
+        "-ltorch_python",
+        "-lc10",
+        "-lc10_hip",
+        "-Wl,-rpath,$ORIGIN/../..",
+        "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "compile_reused": false,
+      "compile_stderr_bytes": 0,
+      "link_stderr_bytes": 0,
+      "build_wall_s": 10.411469237999881,
+      "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "extension_exists": true,
+      "actual_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "manifest_exists": true,
+      "manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+      "loaded": true,
+      "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "actual_source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "source_files_match_manifest": true,
+      "extension_matches_manifest": true,
+      "actual_hip_library_sha256": {
+        "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "hip_libraries_match_manifest": true
+    }
+  },
+  "rows": [
+    {
+      "length": 1061,
+      "layout": "bhsd",
+      "input": {
+        "shape": [
+          1,
+          24,
+          1061,
+          128
+        ],
+        "stride": [
+          3259392,
+          135808,
+          128,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "bitwise_equal": true,
+      "a_hnd_median_ms": 0.9387825280427933,
+      "b_strided_median_ms": 0.7893322110176086,
+      "paired_ratio_median": 1.1937677904576336,
+      "strided_wins": 24,
+      "blocks": [
+        {
+          "block": 0,
+          "a_ms": 0.9136449992656708,
+          "b_ms": 0.7580331265926361,
+          "ratio": 1.2052837365729794,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.341450999461813,
+              "steady_gpu_ms": 0.9158350229263306,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9291340002164361,
+              "steady_gpu_ms": 0.7513012290000916,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8592840003984747,
+              "steady_gpu_ms": 0.7647650241851807,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0835530001713778,
+              "steady_gpu_ms": 0.911454975605011,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "a_ms": 0.8956799209117889,
+          "b_ms": 0.759406179189682,
+          "ratio": 1.179447765183471,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9017040001708665,
+              "steady_gpu_ms": 0.7528024911880493,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0247730006085476,
+              "steady_gpu_ms": 0.901764988899231,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 0.9897130003082566,
+              "steady_gpu_ms": 0.8895948529243469,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9246340005120146,
+              "steady_gpu_ms": 0.7660098671913147,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "a_ms": 0.913044810295105,
+          "b_ms": 0.7639372944831848,
+          "ratio": 1.1951829252069617,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0898620002990356,
+              "steady_gpu_ms": 0.9055748581886292,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9050839998963056,
+              "steady_gpu_ms": 0.7616547346115112,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8430049992966815,
+              "steady_gpu_ms": 0.7662198543548584,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.095323000299686,
+              "steady_gpu_ms": 0.9205147624015808,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "a_ms": 0.9095023274421692,
+          "b_ms": 0.7581923604011536,
+          "ratio": 1.1995667259967626,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9258740001314436,
+              "steady_gpu_ms": 0.756169855594635,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.072113000191166,
+              "steady_gpu_ms": 0.9092797636985779,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.081793000594189,
+              "steady_gpu_ms": 0.9097248911857605,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9171140000034939,
+              "steady_gpu_ms": 0.7602148652076721,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "a_ms": 0.9033598005771637,
+          "b_ms": 0.7550973296165466,
+          "ratio": 1.1963488217285945,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0059730002467404,
+              "steady_gpu_ms": 0.8904248476028442,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9223439992638305,
+              "steady_gpu_ms": 0.7560198903083801,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8977839997896808,
+              "steady_gpu_ms": 0.7541747689247131,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0801730004459387,
+              "steady_gpu_ms": 0.9162947535514832,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "a_ms": 0.9233348071575165,
+          "b_ms": 0.7704923748970032,
+          "ratio": 1.198369818106175,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9315329998571542,
+              "steady_gpu_ms": 0.7604698538780212,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0758529997474398,
+              "steady_gpu_ms": 0.9100498557090759,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.098042999728932,
+              "steady_gpu_ms": 0.936619758605957,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8796849997452227,
+              "steady_gpu_ms": 0.7805148959159851,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 6,
+          "a_ms": 0.9534921646118164,
+          "b_ms": 0.7949447631835938,
+          "ratio": 1.1994445510821057,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1022629996659816,
+              "steady_gpu_ms": 0.9478797316551208,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9475229999225121,
+              "steady_gpu_ms": 0.7924347519874573,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9351440003229072,
+              "steady_gpu_ms": 0.7974547743797302,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1155230004078476,
+              "steady_gpu_ms": 0.959104597568512,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 7,
+          "a_ms": 0.9382171928882599,
+          "b_ms": 0.7880547344684601,
+          "ratio": 1.1905482599772512,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9332139998150524,
+              "steady_gpu_ms": 0.7852247357368469,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1020419997294084,
+              "steady_gpu_ms": 0.9352546334266663,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0406629999124561,
+              "steady_gpu_ms": 0.9411797523498535,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9485139999014791,
+              "steady_gpu_ms": 0.7908847332000732,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 8,
+          "a_ms": 0.9512772560119629,
+          "b_ms": 0.7883122563362122,
+          "ratio": 1.2067264568905127,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.084972999706224,
+              "steady_gpu_ms": 0.9354297518730164,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9294740002587787,
+              "steady_gpu_ms": 0.7833497524261475,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9350039999844739,
+              "steady_gpu_ms": 0.7932747602462769,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1084630004916107,
+              "steady_gpu_ms": 0.9671247601509094,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 9,
+          "a_ms": 0.9657921195030212,
+          "b_ms": 0.7872148156166077,
+          "ratio": 1.2268469804478184,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9311840003647376,
+              "steady_gpu_ms": 0.7909547686576843,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.11904300047172,
+              "steady_gpu_ms": 0.9660845994949341,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0939829999188078,
+              "steady_gpu_ms": 0.9654996395111084,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9441040001547663,
+              "steady_gpu_ms": 0.783474862575531,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 10,
+          "a_ms": 0.9360147416591644,
+          "b_ms": 0.7936447560787201,
+          "ratio": 1.1793875464935637,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1068029998568818,
+              "steady_gpu_ms": 0.9303797483444214,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8990340002128505,
+              "steady_gpu_ms": 0.7931247353553772,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8942240001488244,
+              "steady_gpu_ms": 0.794164776802063,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.02787299965712,
+              "steady_gpu_ms": 0.9416497349739075,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 11,
+          "a_ms": 0.9372422397136688,
+          "b_ms": 0.7907073199748993,
+          "ratio": 1.185321314267612,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9394239996254328,
+              "steady_gpu_ms": 0.7959497570991516,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1018619998139911,
+              "steady_gpu_ms": 0.9560097455978394,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0846919994946802,
+              "steady_gpu_ms": 0.9184747338294983,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9405929995409679,
+              "steady_gpu_ms": 0.785464882850647,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 12,
+          "a_ms": 0.9477672278881073,
+          "b_ms": 0.7923823893070221,
+          "ratio": 1.196098298849091,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.102552000702417,
+              "steady_gpu_ms": 0.9588897228240967,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9551439998176647,
+              "steady_gpu_ms": 0.7906898856163025,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9412539993718383,
+              "steady_gpu_ms": 0.7940748929977417,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1149620004289318,
+              "steady_gpu_ms": 0.9366447329521179,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 13,
+          "a_ms": 0.9374722540378571,
+          "b_ms": 0.790499746799469,
+          "ratio": 1.1859235348694823,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9615039998607244,
+              "steady_gpu_ms": 0.7885247468948364,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0350329994253116,
+              "steady_gpu_ms": 0.9554447531700134,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.097542000024987,
+              "steady_gpu_ms": 0.9194997549057007,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8805440002106479,
+              "steady_gpu_ms": 0.7924747467041016,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 14,
+          "a_ms": 0.9494322240352631,
+          "b_ms": 0.7969172596931458,
+          "ratio": 1.1913811785188884,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0276640005031368,
+              "steady_gpu_ms": 0.9473047256469727,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9327640000265092,
+              "steady_gpu_ms": 0.7976647615432739,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9360639996884856,
+              "steady_gpu_ms": 0.7961697578430176,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1179220000485657,
+              "steady_gpu_ms": 0.9515597224235535,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 15,
+          "a_ms": 0.9308947324752808,
+          "b_ms": 0.7942747473716736,
+          "ratio": 1.1720059532997806,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9407039997313404,
+              "steady_gpu_ms": 0.7939496040344238,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1178219992871163,
+              "steady_gpu_ms": 0.9301547408103943,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.031013000101666,
+              "steady_gpu_ms": 0.9316347241401672,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9356740001749131,
+              "steady_gpu_ms": 0.7945998907089233,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 16,
+          "a_ms": 0.9428847432136536,
+          "b_ms": 0.7909723222255707,
+          "ratio": 1.192057821392087,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1029030001736828,
+              "steady_gpu_ms": 0.9333897233009338,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9191139997710707,
+              "steady_gpu_ms": 0.7877948880195618,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9077840004465543,
+              "steady_gpu_ms": 0.7941497564315796,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0389440003564232,
+              "steady_gpu_ms": 0.9523797631263733,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 17,
+          "a_ms": 0.9393478631973267,
+          "b_ms": 0.7887897491455078,
+          "ratio": 1.190872300527381,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9445340001548175,
+              "steady_gpu_ms": 0.7899847626686096,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1117730000478332,
+              "steady_gpu_ms": 0.9509009718894958,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0696029994505807,
+              "steady_gpu_ms": 0.9277947545051575,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8911450004234212,
+              "steady_gpu_ms": 0.787594735622406,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 18,
+          "a_ms": 0.9296771883964539,
+          "b_ms": 0.7898746728897095,
+          "ratio": 1.176993288055794,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0321429999748943,
+              "steady_gpu_ms": 0.9286196231842041,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9544739996272256,
+              "steady_gpu_ms": 0.7890946269035339,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9365940004499862,
+              "steady_gpu_ms": 0.790654718875885,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1107729997092974,
+              "steady_gpu_ms": 0.9307347536087036,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 19,
+          "a_ms": 0.9460596740245819,
+          "b_ms": 0.7912472486495972,
+          "ratio": 1.1956561942416855,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9342940002170508,
+              "steady_gpu_ms": 0.7910047769546509,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1047029993278557,
+              "steady_gpu_ms": 0.9588647484779358,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0186830004386138,
+              "steady_gpu_ms": 0.933254599571228,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9326139997938299,
+              "steady_gpu_ms": 0.7914897203445435,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 20,
+          "a_ms": 0.9587346315383911,
+          "b_ms": 0.7885321974754333,
+          "ratio": 1.2158471583124675,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1184619997948175,
+              "steady_gpu_ms": 0.9755346179008484,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9522639993519988,
+              "steady_gpu_ms": 0.7816997766494751,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9352240003863699,
+              "steady_gpu_ms": 0.7953646183013916,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1163419994772994,
+              "steady_gpu_ms": 0.9419346451759338,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 21,
+          "a_ms": 0.9452372491359711,
+          "b_ms": 0.7927497327327728,
+          "ratio": 1.1923526557083055,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9497540004304028,
+              "steady_gpu_ms": 0.7929097414016724,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.106712000364496,
+              "steady_gpu_ms": 0.9753047227859497,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.104752000173903,
+              "steady_gpu_ms": 0.9151697754859924,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8916139995562844,
+              "steady_gpu_ms": 0.7925897240638733,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 22,
+          "a_ms": 0.9413297474384308,
+          "b_ms": 0.7922872602939606,
+          "ratio": 1.1881167281285974,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.043592999849352,
+              "steady_gpu_ms": 0.9315097332000732,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9587229997123359,
+              "steady_gpu_ms": 0.7878197431564331,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9407240004293271,
+              "steady_gpu_ms": 0.796754777431488,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1201930001334404,
+              "steady_gpu_ms": 0.9511497616767883,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 23,
+          "a_ms": 0.9593396186828613,
+          "b_ms": 0.7868960201740265,
+          "ratio": 1.219144072517609,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9636830000090413,
+              "steady_gpu_ms": 0.7892922759056091,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.112602999455703,
+              "steady_gpu_ms": 0.9882746338844299,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.089573000172095,
+              "steady_gpu_ms": 0.9304046034812927,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9420039996257401,
+              "steady_gpu_ms": 0.7844997644424438,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "length": 1061,
+      "layout": "bshd_view",
+      "input": {
+        "shape": [
+          1,
+          24,
+          1061,
+          128
+        ],
+        "stride": [
+          3259392,
+          128,
+          3072,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "bitwise_equal": true,
+      "a_hnd_median_ms": 1.0227746665477753,
+      "b_strided_median_ms": 0.7998446971178055,
+      "paired_ratio_median": 1.2817166728825282,
+      "strided_wins": 24,
+      "blocks": [
+        {
+          "block": 0,
+          "a_ms": 1.01145401597023,
+          "b_ms": 0.7812109887599945,
+          "ratio": 1.2947257917809083,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.14785200003098,
+              "steady_gpu_ms": 0.9866746068000793,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9375740000905353,
+              "steady_gpu_ms": 0.7743422389030457,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8624940001027426,
+              "steady_gpu_ms": 0.7880797386169434,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1890719997609267,
+              "steady_gpu_ms": 1.0362334251403809,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "a_ms": 1.0225621461868286,
+          "b_ms": 0.7953066229820251,
+          "ratio": 1.2857457949396955,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8958440002970747,
+              "steady_gpu_ms": 0.7927897572517395,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0996029996022116,
+              "steady_gpu_ms": 1.0341795682907104,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.185371999781637,
+              "steady_gpu_ms": 1.0109447240829468,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9601239999028621,
+              "steady_gpu_ms": 0.7978234887123108,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "a_ms": 1.0253183245658875,
+          "b_ms": 0.7970353662967682,
+          "ratio": 1.2864150926323141,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.205852000566665,
+              "steady_gpu_ms": 1.0130270719528198,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9687939991636085,
+              "steady_gpu_ms": 0.7932909727096558,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9341240001958795,
+              "steady_gpu_ms": 0.8007797598838806,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1770520004574792,
+              "steady_gpu_ms": 1.037609577178955,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "a_ms": 1.0104796886444092,
+          "b_ms": 0.8010972440242767,
+          "ratio": 1.2613695730225072,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9693040001366171,
+              "steady_gpu_ms": 0.7989397644996643,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2107120001019211,
+              "steady_gpu_ms": 1.0135096311569214,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2066819999745348,
+              "steady_gpu_ms": 1.007449746131897,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9598540000297362,
+              "steady_gpu_ms": 0.8032547235488892,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "a_ms": 1.025772213935852,
+          "b_ms": 0.7985272407531738,
+          "ratio": 1.2845801139712403,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1827920006908244,
+              "steady_gpu_ms": 1.0307446718215942,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9160439994957414,
+              "steady_gpu_ms": 0.7996347546577454,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9058140003617154,
+              "steady_gpu_ms": 0.7974197268486023,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2245119996805442,
+              "steady_gpu_ms": 1.0207997560501099,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "a_ms": 1.0007847547531128,
+          "b_ms": 0.7998047471046448,
+          "ratio": 1.2512863400424057,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9576540005582501,
+              "steady_gpu_ms": 0.7983997464179993,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.164992000667553,
+              "steady_gpu_ms": 0.9973447322845459,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.196453000375186,
+              "steady_gpu_ms": 1.0042247772216797,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.96062400007213,
+              "steady_gpu_ms": 0.8012097477912903,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 6,
+          "a_ms": 1.0337671637535095,
+          "b_ms": 0.7999072670936584,
+          "ratio": 1.2923587599216912,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1962230000790441,
+              "steady_gpu_ms": 1.0386897325515747,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8965249999164371,
+              "steady_gpu_ms": 0.7955547571182251,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8967149997261004,
+              "steady_gpu_ms": 0.8042597770690918,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1897320000571199,
+              "steady_gpu_ms": 1.0288445949554443,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 7,
+          "a_ms": 1.033097267150879,
+          "b_ms": 0.8013278841972351,
+          "ratio": 1.2892316460269304,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9537139994790778,
+              "steady_gpu_ms": 0.8028960227966309,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2120319997848128,
+              "steady_gpu_ms": 1.0403097867965698,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0837930003617657,
+              "steady_gpu_ms": 1.025884747505188,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8900639995772508,
+              "steady_gpu_ms": 0.7997597455978394,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 8,
+          "a_ms": 1.0297271013259888,
+          "b_ms": 0.8020347356796265,
+          "ratio": 1.2838933970277744,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1818120001407806,
+              "steady_gpu_ms": 1.0264196395874023,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9503540004516253,
+              "steady_gpu_ms": 0.7998347282409668,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9384830000271904,
+              "steady_gpu_ms": 0.8042347431182861,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2028319997625658,
+              "steady_gpu_ms": 1.0330345630645752,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 9,
+          "a_ms": 1.0229172110557556,
+          "b_ms": 0.7982122600078583,
+          "ratio": 1.281510272775922,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8885939996616798,
+              "steady_gpu_ms": 0.7986247539520264,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1083919998782221,
+              "steady_gpu_ms": 1.0254446268081665,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0884829998758505,
+              "steady_gpu_ms": 1.0203897953033447,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8930539997891174,
+              "steady_gpu_ms": 0.7977997660636902,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 10,
+          "a_ms": 1.0282471179962158,
+          "b_ms": 0.8034597635269165,
+          "ratio": 1.2797742521449473,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2025919995721779,
+              "steady_gpu_ms": 1.0113996267318726,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9511939997537411,
+              "steady_gpu_ms": 0.803189754486084,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.945122999837622,
+              "steady_gpu_ms": 0.803729772567749,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1035629995603813,
+              "steady_gpu_ms": 1.045094609260559,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 11,
+          "a_ms": 1.0081372261047363,
+          "b_ms": 0.7993272542953491,
+          "ratio": 1.2612321432646065,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.954353999986779,
+              "steady_gpu_ms": 0.8003297448158264,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.20739300018613,
+              "steady_gpu_ms": 1.010284662246704,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2215520000609104,
+              "steady_gpu_ms": 1.0059897899627686,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9600630000932142,
+              "steady_gpu_ms": 0.7983247637748718,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 12,
+          "a_ms": 1.0220896005630493,
+          "b_ms": 0.7998571693897247,
+          "ratio": 1.2778401440633251,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2057220001224778,
+              "steady_gpu_ms": 1.011034607887268,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9570740003255196,
+              "steady_gpu_ms": 0.7979096174240112,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9331829996881424,
+              "steady_gpu_ms": 0.8018047213554382,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.179312000203936,
+              "steady_gpu_ms": 1.0331445932388306,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 13,
+          "a_ms": 1.0238521695137024,
+          "b_ms": 0.7978571951389313,
+          "ratio": 1.283252411273196,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8766849996391102,
+              "steady_gpu_ms": 0.797399640083313,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1100919991804403,
+              "steady_gpu_ms": 1.0368245840072632,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.183432999823708,
+              "steady_gpu_ms": 1.0108797550201416,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9575829999448615,
+              "steady_gpu_ms": 0.7983147501945496,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 14,
+          "a_ms": 1.022632122039795,
+          "b_ms": 0.8020772337913513,
+          "ratio": 1.2749796141275564,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2082120001650765,
+              "steady_gpu_ms": 1.0146245956420898,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9513040004094364,
+              "steady_gpu_ms": 0.806029736995697,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9341140003016335,
+              "steady_gpu_ms": 0.7981247305870056,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.190392000353313,
+              "steady_gpu_ms": 1.0306396484375,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 15,
+          "a_ms": 1.010829746723175,
+          "b_ms": 0.8006972670555115,
+          "ratio": 1.2624368638604275,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9020139996209764,
+              "steady_gpu_ms": 0.7999497652053833,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2084709996997844,
+              "steady_gpu_ms": 1.0138535499572754,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1896020005224273,
+              "steady_gpu_ms": 1.0078059434890747,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9538840004097437,
+              "steady_gpu_ms": 0.8014447689056396,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 16,
+          "a_ms": 1.0306715369224548,
+          "b_ms": 0.7973322570323944,
+          "ratio": 1.2926499935654556,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.182672000140883,
+              "steady_gpu_ms": 1.0357296466827393,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.907384000129241,
+              "steady_gpu_ms": 0.79542475938797,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9025439994729823,
+              "steady_gpu_ms": 0.7992397546768188,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2030220004817238,
+              "steady_gpu_ms": 1.0256134271621704,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 17,
+          "a_ms": 1.0321097373962402,
+          "b_ms": 0.7983922362327576,
+          "ratio": 1.2927351877396593,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9644929996284191,
+              "steady_gpu_ms": 0.799149751663208,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2059520004186197,
+              "steady_gpu_ms": 1.0345747470855713,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.0933129997283686,
+              "steady_gpu_ms": 1.0296447277069092,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9180639999613049,
+              "steady_gpu_ms": 0.7976347208023071,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 18,
+          "a_ms": 1.0211583971977234,
+          "b_ms": 0.8050922453403473,
+          "ratio": 1.268374404433663,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1961019999944256,
+              "steady_gpu_ms": 1.0101696252822876,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9611940004106145,
+              "steady_gpu_ms": 0.8027897477149963,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9411239998371457,
+              "steady_gpu_ms": 0.8073947429656982,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1858420002681669,
+              "steady_gpu_ms": 1.0321471691131592,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 19,
+          "a_ms": 1.0197021961212158,
+          "b_ms": 0.7954472601413727,
+          "ratio": 1.2819230729891344,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8978239993666648,
+              "steady_gpu_ms": 0.7945597767829895,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1834920005640015,
+              "steady_gpu_ms": 1.0259546041488647,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1827719999928377,
+              "steady_gpu_ms": 1.013449788093567,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9626139999454608,
+              "steady_gpu_ms": 0.7963347434997559,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 20,
+          "a_ms": 1.0314071774482727,
+          "b_ms": 0.7998322248458862,
+          "ratio": 1.2895294105548285,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2269019998711883,
+              "steady_gpu_ms": 1.026789665222168,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9571239997967496,
+              "steady_gpu_ms": 0.7994797229766846,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9449340004721307,
+              "steady_gpu_ms": 0.8001847267150879,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1941919992750627,
+              "steady_gpu_ms": 1.0360246896743774,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 21,
+          "a_ms": 1.0191871523857117,
+          "b_ms": 0.8010622560977936,
+          "ratio": 1.272294562161083,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.8840140008032904,
+              "steady_gpu_ms": 0.7981847524642944,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1863520003316808,
+              "steady_gpu_ms": 1.0248095989227295,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1914920005438034,
+              "steady_gpu_ms": 1.0135647058486938,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.939794000260008,
+              "steady_gpu_ms": 0.8039397597312927,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        },
+        {
+          "block": 22,
+          "a_ms": 1.026422142982483,
+          "b_ms": 0.8011897504329681,
+          "ratio": 1.2811224088024062,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2131019993830705,
+              "steady_gpu_ms": 1.0172497034072876,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9653139995862148,
+              "steady_gpu_ms": 0.7979097366333008,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9618940002837917,
+              "steady_gpu_ms": 0.8044697642326355,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.1213019997740048,
+              "steady_gpu_ms": 1.0355945825576782,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            }
+          ]
+        },
+        {
+          "block": 23,
+          "a_ms": 1.0126721858978271,
+          "b_ms": 0.8017222285270691,
+          "ratio": 1.2631210035903795,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9382640000694664,
+              "steady_gpu_ms": 0.8004997372627258,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.205681999635999,
+              "steady_gpu_ms": 1.0155895948410034,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 1.2087420000170823,
+              "steady_gpu_ms": 1.0097547769546509,
+              "peak_alloc_mib": 93.267578125,
+              "scratch_mib": 6.23162841796875
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 0.9612339999875985,
+              "steady_gpu_ms": 0.8029447197914124,
+              "peak_alloc_mib": 80.833984375,
+              "scratch_mib": 18.66522216796875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "length": 3493,
+      "layout": "bhsd",
+      "input": {
+        "shape": [
+          1,
+          24,
+          3493,
+          128
+        ],
+        "stride": [
+          10730496,
+          447104,
+          128,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "bitwise_equal": true,
+      "a_hnd_median_ms": 6.803577542304993,
+      "b_strided_median_ms": 6.481564402580261,
+      "paired_ratio_median": 1.049038909429475,
+      "strided_wins": 24,
+      "blocks": [
+        {
+          "block": 0,
+          "a_ms": 6.770702600479126,
+          "b_ms": 6.4450178146362305,
+          "ratio": 1.0505327983893678,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.93156400029693,
+              "steady_gpu_ms": 6.757127285003662,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.584026000382437,
+              "steady_gpu_ms": 6.443572521209717,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.604596999750356,
+              "steady_gpu_ms": 6.446463108062744,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.988804000684468,
+              "steady_gpu_ms": 6.78427791595459,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "a_ms": 6.786520481109619,
+          "b_ms": 6.481549263000488,
+          "ratio": 1.0470522101637088,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.580467000276258,
+              "steady_gpu_ms": 6.482680320739746,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.991664000452147,
+              "steady_gpu_ms": 6.785508155822754,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.947903999389382,
+              "steady_gpu_ms": 6.787532806396484,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.597866000447539,
+              "steady_gpu_ms": 6.4804182052612305,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "a_ms": 6.786277770996094,
+          "b_ms": 6.471672773361206,
+          "ratio": 1.0486126243789502,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.9736340001327335,
+              "steady_gpu_ms": 6.787622928619385,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.597396999495686,
+              "steady_gpu_ms": 6.46253776550293,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.639607000579417,
+              "steady_gpu_ms": 6.480807781219482,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.999244000326144,
+              "steady_gpu_ms": 6.784932613372803,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "a_ms": 6.788545608520508,
+          "b_ms": 6.483020544052124,
+          "ratio": 1.0471269622535269,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.621135999921535,
+              "steady_gpu_ms": 6.490433216094971,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.994264000240946,
+              "steady_gpu_ms": 6.788063049316406,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.024964000265754,
+              "steady_gpu_ms": 6.789028167724609,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.606706999264134,
+              "steady_gpu_ms": 6.475607872009277,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "a_ms": 6.787787914276123,
+          "b_ms": 6.475775957107544,
+          "ratio": 1.0481814008445007,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.97858500006987,
+              "steady_gpu_ms": 6.786342620849609,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.596496000383922,
+              "steady_gpu_ms": 6.4910078048706055,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.601496999792289,
+              "steady_gpu_ms": 6.460544109344482,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.009863999883237,
+              "steady_gpu_ms": 6.789233207702637,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "a_ms": 6.792613506317139,
+          "b_ms": 6.4760167598724365,
+          "ratio": 1.048887573671279,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.592737000573834,
+              "steady_gpu_ms": 6.485397815704346,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.990844000029028,
+              "steady_gpu_ms": 6.784093856811523,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.017872999313113,
+              "steady_gpu_ms": 6.801133155822754,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.612947000576241,
+              "steady_gpu_ms": 6.466635704040527,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 6,
+          "a_ms": 6.79171895980835,
+          "b_ms": 6.468600511550903,
+          "ratio": 1.0499518323446404,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.00254399998812,
+              "steady_gpu_ms": 6.789028167724609,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.5982169999188045,
+              "steady_gpu_ms": 6.453193187713623,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.622797000090941,
+              "steady_gpu_ms": 6.484007835388184,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.966373999603093,
+              "steady_gpu_ms": 6.79440975189209,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 7,
+          "a_ms": 6.797857284545898,
+          "b_ms": 6.479146480560303,
+          "ratio": 1.049190245187671,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.599586000447744,
+              "steady_gpu_ms": 6.47007417678833,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.9883040005152,
+              "steady_gpu_ms": 6.797849178314209,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.990793999648304,
+              "steady_gpu_ms": 6.797865390777588,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.607987000279536,
+              "steady_gpu_ms": 6.488218784332275,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 8,
+          "a_ms": 6.795747756958008,
+          "b_ms": 6.490027904510498,
+          "ratio": 1.0471060921379147,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.0023840007706895,
+              "steady_gpu_ms": 6.792661666870117,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.586056999367429,
+              "steady_gpu_ms": 6.469997882843018,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.602206999559712,
+              "steady_gpu_ms": 6.5100579261779785,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.9656739997299155,
+              "steady_gpu_ms": 6.798833847045898,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 9,
+          "a_ms": 6.803551435470581,
+          "b_ms": 6.479382276535034,
+          "ratio": 1.0500308741019218,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.601485999453871,
+              "steady_gpu_ms": 6.480501651763916,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.007813999734935,
+              "steady_gpu_ms": 6.79203987121582,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.9644139994125,
+              "steady_gpu_ms": 6.815062999725342,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.602447000659595,
+              "steady_gpu_ms": 6.478262901306152,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 10,
+          "a_ms": 6.798813104629517,
+          "b_ms": 6.486738204956055,
+          "ratio": 1.0481096800600074,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.988074000219058,
+              "steady_gpu_ms": 6.802252292633057,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.600516000617063,
+              "steady_gpu_ms": 6.473537445068359,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.600906000130635,
+              "steady_gpu_ms": 6.49993896484375,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.006154000009701,
+              "steady_gpu_ms": 6.795373916625977,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 11,
+          "a_ms": 6.805067539215088,
+          "b_ms": 6.483112812042236,
+          "ratio": 1.0496605159445673,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.583645999853616,
+              "steady_gpu_ms": 6.470852851867676,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.997143999797117,
+              "steady_gpu_ms": 6.792877674102783,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.973333999667375,
+              "steady_gpu_ms": 6.817257404327393,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.617926000217267,
+              "steady_gpu_ms": 6.495372772216797,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 12,
+          "a_ms": 6.808313369750977,
+          "b_ms": 6.475558519363403,
+          "ratio": 1.0513862780164152,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.923683999957575,
+              "steady_gpu_ms": 6.800817966461182,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.608466999750817,
+              "steady_gpu_ms": 6.490972995758057,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.603627000004053,
+              "steady_gpu_ms": 6.46014404296875,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.995893999373948,
+              "steady_gpu_ms": 6.8158087730407715,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 13,
+          "a_ms": 6.802840232849121,
+          "b_ms": 6.480555534362793,
+          "ratio": 1.049731029504713,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.586316999346309,
+              "steady_gpu_ms": 6.463932991027832,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.958105000194337,
+              "steady_gpu_ms": 6.8036322593688965,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.992593999711971,
+              "steady_gpu_ms": 6.802048206329346,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.5827669995996985,
+              "steady_gpu_ms": 6.497178077697754,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 14,
+          "a_ms": 6.803603649139404,
+          "b_ms": 6.492367506027222,
+          "ratio": 1.0479387746955553,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.974593999984791,
+              "steady_gpu_ms": 6.807672500610352,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.62051600011182,
+              "steady_gpu_ms": 6.473007678985596,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.595926999580115,
+              "steady_gpu_ms": 6.511727333068848,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.971153999984381,
+              "steady_gpu_ms": 6.799534797668457,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 15,
+          "a_ms": 6.817620038986206,
+          "b_ms": 6.464884996414185,
+          "ratio": 1.054561688687064,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.5759669996623415,
+              "steady_gpu_ms": 6.468007564544678,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.998363999628054,
+              "steady_gpu_ms": 6.8069024085998535,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.020774000011443,
+              "steady_gpu_ms": 6.828337669372559,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.598125999516924,
+              "steady_gpu_ms": 6.461762428283691,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 16,
+          "a_ms": 6.806231737136841,
+          "b_ms": 6.481579542160034,
+          "ratio": 1.0500884379903195,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.991344000198296,
+              "steady_gpu_ms": 6.810652256011963,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.608196000343014,
+              "steady_gpu_ms": 6.462647438049316,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.606986999941,
+              "steady_gpu_ms": 6.500511646270752,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.003024000368896,
+              "steady_gpu_ms": 6.801811218261719,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 17,
+          "a_ms": 6.817116022109985,
+          "b_ms": 6.477301359176636,
+          "ratio": 1.0524623827254727,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.604047000109858,
+              "steady_gpu_ms": 6.477972507476807,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.953234000320663,
+              "steady_gpu_ms": 6.806800842285156,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.036733999484568,
+              "steady_gpu_ms": 6.8274312019348145,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.603175999771338,
+              "steady_gpu_ms": 6.476630210876465,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 18,
+          "a_ms": 6.8083155155181885,
+          "b_ms": 6.498692512512207,
+          "ratio": 1.0476438918151383,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.060152999656566,
+              "steady_gpu_ms": 6.804958820343018,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.623256000239053,
+              "steady_gpu_ms": 6.498091220855713,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.604397000046447,
+              "steady_gpu_ms": 6.499293804168701,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.00629399943864,
+              "steady_gpu_ms": 6.811672210693359,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 19,
+          "a_ms": 6.820098638534546,
+          "b_ms": 6.50548243522644,
+          "ratio": 1.0483617020629392,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.610745999751089,
+              "steady_gpu_ms": 6.504634857177734,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.99774399981834,
+              "steady_gpu_ms": 6.812964916229248,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.972824000513356,
+              "steady_gpu_ms": 6.827232360839844,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.606957000258262,
+              "steady_gpu_ms": 6.5063300132751465,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 20,
+          "a_ms": 6.810687065124512,
+          "b_ms": 6.504599332809448,
+          "ratio": 1.0470571232222015,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.0281039998008055,
+              "steady_gpu_ms": 6.813667297363281,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.613446999836015,
+              "steady_gpu_ms": 6.5009613037109375,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.59464599993953,
+              "steady_gpu_ms": 6.508237361907959,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.023864000075264,
+              "steady_gpu_ms": 6.807706832885742,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 21,
+          "a_ms": 6.823387145996094,
+          "b_ms": 6.520750045776367,
+          "ratio": 1.0464113941027,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.59540700053185,
+              "steady_gpu_ms": 6.521477699279785,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.991393999669526,
+              "steady_gpu_ms": 6.81516695022583,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.997353999395273,
+              "steady_gpu_ms": 6.831607341766357,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.601336999665364,
+              "steady_gpu_ms": 6.520022392272949,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 22,
+          "a_ms": 6.819694995880127,
+          "b_ms": 6.490370035171509,
+          "ratio": 1.0507405523759041,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.982275000154914,
+              "steady_gpu_ms": 6.822937488555908,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.616016999942076,
+              "steady_gpu_ms": 6.5100274085998535,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.554737000442401,
+              "steady_gpu_ms": 6.470712661743164,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.996453999818186,
+              "steady_gpu_ms": 6.816452503204346,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 23,
+          "a_ms": 6.82353138923645,
+          "b_ms": 6.491712331771851,
+          "ratio": 1.0511142577653365,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.589526000425394,
+              "steady_gpu_ms": 6.466037273406982,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 6.999564000579994,
+              "steady_gpu_ms": 6.81790018081665,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.002684000326553,
+              "steady_gpu_ms": 6.82916259765625,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.617126000492135,
+              "steady_gpu_ms": 6.517387390136719,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "length": 3493,
+      "layout": "bshd_view",
+      "input": {
+        "shape": [
+          1,
+          24,
+          3493,
+          128
+        ],
+        "stride": [
+          10730496,
+          128,
+          3072,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "bitwise_equal": true,
+      "a_hnd_median_ms": 7.211204648017883,
+      "b_strided_median_ms": 6.603884816169739,
+      "paired_ratio_median": 1.0920689082240664,
+      "strided_wins": 24,
+      "blocks": [
+        {
+          "block": 0,
+          "a_ms": 7.204387664794922,
+          "b_ms": 6.597269058227539,
+          "ratio": 1.0920257459880671,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.238151999445108,
+              "steady_gpu_ms": 7.195851802825928,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.813074999627133,
+              "steady_gpu_ms": 6.593855857849121,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.84120499954588,
+              "steady_gpu_ms": 6.600682258605957,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.31792199985648,
+              "steady_gpu_ms": 7.212923526763916,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "a_ms": 7.201582908630371,
+          "b_ms": 6.594179391860962,
+          "ratio": 1.0921120704600655,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.815255000219622,
+              "steady_gpu_ms": 6.590086936950684,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.318112000575638,
+              "steady_gpu_ms": 7.201083660125732,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.327362000069115,
+              "steady_gpu_ms": 7.20208215713501,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.834284999968077,
+              "steady_gpu_ms": 6.59827184677124,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "a_ms": 7.205856561660767,
+          "b_ms": 6.600359678268433,
+          "ratio": 1.09173695266728,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.32402199992066,
+              "steady_gpu_ms": 7.212821960449219,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.826654999713355,
+              "steady_gpu_ms": 6.592832088470459,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.841135000286158,
+              "steady_gpu_ms": 6.607887268066406,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3396220004724455,
+              "steady_gpu_ms": 7.1988911628723145,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "a_ms": 7.21032190322876,
+          "b_ms": 6.590567350387573,
+          "ratio": 1.0940366010833256,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.805355000324198,
+              "steady_gpu_ms": 6.586397171020508,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.320841000364453,
+              "steady_gpu_ms": 7.211691856384277,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.298221999917587,
+              "steady_gpu_ms": 7.208951950073242,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.779355999242398,
+              "steady_gpu_ms": 6.594737529754639,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "a_ms": 7.201809406280518,
+          "b_ms": 6.604166030883789,
+          "ratio": 1.0904949046710672,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.324211999730323,
+              "steady_gpu_ms": 7.205846786499023,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.817476000833267,
+              "steady_gpu_ms": 6.604050159454346,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.854334999843559,
+              "steady_gpu_ms": 6.604281902313232,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.314691999454226,
+              "steady_gpu_ms": 7.197772026062012,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "a_ms": 7.207140684127808,
+          "b_ms": 6.6039159297943115,
+          "ratio": 1.0913434938824675,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.796184999984689,
+              "steady_gpu_ms": 6.60821008682251,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3241909994976595,
+              "steady_gpu_ms": 7.2060394287109375,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.323002000703127,
+              "steady_gpu_ms": 7.208241939544678,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.834255000285339,
+              "steady_gpu_ms": 6.599621772766113,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 6,
+          "a_ms": 7.204482316970825,
+          "b_ms": 6.603212833404541,
+          "ratio": 1.09105711094523,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3420620001343195,
+              "steady_gpu_ms": 7.199197769165039,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.822284999543626,
+              "steady_gpu_ms": 6.610823631286621,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.841804999567103,
+              "steady_gpu_ms": 6.595602035522461,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.328182000492234,
+              "steady_gpu_ms": 7.209766864776611,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 7,
+          "a_ms": 7.202166318893433,
+          "b_ms": 6.596619367599487,
+          "ratio": 1.0917965578350937,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.820694999987609,
+              "steady_gpu_ms": 6.6090569496154785,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3100920008073444,
+              "steady_gpu_ms": 7.20059061050415,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.332011000471539,
+              "steady_gpu_ms": 7.203742027282715,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.8543450006472995,
+              "steady_gpu_ms": 6.584181785583496,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 8,
+          "a_ms": 7.2060582637786865,
+          "b_ms": 6.592102766036987,
+          "ratio": 1.0931350010052703,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.299861999854329,
+              "steady_gpu_ms": 7.207550525665283,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.850974000371934,
+              "steady_gpu_ms": 6.590362071990967,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.8543639999916195,
+              "steady_gpu_ms": 6.593843460083008,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.329221999498259,
+              "steady_gpu_ms": 7.20456600189209,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 9,
+          "a_ms": 7.210811376571655,
+          "b_ms": 6.601288795471191,
+          "ratio": 1.0923338760029142,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.813465999584878,
+              "steady_gpu_ms": 6.587630748748779,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.360341999628872,
+              "steady_gpu_ms": 7.20808219909668,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.346542000050249,
+              "steady_gpu_ms": 7.213540554046631,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.821015000241459,
+              "steady_gpu_ms": 6.6149468421936035,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 10,
+          "a_ms": 7.213346719741821,
+          "b_ms": 6.595778226852417,
+          "ratio": 1.09363087594049,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3607610002,
+              "steady_gpu_ms": 7.204897880554199,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.806944999880216,
+              "steady_gpu_ms": 6.60029935836792,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.852175000858551,
+              "steady_gpu_ms": 6.591257095336914,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.335281999985455,
+              "steady_gpu_ms": 7.221795558929443,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 11,
+          "a_ms": 7.20879054069519,
+          "b_ms": 6.606829404830933,
+          "ratio": 1.0911119538555214,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.819375000304717,
+              "steady_gpu_ms": 6.605116844177246,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.327781000640243,
+              "steady_gpu_ms": 7.216207027435303,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.333401999858324,
+              "steady_gpu_ms": 7.201374053955078,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.822585000008985,
+              "steady_gpu_ms": 6.608541965484619,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 12,
+          "a_ms": 7.216954469680786,
+          "b_ms": 6.6018993854522705,
+          "ratio": 1.093163353198601,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.29977199989662,
+              "steady_gpu_ms": 7.208436965942383,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.80785599979572,
+              "steady_gpu_ms": 6.606106758117676,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.852284999695257,
+              "steady_gpu_ms": 6.597692012786865,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3305419991811505,
+              "steady_gpu_ms": 7.2254719734191895,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 13,
+          "a_ms": 7.205947399139404,
+          "b_ms": 6.6136839389801025,
+          "ratio": 1.0895512192030505,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.809245000113151,
+              "steady_gpu_ms": 6.608576774597168,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.338421999520506,
+              "steady_gpu_ms": 7.207845687866211,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.332642000619671,
+              "steady_gpu_ms": 7.204049110412598,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.8608740002673585,
+              "steady_gpu_ms": 6.618791103363037,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 14,
+          "a_ms": 7.211597919464111,
+          "b_ms": 6.600356817245483,
+          "ratio": 1.092607281567198,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.320491999962542,
+              "steady_gpu_ms": 7.201642036437988,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.757574999937788,
+              "steady_gpu_ms": 6.59926176071167,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.835485999545199,
+              "steady_gpu_ms": 6.601451873779297,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.341391000409203,
+              "steady_gpu_ms": 7.221553802490234,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 15,
+          "a_ms": 7.212161064147949,
+          "b_ms": 6.608230829238892,
+          "ratio": 1.0913906082452351,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.81470499966963,
+              "steady_gpu_ms": 6.602571964263916,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.318722000491107,
+              "steady_gpu_ms": 7.21130895614624,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3498419997122255,
+              "steady_gpu_ms": 7.213013172149658,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.821955000305024,
+              "steady_gpu_ms": 6.613889694213867,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 16,
+          "a_ms": 7.2182464599609375,
+          "b_ms": 6.612449884414673,
+          "ratio": 1.0916145431928501,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.329912000386685,
+              "steady_gpu_ms": 7.215178966522217,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.822405000093568,
+              "steady_gpu_ms": 6.61827278137207,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.86678399961238,
+              "steady_gpu_ms": 6.606626987457275,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.347791000029247,
+              "steady_gpu_ms": 7.221313953399658,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 17,
+          "a_ms": 7.217090368270874,
+          "b_ms": 6.610583782196045,
+          "ratio": 1.0917478101870977,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.544887000018207,
+              "steady_gpu_ms": 6.60064697265625,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.310442000743933,
+              "steady_gpu_ms": 7.221542835235596,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.321391999539628,
+              "steady_gpu_ms": 7.212637901306152,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.850414999462373,
+              "steady_gpu_ms": 6.62052059173584,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 18,
+          "a_ms": 7.220088243484497,
+          "b_ms": 6.603853702545166,
+          "ratio": 1.0933143840999735,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.336462000239408,
+              "steady_gpu_ms": 7.214846611022949,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.819254999754776,
+              "steady_gpu_ms": 6.611790657043457,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.873545000416925,
+              "steady_gpu_ms": 6.595916748046875,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.3290219997943495,
+              "steady_gpu_ms": 7.225329875946045,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 19,
+          "a_ms": 7.225458145141602,
+          "b_ms": 6.612461090087891,
+          "ratio": 1.0927033137438942,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.828984999629029,
+              "steady_gpu_ms": 6.609346866607666,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.328450999921188,
+              "steady_gpu_ms": 7.2298712730407715,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.327662000534474,
+              "steady_gpu_ms": 7.221045017242432,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.81361500028288,
+              "steady_gpu_ms": 6.615575313568115,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 20,
+          "a_ms": 7.221516132354736,
+          "b_ms": 6.608640193939209,
+          "ratio": 1.092738584705761,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.335872000112431,
+              "steady_gpu_ms": 7.2200608253479,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.814995000240742,
+              "steady_gpu_ms": 6.604628562927246,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.844044999525067,
+              "steady_gpu_ms": 6.612651824951172,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.350481999310432,
+              "steady_gpu_ms": 7.222971439361572,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 21,
+          "a_ms": 7.221609592437744,
+          "b_ms": 6.612267017364502,
+          "ratio": 1.0921533527719078,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.852604999949108,
+              "steady_gpu_ms": 6.60535192489624,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.340612000007241,
+              "steady_gpu_ms": 7.224487781524658,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.326032000491978,
+              "steady_gpu_ms": 7.21873140335083,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.814815000325325,
+              "steady_gpu_ms": 6.619182109832764,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        },
+        {
+          "block": 22,
+          "a_ms": 7.2259416580200195,
+          "b_ms": 6.6076014041900635,
+          "ratio": 1.0935801383899837,
+          "slots": [
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.335401000091224,
+              "steady_gpu_ms": 7.221642017364502,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.808975000240025,
+              "steady_gpu_ms": 6.6132659912109375,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.852784999864525,
+              "steady_gpu_ms": 6.6019368171691895,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.338030999562761,
+              "steady_gpu_ms": 7.230241298675537,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            }
+          ]
+        },
+        {
+          "block": 23,
+          "a_ms": 7.226028919219971,
+          "b_ms": 6.62161922454834,
+          "ratio": 1.0912782318305019,
+          "slots": [
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.860194000182673,
+              "steady_gpu_ms": 6.620787143707275,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.315711999581254,
+              "steady_gpu_ms": 7.2275214195251465,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "hnd",
+              "cold_wall_ms": 7.380222000392678,
+              "steady_gpu_ms": 7.224536418914795,
+              "peak_alloc_mib": 307.0244140625,
+              "scratch_mib": 20.48858642578125
+            },
+            {
+              "mode": "strided",
+              "cold_wall_ms": 6.829924999692594,
+              "steady_gpu_ms": 6.622451305389404,
+              "peak_alloc_mib": 266.0908203125,
+              "scratch_mib": 61.42218017578125
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

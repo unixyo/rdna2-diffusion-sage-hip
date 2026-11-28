@@ -27,7 +27,7 @@ def main():
     args = ap.parse_args()
     so, manifest_path = extension_paths()
     so.parent.mkdir(parents=True, exist_ok=True)
-    logs = ROOT / "results" / "v3_build"
+    logs = Path(os.environ.get("RDNA2_BUILD_LOG_DIR", str(ROOT / "results" / "v4_build")))
     logs.mkdir(parents=True, exist_ok=True)
     prefix = logs / ("cpp_" + abi_key())
     source = SRC / "rdna2_hip_cpp.cpp"
@@ -47,7 +47,7 @@ def main():
     for directory in [sysconfig.get_path("include"), *includes]:
         cmd.extend(["-isystem", directory])
     cmd.extend(["-c", str(source), "-o", str(obj)])
-    source_files = [source, SRC / "rdna2_idol_cpp.inc"]
+    source_files = [source, SRC / "rdna2_idol_cpp.inc", SRC / "rdna2_sage2_cpp.inc"]
     inputs = {"source_sha256": sha256_file(source),
               "source_files_sha256": {path.name: sha256_file(path) for path in source_files},
               "compile_command": cmd,
@@ -75,11 +75,11 @@ def main():
         print(json.dumps({"stage": "object-only", "object": str(obj),
                           "stderr_bytes": len(compile_stderr), "wall_s": time.perf_counter()-started}))
         return
-    libraries = ["librdna2_diffusion.so", "librdna2_attention_v3.so", "librdna2_idol_attention_v3.so"]
+    libraries = ["librdna2_diffusion.so", "librdna2_attention_v3.so", "librdna2_idol_attention_v3.so", "librdna2_attention_v4.so"]
     hashes = {name: sha256_file(SRC / name) for name in libraries}
     tmp_so = so.parent / ("link-" + so.name)
     link = [cxx, "-shared", str(obj), "-L"+str(SRC), "-lrdna2_diffusion",
-            "-lrdna2_attention_v3", "-lrdna2_idol_attention_v3"]
+            "-lrdna2_attention_v3", "-lrdna2_idol_attention_v3", "-lrdna2_attention_v4"]
     link.extend("-L"+str(directory) for directory in torch_libs)
     link.extend(["-ltorch", "-ltorch_python", "-lc10", "-lc10_hip", "-Wl,-rpath,$ORIGIN/../.."])
     link.extend("-Wl,-rpath,"+str(directory) for directory in torch_libs)

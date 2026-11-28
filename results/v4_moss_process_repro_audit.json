@@ -1,0 +1,901 @@
+{
+  "schema_version": 1,
+  "scope": "CPU-only read-only audit of existing results and source; no new GPU execution, no source/run mutation. This audit file is the only write.",
+  "conclusion": {
+    "current_cross_process_variation_confirmed": true,
+    "variation_preceded_bshd_patch": true,
+    "established_historical_first_difference": "Existing v3 two-process warm/base/base fingerprints first differ in positive and negative conditioning at the KSampler input; masks, seed42, original latent, prepared noise, actual solver initial x and sigmas match.",
+    "current_internal_cause": "Unresolved. The three current processes did not enable conditioning/noise boundary fingerprints. Historical localization does not prove the same internal cause in the current runs.",
+    "excluded_as_unsupported_claims": [
+      "Do not attribute the existing baseline change to the BSHD patch or v4 dispatch.",
+      "Do not claim an RNG seed, random ConvRot sign, quantized model packing, uninitialized A_log/dt_bias, backend order, or MIOpen solver as the established cause.",
+      "Identical workflow seed does not establish byte-identical conditioning across fresh processes."
+    ],
+    "valid_quality_scope": "Compare full latent/image tensor shape, dtype and bytes against the matching P2 reference within the same process. Cross-process P2 images are not an exact or approximate-quality reference for a candidate."
+  },
+  "current_processes": [
+    {
+      "name": "original_final512",
+      "runs_file": "~/rdna2-diffusion-sage-hip/results/v4_final_moss512/runs.json",
+      "runs_sha256": "186bd6daa78f18ad42ec91512b92275b861a158866887857ad0c3a45209fc32b",
+      "reference_idx": 1,
+      "reference_mode": "hip_full_sage_v3_situ",
+      "latent": {
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "sha256": "5a9f03929cb4e9d26a8a4d1da84b95754e4bf2723cb2dbe923a57f725c01b26b"
+      },
+      "image": {
+        "shape": [
+          1,
+          512,
+          512,
+          3
+        ],
+        "dtype": "torch.float32",
+        "sha256": "52093e48fbd2d1b94386161aeff7698e0b11a10ee694d472128ba340d3be1b6d"
+      },
+      "exact_modes_and_indices": [
+        {
+          "idx": 1,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 2,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 11,
+          "mode": "hip_full_sage_v3_situ"
+        }
+      ],
+      "within_process_full_tensor_metadata_identical": true,
+      "conditioning_noise_boundary_fingerprints_recorded": false,
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "wrapper": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_runs/final_moss512/run.json",
+        "sha256": "fe0baa698914a709eb27190b7b8bb23dc967461aeaf3b581eeccf42f9efe0df3"
+      },
+      "runtime_environment": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss512/runtime.json",
+        "sha256": "28a9931cde911e2459274ec8d1b46496524d745d77cc8b2b642b267156d68044"
+      },
+      "frozen_manifest": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+        "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+        "check_before": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+          "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+          "passed": true,
+          "errors": [],
+          "missing": [],
+          "unexpected": [],
+          "changed": {},
+          "git_changed": {},
+          "expected_file_count": 62,
+          "actual_file_count": 62
+        },
+        "check_after": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+          "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+          "passed": true,
+          "errors": [],
+          "missing": [],
+          "unexpected": [],
+          "changed": {},
+          "git_changed": {},
+          "expected_file_count": 62,
+          "actual_file_count": 62
+        }
+      },
+      "native_libraries_before": {
+        "src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "src/librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "src/librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+        "src/librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "src/librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "src/librdna2_sage_flash_d64_v2.so": "6d2a497c859e7b9ee718e53a3ffb5d60540a3b57f0f0c102cbdda93484a04f9b"
+      },
+      "native_unchanged_after": true,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720
+    },
+    {
+      "name": "original_freeze_diagnostic512",
+      "runs_file": "~/rdna2-diffusion-sage-hip/results/v4_final_moss512_remainder/runs.json",
+      "runs_sha256": "89ce2f0625cb34cc799ae0fb59069d554d6784d51c038d4021e0c4507b9e62bd",
+      "reference_idx": 2,
+      "reference_mode": "hip_full_sage_v3_situ",
+      "latent": {
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "sha256": "45b8ac8941ab604a3fa0ffdfbb1b95c9815e69e018f405f2c944ca9d165431bf"
+      },
+      "image": {
+        "shape": [
+          1,
+          512,
+          512,
+          3
+        ],
+        "dtype": "torch.float32",
+        "sha256": "967de65b31cf8b2a2dc3f04cf6088547914eb76446885efaee3696630b721896"
+      },
+      "exact_modes_and_indices": [
+        {
+          "idx": 1,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 2,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 3,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        }
+      ],
+      "within_process_full_tensor_metadata_identical": true,
+      "conditioning_noise_boundary_fingerprints_recorded": false,
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "wrapper": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_runs/final_moss512_remainder/run.json",
+        "sha256": "4491efc3719eb84bf91c606817d9f626f728b4a9d0774b05515af8ae02d51493"
+      },
+      "runtime_environment": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss512_remainder/runtime.json",
+        "sha256": "b6355469c2ef2dfc795f60b859da9b74945a5ee2b80c05c2c10056bffec055df"
+      },
+      "frozen_manifest": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+        "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+        "check_before": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+          "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+          "passed": true,
+          "errors": [],
+          "missing": [],
+          "unexpected": [],
+          "changed": {},
+          "git_changed": {},
+          "expected_file_count": 62,
+          "actual_file_count": 62
+        },
+        "check_after": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/frozen_manifest.json",
+          "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+          "passed": true,
+          "errors": [],
+          "missing": [],
+          "unexpected": [],
+          "changed": {},
+          "git_changed": {},
+          "expected_file_count": 62,
+          "actual_file_count": 62
+        }
+      },
+      "native_libraries_before": {
+        "src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "src/librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "src/librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+        "src/librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "src/librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "src/librdna2_sage_flash_d64_v2.so": "6d2a497c859e7b9ee718e53a3ffb5d60540a3b57f0f0c102cbdda93484a04f9b"
+      },
+      "native_unchanged_after": true,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720
+    },
+    {
+      "name": "bshd_trial512",
+      "runs_file": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd512/runs.json",
+      "runs_sha256": "045c3f94240936cce4758149b0ef0b558e052e1df655d3bdf80b7eb9989ae8b0",
+      "reference_idx": 1,
+      "reference_mode": "hip_full_sage_v3_situ",
+      "latent": {
+        "shape": [
+          1,
+          128,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7de5b43d0dcb44a7a07612277d45c7f1d8bf3a61045a9773107b6b82e5cdee8a"
+      },
+      "image": {
+        "shape": [
+          1,
+          512,
+          512,
+          3
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7a8619ad48e2bd1c0405b80562ff4af051d05c4b81c39168e4fde0888bb14dbe"
+      },
+      "exact_modes_and_indices": [
+        {
+          "idx": 1,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 2,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 3,
+          "mode": "hip_full_sage_v4_bshd_situ"
+        },
+        {
+          "idx": 4,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 5,
+          "mode": "hip_full_sage_v4_bshd_situ"
+        },
+        {
+          "idx": 6,
+          "mode": "hip_full_sage_v4_bshd_situ"
+        },
+        {
+          "idx": 7,
+          "mode": "hip_full_sage_v3_situ"
+        },
+        {
+          "idx": 8,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        },
+        {
+          "idx": 9,
+          "mode": "hip_full_sage_v4_bshd_situ"
+        },
+        {
+          "idx": 10,
+          "mode": "hip_full_sage_v4_bshd_situ"
+        },
+        {
+          "idx": 11,
+          "mode": "hip_full_sage_v3_hnd_situ"
+        }
+      ],
+      "within_process_full_tensor_metadata_identical": true,
+      "conditioning_noise_boundary_fingerprints_recorded": false,
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "wrapper": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_runs/trial_moss_layout512/run.json",
+        "sha256": "d2b91655b03449a8de9e3a0de647a28f4de3b3a45c5f98e29ed25bfcc863948e"
+      },
+      "runtime_environment": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd512/runtime.json",
+        "sha256": "d58057ee49e3cbdf0e361971f53ebb196eedfdb9140779e006f5ab4a32e6f5dd"
+      },
+      "frozen_manifest": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd_freeze/frozen_manifest.json",
+        "sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57",
+        "check_before": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd_freeze/frozen_manifest.json",
+          "sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57",
+          "passed": true,
+          "errors": [],
+          "missing": [],
+          "unexpected": [],
+          "changed": {},
+          "git_changed": {},
+          "expected_file_count": 63,
+          "actual_file_count": 63
+        },
+        "check_after": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd_freeze/frozen_manifest.json",
+          "sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57",
+          "passed": true,
+          "errors": [],
+          "missing": [],
+          "unexpected": [],
+          "changed": {},
+          "git_changed": {},
+          "expected_file_count": 63,
+          "actual_file_count": 63
+        }
+      },
+      "native_libraries_before": {
+        "src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "src/librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "src/librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+        "src/librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "src/librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "src/librdna2_sage_flash_d64_v2.so": "6d2a497c859e7b9ee718e53a3ffb5d60540a3b57f0f0c102cbdda93484a04f9b"
+      },
+      "native_unchanged_after": true,
+      "vram_before_bytes": 17182720,
+      "vram_after_bytes": 17182720
+    }
+  ],
+  "current_protocol_comparison": {
+    "requests": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss512/request_1_hip_full_sage_v3_situ.json",
+        "sha256": "287f9ed318a78ca5fa1a3699d281cb17ace46d9eb9489f1e7db106eec9d8d472"
+      },
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss512_remainder/request_2_hip_full_sage_v3_situ.json",
+        "sha256": "fb6549099fd985f2898c84930708681beb569f1c4bdcfc25666583df888666eb"
+      },
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd512/request_1_hip_full_sage_v3_situ.json",
+        "sha256": "287f9ed318a78ca5fa1a3699d281cb17ace46d9eb9489f1e7db106eec9d8d472"
+      }
+    ],
+    "original_vs_diagnostic_diffs": [
+      {
+        "path": "/11/inputs/filename_prefix",
+        "a": "moss_ab_1_hip_full_sage_v3_situ",
+        "b": "moss_ab_2_hip_full_sage_v3_situ"
+      }
+    ],
+    "original_vs_bshd_diffs": [],
+    "effective_sampler_request": {
+      "model": [
+        "2",
+        0
+      ],
+      "seed": 42,
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "latent_image": [
+        "7",
+        0
+      ],
+      "denoise": 1
+    },
+    "input_models": [
+      {
+        "node": "1",
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "moss_image_sft_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      {
+        "node": "2",
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "moss_image_sft_4step_v2.0.safetensors",
+          "strength_model": 1
+        }
+      },
+      {
+        "node": "4",
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+          "type": "moss_image"
+        }
+      },
+      {
+        "node": "10",
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "flux2-vae_small.safetensors"
+        }
+      }
+    ],
+    "all_recorded_runtime_abis_equal": true,
+    "all_native_library_maps_equal": true,
+    "mutable_environment_difference": "Only output-owned cache/temp directory prefixes differ in the three recorded runtime.json files. Offline flags and MIOpen exclusions match.",
+    "process_order_and_warmup": "Original and BSHD trial run four prespecified warmups; diagnostic runs three and uses profiling instrumentation. The existing variation already occurs under the original 62-file source freeze before any BSHD change."
+  },
+  "historical_direct_evidence": {
+    "report": {
+      "path": "~/rdna2-diffusion-sage-hip/results/V3_MOSS_REPRODUCIBILITY.md",
+      "sha256": "a87f3b78b73ee8ac9efdd017547d6c8eaa9c890c856f14c663ce2b9463287f08"
+    },
+    "sources": [
+      {
+        "process": "a",
+        "sources": [
+          {
+            "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/fingerprint_0_warm.json",
+            "sha256": "5547d8a92ae8a12c31c15bbf47cd6180e478b9b18d4e988578b041c9697a05cf"
+          },
+          {
+            "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/fingerprint_1_base.json",
+            "sha256": "458b84b7c8e0c205eb1a866f5432b95888d08e80042fec2ce23bef42e5db535f"
+          },
+          {
+            "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_a/fingerprint_2_base.json",
+            "sha256": "b3f639bebf9f7287a8802ca181920e4b1c6700076ac13b42e41e92bfe5317145"
+          }
+        ],
+        "within_process_all_13_boundaries_identical": true
+      },
+      {
+        "process": "b",
+        "sources": [
+          {
+            "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_b/fingerprint_0_warm.json",
+            "sha256": "c1b31ef88550e2f14873ee98ee117c041b97116c8260ac92cd97a394fbbce5d8"
+          },
+          {
+            "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_b/fingerprint_1_base.json",
+            "sha256": "fd961c59c324b6e9cd650d92fe9790f93ba80b8bc842420d3fa503f25090cc18"
+          },
+          {
+            "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_fingerprint_process_b/fingerprint_2_base.json",
+            "sha256": "1395519ad51a6a9292d953cef9307f6a3dec25e187ff53a37730de524d3d6cf2"
+          }
+        ],
+        "within_process_all_13_boundaries_identical": true
+      }
+    ],
+    "comparison": [
+      {
+        "label": "ksampler.positive",
+        "cross_process_equal": false,
+        "process_a": [
+          [
+            {
+              "shape": [
+                1,
+                37,
+                4096
+              ],
+              "dtype": "torch.float32",
+              "sha256": "42196a8d7e4a684c3932e86ea2c227f7336507f16bba6d2e527bbaa3d90c090d"
+            },
+            {
+              "attention_mask": {
+                "shape": [
+                  1,
+                  37
+                ],
+                "dtype": "torch.int64",
+                "sha256": "ec37504372901fc76c27a11cf01f4ea1f0b30ca7257611d71d54a1a85be99518"
+              },
+              "pooled_output": null
+            }
+          ]
+        ],
+        "process_b": [
+          [
+            {
+              "shape": [
+                1,
+                37,
+                4096
+              ],
+              "dtype": "torch.float32",
+              "sha256": "389e679a8c6b7cbe464c63fbe8fb128292d981bc95f1c80001b8df11f32bc139"
+            },
+            {
+              "attention_mask": {
+                "shape": [
+                  1,
+                  37
+                ],
+                "dtype": "torch.int64",
+                "sha256": "ec37504372901fc76c27a11cf01f4ea1f0b30ca7257611d71d54a1a85be99518"
+              },
+              "pooled_output": null
+            }
+          ]
+        ]
+      },
+      {
+        "label": "ksampler.negative",
+        "cross_process_equal": false,
+        "process_a": [
+          [
+            {
+              "shape": [
+                1,
+                10,
+                4096
+              ],
+              "dtype": "torch.float32",
+              "sha256": "3b2017dff047c35e42cb62209919b122e35088d8abf77c18ff0b87e6542ca030"
+            },
+            {
+              "attention_mask": {
+                "shape": [
+                  1,
+                  10
+                ],
+                "dtype": "torch.int64",
+                "sha256": "2a852b73e5f58e0a800b0beba12978687e46397cfa4f71e3d90a6f8cb13d99a0"
+              },
+              "pooled_output": null
+            }
+          ]
+        ],
+        "process_b": [
+          [
+            {
+              "shape": [
+                1,
+                10,
+                4096
+              ],
+              "dtype": "torch.float32",
+              "sha256": "7bf8beec8b92420e2223cf98966ed4dc410482f9c05e351cb2f3fa580529d3c2"
+            },
+            {
+              "attention_mask": {
+                "shape": [
+                  1,
+                  10
+                ],
+                "dtype": "torch.int64",
+                "sha256": "2a852b73e5f58e0a800b0beba12978687e46397cfa4f71e3d90a6f8cb13d99a0"
+              },
+              "pooled_output": null
+            }
+          ]
+        ]
+      },
+      {
+        "label": "ksampler.latent_image",
+        "cross_process_equal": true,
+        "process_a": {
+          "samples": {
+            "shape": [
+              1,
+              128,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+          }
+        },
+        "process_b": {
+          "samples": {
+            "shape": [
+              1,
+              128,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+          }
+        }
+      },
+      {
+        "label": "ksampler.settings",
+        "cross_process_equal": true,
+        "process_a": {
+          "cfg": 1,
+          "denoise": 1,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "seed": 42,
+          "steps": 4
+        },
+        "process_b": {
+          "cfg": 1,
+          "denoise": 1,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "seed": 42,
+          "steps": 4
+        }
+      },
+      {
+        "label": "prepare_noise.latent_input",
+        "cross_process_equal": true,
+        "process_a": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+        },
+        "process_b": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+        }
+      },
+      {
+        "label": "prepare_noise.seed",
+        "cross_process_equal": true,
+        "process_a": 42,
+        "process_b": 42
+      },
+      {
+        "label": "prepare_noise.output",
+        "cross_process_equal": true,
+        "process_a": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "10543f477ae1e5573e72cf20ce66ae39569c7bbd4aa56fd443947c53d34378a9"
+        },
+        "process_b": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "10543f477ae1e5573e72cf20ce66ae39569c7bbd4aa56fd443947c53d34378a9"
+        }
+      },
+      {
+        "label": "sampler.initial_x_after_noise_scaling",
+        "cross_process_equal": true,
+        "process_a": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "10543f477ae1e5573e72cf20ce66ae39569c7bbd4aa56fd443947c53d34378a9"
+        },
+        "process_b": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "10543f477ae1e5573e72cf20ce66ae39569c7bbd4aa56fd443947c53d34378a9"
+        }
+      },
+      {
+        "label": "sampler.sigmas",
+        "cross_process_equal": true,
+        "process_a": {
+          "shape": [
+            5
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ea164fc5ce687cf448e1c8a7b8fe01d07e8886a2a9a20c1eb8c6818deff9f636"
+        },
+        "process_b": {
+          "shape": [
+            5
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ea164fc5ce687cf448e1c8a7b8fe01d07e8886a2a9a20c1eb8c6818deff9f636"
+        }
+      },
+      {
+        "label": "sampler.output_before_inverse_noise_scaling",
+        "cross_process_equal": false,
+        "process_a": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4"
+        },
+        "process_b": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1b0bbb95184e472a1f999293d682909f3b5e5ce73788abc0f116cc46ed4d4b79"
+        }
+      },
+      {
+        "label": "ksampler.output",
+        "cross_process_equal": false,
+        "process_a": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4"
+        },
+        "process_b": {
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1b0bbb95184e472a1f999293d682909f3b5e5ce73788abc0f116cc46ed4d4b79"
+        }
+      },
+      {
+        "label": "vae.input",
+        "cross_process_equal": false,
+        "process_a": {
+          "samples": {
+            "shape": [
+              1,
+              128,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "470074cbcb3fe40be942febd0a635505c3cc5291ae84fe0043e418ab64f70ed4"
+          }
+        },
+        "process_b": {
+          "samples": {
+            "shape": [
+              1,
+              128,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1b0bbb95184e472a1f999293d682909f3b5e5ce73788abc0f116cc46ed4d4b79"
+          }
+        }
+      },
+      {
+        "label": "vae.output",
+        "cross_process_equal": false,
+        "process_a": {
+          "shape": [
+            1,
+            512,
+            512,
+            3
+          ],
+          "dtype": "torch.float32",
+          "sha256": "92d121bfca58819af8f181714d0baf17e76591a8f200db4550fcab3f78b0081a"
+        },
+        "process_b": {
+          "shape": [
+            1,
+            512,
+            512,
+            3
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1dcc5f67777d984dfbf8a7f7185042a1960844624bd841a06a582630abc915f6"
+        }
+      }
+    ],
+    "limitation": "Boundary hashes were saved, not all conditioning tensor values/intermediate activations. The first differing internal text-encoder operation and conditioning error magnitude remain unknown."
+  },
+  "source_audit": {
+    "prepare_noise": {
+      "path": "~/DevSpace/moss-image-rdna2-lab01/runtime/ComfyUI/comfy/sample.py",
+      "sha256": "d274ed5b6abf83707b52b87d25d1716f072d5444954cf23ac0ed31a3b803ee1c"
+    },
+    "prepare_noise_behavior": "comfy/sample.py lines9–38 seeds torch.manual_seed(seed); CPU torch.randn uses the explicit generator before conversion to latent dtype.",
+    "moss_text_encoder": {
+      "path": "~/DevSpace/moss-image-rdna2-lab01/runtime/ComfyUI/comfy/text_encoders/moss_image.py",
+      "sha256": "5bf5dff2669aab8fccc4a4662a0cd394fd0d7a7ea91f6757291f83e1940d9deb"
+    },
+    "qwen35_text_encoder": {
+      "path": "~/DevSpace/moss-image-rdna2-lab01/runtime/ComfyUI/comfy/text_encoders/qwen35.py",
+      "sha256": "c3e679f6c8e9a21c866ec7ade4f5a1a35484d0fa2299044e494bca6e9dc21219"
+    },
+    "tokenization": "MOSSImageTokenizer strips conditioning text, applies a fixed template and delegates to Qwen35ImageTokenizer. MOSSImageTEModel uses Qwen35ClipModel, model_type qwen35_9b.",
+    "stochastic_rounding": {
+      "path": "~/DevSpace/moss-image-rdna2-lab01/runtime/ComfyUI/comfy/float.py",
+      "sha256": "3a6e6c6fb306b5827378f8b2a551984d89b2b9719c24cff39abc423fc1f37c01"
+    },
+    "stochastic_rounding_observation": "FP32/FP16/BF16 paths directly convert dtype; FP8 paths create a generator manually seeded from the supplied seed. This does not identify the current INT8-conditioning root cause.",
+    "deterministic_key_seed": {
+      "path": "~/DevSpace/moss-image-rdna2-lab01/runtime/ComfyUI/comfy/utils.py",
+      "sha256": "c2df3fbcf76865312d31dffede06de8594a363e2fdf852679312418e91b1d5d4"
+    },
+    "prior_bounded_audit_findings": [
+      "V3_MOSS_REPRODUCIBILITY.md records deterministic CRC32 string_to_seed for LoRA rounding, no unseeded sampling in used conditioning forward, and complete saved A_log/dt_bias entries.",
+      "Its prior weight-header and log/cache checks did not identify an internal root cause. This audit does not reclassify those negative findings as proof of a root cause."
+    ],
+    "stored_gated_delta_header": {
+      "path": "~/rdna2-diffusion-sage-hip/results/v3_moss_text_encoder_buffer_header.json",
+      "sha256": "f719ec39fe46e98ae18097a393787d5584cc34f9333d4188b41fbdcb31074c89"
+    },
+    "checkpoint_header_sha256": "e2a53fa385cb498aeed4860c090b3e0f343d06d8dd58a657417c68cc45ee181a",
+    "no_new_upstream_cause_experiments": true
+  }
+}

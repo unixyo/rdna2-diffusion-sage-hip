@@ -1,0 +1,12 @@
+{
+  "actual_file_count": 63,
+  "changed": {},
+  "errors": [],
+  "expected_file_count": 63,
+  "git_changed": {},
+  "missing": [],
+  "passed": true,
+  "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_short_freeze/frozen_manifest.json",
+  "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253",
+  "unexpected": []
+}

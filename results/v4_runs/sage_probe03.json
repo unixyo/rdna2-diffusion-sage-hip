@@ -1,0 +1,4418 @@
+{
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "guards_pass": true,
+  "bench_completed": true,
+  "pass": true,
+  "guard_rows": [
+    {
+      "guard": "unsigned_shift_identity",
+      "cases": 65280,
+      "pass": true
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        3,
+        31,
+        67
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.002441787626594305,
+        "nrmse": 0.012727289329037819,
+        "max_abs": 0.012741684913635254,
+        "psnr_peak_ref_db": 50.00164141076414,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0019281948916614056,
+        "nrmse": 0.010050298396824826,
+        "max_abs": 0.011696100234985352,
+        "psnr_peak_ref_db": 52.052780625226454,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0015179002657532692,
+        "nrmse": 0.007911870902007642,
+        "max_abs": 0.009765625,
+        "psnr_peak_ref_db": 54.15459987348602,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        2,
+        2,
+        65,
+        33
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.003137035295367241,
+        "nrmse": 0.012235941617012353,
+        "max_abs": 0.01809704303741455,
+        "psnr_peak_ref_db": 53.39854383291113,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0025667930021882057,
+        "nrmse": 0.010011723286668993,
+        "max_abs": 0.015165956690907478,
+        "psnr_peak_ref_db": 55.1411150017786,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0018338041845709085,
+        "nrmse": 0.007151430287328649,
+        "max_abs": 0.0107421875,
+        "psnr_peak_ref_db": 58.11797750221979,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        2,
+        129,
+        65
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.002620362676680088,
+        "nrmse": 0.014067439440462504,
+        "max_abs": 0.02085256576538086,
+        "psnr_peak_ref_db": 49.946572440950376,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002166104968637228,
+        "nrmse": 0.01162875304978606,
+        "max_abs": 0.01596975326538086,
+        "psnr_peak_ref_db": 51.600210567999426,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.001494143740274012,
+        "nrmse": 0.008016791244581066,
+        "max_abs": 0.01025390625,
+        "psnr_peak_ref_db": 54.81755146450796,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        2,
+        33,
+        129
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.004742155317217112,
+        "nrmse": 0.010718471435756901,
+        "max_abs": 0.03043973445892334,
+        "psnr_peak_ref_db": 55.21764601235748,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0037729893811047077,
+        "nrmse": 0.008527911087593213,
+        "max_abs": 0.027921676635742188,
+        "psnr_peak_ref_db": 57.20344983600819,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.002918422920629382,
+        "nrmse": 0.006597651835697852,
+        "max_abs": 0.0146484375,
+        "psnr_peak_ref_db": 59.43419694381352,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        1,
+        129,
+        33
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.0034625765401870012,
+        "nrmse": 0.010842418693143922,
+        "max_abs": 0.024375498294830322,
+        "psnr_peak_ref_db": 56.72188685874197,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002904352033510804,
+        "nrmse": 0.009094441787533002,
+        "max_abs": 0.024131357669830322,
+        "psnr_peak_ref_db": 58.24888939165082,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0019365682965144515,
+        "nrmse": 0.006065202927961606,
+        "max_abs": 0.01123046875,
+        "psnr_peak_ref_db": 61.751160442673275,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        2,
+        129,
+        257
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0014457531506195664,
+        "nrmse": 0.014336651471055761,
+        "max_abs": 0.007076650857925415,
+        "psnr_peak_ref_db": 50.330383512055896,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.00120241055265069,
+        "nrmse": 0.011923571469365322,
+        "max_abs": 0.005521399900317192,
+        "psnr_peak_ref_db": 51.93121087867102,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0007846670923754573,
+        "nrmse": 0.007781533136167512,
+        "max_abs": 0.0059814453125,
+        "psnr_peak_ref_db": 55.59719931194284,
+        "finite": true
+      }
+    },
+    {
+      "guard": "constant_v_mean_mass",
+      "D": 64,
+      "dtype": "torch.float16",
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "psnr_peak_ref_db": Infinity,
+      "finite": true
+    },
+    {
+      "guard": "high_mean_low_residual",
+      "D": 64,
+      "dtype": "torch.float16",
+      "fp32": {
+        "rmse": 0.0017846282571554184,
+        "nrmse": 0.00019018999597782545,
+        "max_abs": 0.0077495574951171875,
+        "psnr_peak_ref_db": 79.0591590830295,
+        "finite": true
+      },
+      "shift_difference": {
+        "rmse": 0.0018030063947662711,
+        "nrmse": 0.00019214986528785064,
+        "max_abs": 0.007511138916015625,
+        "psnr_peak_ref_db": 78.96245431216153,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.00020213543029967695,
+        "nrmse": 0.00019481553713802293,
+        "max_abs": 0.000690460205078125,
+        "psnr_peak_ref_db": 81.77540820301672,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.00020213543029967695,
+        "nrmse": 0.00019481553713802293,
+        "max_abs": 0.000690460205078125,
+        "psnr_peak_ref_db": 81.77540820301672,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        3,
+        31,
+        67
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.002756536705419421,
+        "nrmse": 0.0138730956352271,
+        "max_abs": 0.02006286382675171,
+        "psnr_peak_ref_db": 52.09989394410819,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002158267190679908,
+        "nrmse": 0.010862125319720523,
+        "max_abs": 0.011818528175354004,
+        "psnr_peak_ref_db": 54.225065365146904,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.001687668147496879,
+        "nrmse": 0.00849961843834402,
+        "max_abs": 0.012939453125,
+        "psnr_peak_ref_db": 56.31751189100519,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        2,
+        65,
+        33
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.003274543909355998,
+        "nrmse": 0.0123607041322209,
+        "max_abs": 0.021230943500995636,
+        "psnr_peak_ref_db": 51.980799939526534,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0027382471598684788,
+        "nrmse": 0.010336298403976828,
+        "max_abs": 0.020376451313495636,
+        "psnr_peak_ref_db": 53.53436338958177,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0017813738668337464,
+        "nrmse": 0.006724300723014622,
+        "max_abs": 0.0126953125,
+        "psnr_peak_ref_db": 57.19695568297395,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2,
+        129,
+        65
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0027761287055909634,
+        "nrmse": 0.01399773317947833,
+        "max_abs": 0.018549710512161255,
+        "psnr_peak_ref_db": 53.91847351934585,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002336272969841957,
+        "nrmse": 0.011779902567346439,
+        "max_abs": 0.015184417366981506,
+        "psnr_peak_ref_db": 55.416793769162325,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0015435124514624476,
+        "nrmse": 0.0077795398434979905,
+        "max_abs": 0.0108642578125,
+        "psnr_peak_ref_db": 59.05119512673178,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2,
+        33,
+        129
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.0044898828491568565,
+        "nrmse": 0.010262148965845893,
+        "max_abs": 0.023745596408843994,
+        "psnr_peak_ref_db": 56.84422172333562,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0033785852137953043,
+        "nrmse": 0.007722149089988525,
+        "max_abs": 0.021304190158843994,
+        "psnr_peak_ref_db": 59.31422437131401,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.002917093690484762,
+        "nrmse": 0.006666378022071874,
+        "max_abs": 0.012939453125,
+        "psnr_peak_ref_db": 60.592562497264765,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        129,
+        33
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.0035424574743956327,
+        "nrmse": 0.011278472110996385,
+        "max_abs": 0.030800223350524902,
+        "psnr_peak_ref_db": 56.72722155743833,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.00293649360537529,
+        "nrmse": 0.009349205028352467,
+        "max_abs": 0.030125081539154053,
+        "psnr_peak_ref_db": 58.35673327740325,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.002034602453932166,
+        "nrmse": 0.0064788512489998675,
+        "max_abs": 0.0126953125,
+        "psnr_peak_ref_db": 61.54141710829489,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2,
+        129,
+        257
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0014595033135265112,
+        "nrmse": 0.01394330186850756,
+        "max_abs": 0.007802024483680725,
+        "psnr_peak_ref_db": 49.97300362963321,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0012117638252675533,
+        "nrmse": 0.01157653336751814,
+        "max_abs": 0.007336720824241638,
+        "psnr_peak_ref_db": 51.58874566821023,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0008271338301710784,
+        "nrmse": 0.007900794537075996,
+        "max_abs": 0.005615234375,
+        "psnr_peak_ref_db": 54.83347138738751,
+        "finite": true
+      }
+    },
+    {
+      "guard": "constant_v_mean_mass",
+      "D": 64,
+      "dtype": "torch.float32",
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "psnr_peak_ref_db": Infinity,
+      "finite": true
+    },
+    {
+      "guard": "high_mean_low_residual",
+      "D": 64,
+      "dtype": "torch.float32",
+      "fp32": {
+        "rmse": 0.0017754316795617342,
+        "nrmse": 0.00018921423245378332,
+        "max_abs": 0.008279800415039062,
+        "psnr_peak_ref_db": 79.10533848586587,
+        "finite": true
+      },
+      "shift_difference": {
+        "rmse": 0.0017750172410160303,
+        "nrmse": 0.0001891719869045689,
+        "max_abs": 0.0083770751953125,
+        "psnr_peak_ref_db": 79.09834813750177,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        31,
+        67
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0025072854477912188,
+        "nrmse": 0.013468180616621963,
+        "max_abs": 0.013783738017082214,
+        "psnr_peak_ref_db": 50.48319657269658,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002031933283433318,
+        "nrmse": 0.010914770189534653,
+        "max_abs": 0.013783738017082214,
+        "psnr_peak_ref_db": 52.309083289505566,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0015441563446074724,
+        "nrmse": 0.008292417610834225,
+        "max_abs": 0.009765625,
+        "psnr_peak_ref_db": 54.669650756778466,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2,
+        2,
+        65,
+        33
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0033553228713572025,
+        "nrmse": 0.012510973818021073,
+        "max_abs": 0.02619612216949463,
+        "psnr_peak_ref_db": 52.308556549708484,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0028132060542702675,
+        "nrmse": 0.010489585842878122,
+        "max_abs": 0.02619612216949463,
+        "psnr_peak_ref_db": 53.83921202611393,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0019135215552523732,
+        "nrmse": 0.007137450693000639,
+        "max_abs": 0.01171875,
+        "psnr_peak_ref_db": 57.17859875854857,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2,
+        129,
+        65
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0028201944660395384,
+        "nrmse": 0.01439944323143025,
+        "max_abs": 0.014088869094848633,
+        "psnr_peak_ref_db": 50.603761121528365,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0023923253174871206,
+        "nrmse": 0.01221481462186026,
+        "max_abs": 0.015155434608459473,
+        "psnr_peak_ref_db": 52.03293751571841,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0015722686657682061,
+        "nrmse": 0.008033473252823357,
+        "max_abs": 0.009765625,
+        "psnr_peak_ref_db": 55.65246203416669,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2,
+        33,
+        129
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.005071287974715233,
+        "nrmse": 0.011224009416168653,
+        "max_abs": 0.032183676958084106,
+        "psnr_peak_ref_db": 53.910552584966354,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.004171156790107489,
+        "nrmse": 0.009231797389914774,
+        "max_abs": 0.028277426958084106,
+        "psnr_peak_ref_db": 55.60778774296996,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.003049417631700635,
+        "nrmse": 0.006747024238130384,
+        "max_abs": 0.0185546875,
+        "psnr_peak_ref_db": 58.32857989984771,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        1,
+        129,
+        33
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.0035942085087299347,
+        "nrmse": 0.011184485509933794,
+        "max_abs": 0.02600628137588501,
+        "psnr_peak_ref_db": 57.52525722335362,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0030719051137566566,
+        "nrmse": 0.009559177813210295,
+        "max_abs": 0.023154206573963165,
+        "psnr_peak_ref_db": 58.88916664482534,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.002078935271129012,
+        "nrmse": 0.006470858539915529,
+        "max_abs": 0.015625,
+        "psnr_peak_ref_db": 62.28050323233533,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2,
+        129,
+        257
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.001505100866779685,
+        "nrmse": 0.014478953876986903,
+        "max_abs": 0.009202718734741211,
+        "psnr_peak_ref_db": 51.27345511196686,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.001248784945346415,
+        "nrmse": 0.01201321454596773,
+        "max_abs": 0.008300945162773132,
+        "psnr_peak_ref_db": 52.895014139588945,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0008926209411583841,
+        "nrmse": 0.00858901775711427,
+        "max_abs": 0.005859375,
+        "psnr_peak_ref_db": 55.74441998123825,
+        "finite": true
+      }
+    },
+    {
+      "guard": "constant_v_mean_mass",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "psnr_peak_ref_db": Infinity,
+      "finite": true
+    },
+    {
+      "guard": "high_mean_low_residual",
+      "D": 64,
+      "dtype": "torch.bfloat16",
+      "fp32": {
+        "rmse": 0.0059960465878248215,
+        "nrmse": 0.0006391322936341013,
+        "max_abs": 0.03473091125488281,
+        "psnr_peak_ref_db": 68.542787662244,
+        "finite": true
+      },
+      "shift_difference": {
+        "rmse": 0.00546129047870636,
+        "nrmse": 0.0005821327802715335,
+        "max_abs": 0.0400390625,
+        "psnr_peak_ref_db": 69.33649411931566,
+        "finite": true
+      }
+    },
+    {
+      "guard": "tile_max_rescale",
+      "D": 64,
+      "reverse": false,
+      "rmse": 0.0007210308685898781,
+      "nrmse": 0.0064014001105716,
+      "max_abs": 0.001748993992805481,
+      "psnr_peak_ref_db": 50.771495660107675,
+      "finite": true
+    },
+    {
+      "guard": "tile_max_rescale",
+      "D": 64,
+      "reverse": true,
+      "rmse": 0.0007326449267566204,
+      "nrmse": 0.006504510276886702,
+      "max_abs": 0.0017490386962890625,
+      "psnr_peak_ref_db": 50.63270292620914,
+      "finite": true
+    },
+    {
+      "guard": "bf16_negative_nan",
+      "component": "Q",
+      "D": 64,
+      "pass": true
+    },
+    {
+      "guard": "bf16_negative_nan",
+      "component": "K",
+      "D": 64,
+      "pass": true
+    },
+    {
+      "guard": "bf16_negative_nan",
+      "component": "V",
+      "D": 64,
+      "pass": true
+    },
+    {
+      "guard": "ranks_strides_grid_scales_and_causal_nan",
+      "D": 64,
+      "pass": true
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        3,
+        31,
+        67
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.002782645635306835,
+        "nrmse": 0.014178853021993145,
+        "max_abs": 0.019366919994354248,
+        "psnr_peak_ref_db": 49.82121896527609,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.00236009294167161,
+        "nrmse": 0.012025753661772054,
+        "max_abs": 0.014972388744354248,
+        "psnr_peak_ref_db": 51.251794909727586,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0014906888827681541,
+        "nrmse": 0.007592496479004454,
+        "max_abs": 0.009033203125,
+        "psnr_peak_ref_db": 55.299409257951034,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        2,
+        2,
+        65,
+        33
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0034084890503436327,
+        "nrmse": 0.013319618211321951,
+        "max_abs": 0.019485116004943848,
+        "psnr_peak_ref_db": 51.335313238850446,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0029338623862713575,
+        "nrmse": 0.011464882618811036,
+        "max_abs": 0.01903557777404785,
+        "psnr_peak_ref_db": 52.63775651711438,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.001761494087986648,
+        "nrmse": 0.0068851955424931175,
+        "max_abs": 0.0115966796875,
+        "psnr_peak_ref_db": 57.06119644058496,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        2,
+        129,
+        65
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.003053804859519005,
+        "nrmse": 0.015134740723224481,
+        "max_abs": 0.035920143127441406,
+        "psnr_peak_ref_db": 51.832840467966776,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002593432320281863,
+        "nrmse": 0.012853121779653845,
+        "max_abs": 0.033478736877441406,
+        "psnr_peak_ref_db": 53.25216772755225,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0016051755519583821,
+        "nrmse": 0.007956707887467489,
+        "max_abs": 0.0108642578125,
+        "psnr_peak_ref_db": 57.403624250017714,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        2,
+        33,
+        129
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.005163302645087242,
+        "nrmse": 0.011233536464385012,
+        "max_abs": 0.030470728874206543,
+        "psnr_peak_ref_db": 55.440784118864556,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.004305928945541382,
+        "nrmse": 0.00936819186239522,
+        "max_abs": 0.03242385387420654,
+        "psnr_peak_ref_db": 57.0179985745831,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.002834215760231018,
+        "nrmse": 0.006170426811563877,
+        "max_abs": 0.0126953125,
+        "psnr_peak_ref_db": 60.65067758118439,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        1,
+        129,
+        33
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.003783677937462926,
+        "nrmse": 0.011488400499580402,
+        "max_abs": 0.0250699520111084,
+        "psnr_peak_ref_db": 57.7433294774595,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.00316269020549953,
+        "nrmse": 0.009602892301463188,
+        "max_abs": 0.0226285457611084,
+        "psnr_peak_ref_db": 59.30047965768287,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0020844307728111744,
+        "nrmse": 0.006329994741286786,
+        "max_abs": 0.01171875,
+        "psnr_peak_ref_db": 62.921863207942444,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        2,
+        129,
+        257
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0015364197315648198,
+        "nrmse": 0.014948380719520897,
+        "max_abs": 0.010321170091629028,
+        "psnr_peak_ref_db": 51.09076425779879,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0012782898265868425,
+        "nrmse": 0.012436941940500136,
+        "max_abs": 0.008034676313400269,
+        "psnr_peak_ref_db": 52.68837512640016,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0008467744919471443,
+        "nrmse": 0.008236320045352893,
+        "max_abs": 0.004425048828125,
+        "psnr_peak_ref_db": 56.2719244534083,
+        "finite": true
+      }
+    },
+    {
+      "guard": "constant_v_mean_mass",
+      "D": 128,
+      "dtype": "torch.float16",
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "psnr_peak_ref_db": Infinity,
+      "finite": true
+    },
+    {
+      "guard": "high_mean_low_residual",
+      "D": 128,
+      "dtype": "torch.float16",
+      "fp32": {
+        "rmse": 0.0017354831798002124,
+        "nrmse": 0.0001864235155989972,
+        "max_abs": 0.0078582763671875,
+        "psnr_peak_ref_db": 79.30215828215304,
+        "finite": true
+      },
+      "shift_difference": {
+        "rmse": 0.0017527827294543386,
+        "nrmse": 0.00018827789701709,
+        "max_abs": 0.008575439453125,
+        "psnr_peak_ref_db": 79.20783794558483,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.00022399230510927737,
+        "nrmse": 0.00022656414028507358,
+        "max_abs": 0.0009603500366210938,
+        "psnr_peak_ref_db": 83.04573832983664,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.00022399230510927737,
+        "nrmse": 0.00022656414028507358,
+        "max_abs": 0.0009603500366210938,
+        "psnr_peak_ref_db": 83.04573832983664,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        3,
+        31,
+        67
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0028766761533915997,
+        "nrmse": 0.014131804487600168,
+        "max_abs": 0.016256630420684814,
+        "psnr_peak_ref_db": 50.64195322272064,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002404899336397648,
+        "nrmse": 0.011814179081041841,
+        "max_abs": 0.013261139392852783,
+        "psnr_peak_ref_db": 52.197834636801005,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0016077319160103798,
+        "nrmse": 0.007899164055101493,
+        "max_abs": 0.010986328125,
+        "psnr_peak_ref_db": 55.74324625261465,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        2,
+        65,
+        33
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.003525641979649663,
+        "nrmse": 0.013058535239117815,
+        "max_abs": 0.025745868682861328,
+        "psnr_peak_ref_db": 52.88095005747031,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0030689614359289408,
+        "nrmse": 0.011367047842604252,
+        "max_abs": 0.0288543701171875,
+        "psnr_peak_ref_db": 54.08588560675045,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0017696099821478128,
+        "nrmse": 0.006556873303588387,
+        "max_abs": 0.01318359375,
+        "psnr_peak_ref_db": 58.90798517811962,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2,
+        129,
+        65
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0026866509579122066,
+        "nrmse": 0.013620518061844,
+        "max_abs": 0.01630958914756775,
+        "psnr_peak_ref_db": 51.71463778353615,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002215675311163068,
+        "nrmse": 0.011232812176811454,
+        "max_abs": 0.013122938573360443,
+        "psnr_peak_ref_db": 53.38874036999171,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0015281906817108393,
+        "nrmse": 0.007746961830505878,
+        "max_abs": 0.00830078125,
+        "psnr_peak_ref_db": 56.673738311631126,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2,
+        33,
+        129
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.004698863252997398,
+        "nrmse": 0.010624797206392762,
+        "max_abs": 0.027597904205322266,
+        "psnr_peak_ref_db": 55.29315410096875,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0037788075860589743,
+        "nrmse": 0.008544420665624634,
+        "max_abs": 0.026133060455322266,
+        "psnr_peak_ref_db": 57.18591465622039,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0029474834445863962,
+        "nrmse": 0.006669212007067261,
+        "max_abs": 0.0181884765625,
+        "psnr_peak_ref_db": 59.33571672006839,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        129,
+        33
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.0042364033870399,
+        "nrmse": 0.013409829777364922,
+        "max_abs": 0.04405874013900757,
+        "psnr_peak_ref_db": 58.60986722510611,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.003721735905855894,
+        "nrmse": 0.011780711234089223,
+        "max_abs": 0.04430288076400757,
+        "psnr_peak_ref_db": 59.73490230927478,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.002024544170126319,
+        "nrmse": 0.006407878294425864,
+        "max_abs": 0.012939453125,
+        "psnr_peak_ref_db": 65.0220949911828,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        2,
+        129,
+        257
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0014962455024942756,
+        "nrmse": 0.015017670458050802,
+        "max_abs": 0.010196596384048462,
+        "psnr_peak_ref_db": 51.597431031887155,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0012595591833814979,
+        "nrmse": 0.012642072913102896,
+        "max_abs": 0.007872015237808228,
+        "psnr_peak_ref_db": 53.09311661820295,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0008126900647766888,
+        "nrmse": 0.008157276594283206,
+        "max_abs": 0.0057373046875,
+        "psnr_peak_ref_db": 56.92375879967962,
+        "finite": true
+      }
+    },
+    {
+      "guard": "constant_v_mean_mass",
+      "D": 128,
+      "dtype": "torch.float32",
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "psnr_peak_ref_db": Infinity,
+      "finite": true
+    },
+    {
+      "guard": "high_mean_low_residual",
+      "D": 128,
+      "dtype": "torch.float32",
+      "fp32": {
+        "rmse": 0.0017345957458019257,
+        "nrmse": 0.00018631160256792412,
+        "max_abs": 0.00879669189453125,
+        "psnr_peak_ref_db": 79.31152358232752,
+        "finite": true
+      },
+      "shift_difference": {
+        "rmse": 0.0017333622090518475,
+        "nrmse": 0.0001861817030162302,
+        "max_abs": 0.00867462158203125,
+        "psnr_peak_ref_db": 79.30461317719165,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0,
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "psnr_peak_ref_db": Infinity,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        31,
+        67
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0028982285875827074,
+        "nrmse": 0.014614431067450945,
+        "max_abs": 0.01654180884361267,
+        "psnr_peak_ref_db": 50.47054629351823,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.002505590207874775,
+        "nrmse": 0.012634536672901759,
+        "max_abs": 0.01493072509765625,
+        "psnr_peak_ref_db": 51.734998150023216,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0015474724350497127,
+        "nrmse": 0.007808611756696176,
+        "max_abs": 0.0078125,
+        "psnr_peak_ref_db": 55.79053878607962,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2,
+        2,
+        65,
+        33
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.003576940158382058,
+        "nrmse": 0.013623217582652952,
+        "max_abs": 0.026992380619049072,
+        "psnr_peak_ref_db": 50.70173232393035,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.003123861039057374,
+        "nrmse": 0.011897609898036588,
+        "max_abs": 0.026992380619049072,
+        "psnr_peak_ref_db": 51.87813168256261,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0018472252413630486,
+        "nrmse": 0.007033572014272629,
+        "max_abs": 0.01171875,
+        "psnr_peak_ref_db": 56.387895487017126,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2,
+        129,
+        65
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0029061997774988413,
+        "nrmse": 0.014784849197495384,
+        "max_abs": 0.02251458168029785,
+        "psnr_peak_ref_db": 52.49578577451139,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0024657363537698984,
+        "nrmse": 0.012544058544607268,
+        "max_abs": 0.01860833168029785,
+        "psnr_peak_ref_db": 53.92336231289116,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0016144640976563096,
+        "nrmse": 0.008208205092185138,
+        "max_abs": 0.012054443359375,
+        "psnr_peak_ref_db": 57.61322582224385,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2,
+        33,
+        129
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.004408312030136585,
+        "nrmse": 0.010368869660460021,
+        "max_abs": 0.019424796104431152,
+        "psnr_peak_ref_db": 58.07312275803618,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0034879446029663086,
+        "nrmse": 0.0082040569550931,
+        "max_abs": 0.01905973255634308,
+        "psnr_peak_ref_db": 60.107177729992586,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0028771432116627693,
+        "nrmse": 0.006766101843104164,
+        "max_abs": 0.015625,
+        "psnr_peak_ref_db": 61.779339708933094,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        1,
+        129,
+        33
+      ],
+      "causal": true,
+      "v4_vs_fp32": {
+        "rmse": 0.0035816822201013565,
+        "nrmse": 0.010938468328983812,
+        "max_abs": 0.022132962942123413,
+        "psnr_peak_ref_db": 58.369731518714545,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.0029247107449918985,
+        "nrmse": 0.008932075457723664,
+        "max_abs": 0.01879158616065979,
+        "psnr_peak_ref_db": 60.12981412633589,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0021961494348943233,
+        "nrmse": 0.006703952234353656,
+        "max_abs": 0.015625,
+        "psnr_peak_ref_db": 62.618234780630395,
+        "finite": true
+      }
+    },
+    {
+      "guard": "fp32_accuracy",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2,
+        129,
+        257
+      ],
+      "causal": false,
+      "v4_vs_fp32": {
+        "rmse": 0.0014922405825927854,
+        "nrmse": 0.014879553273087102,
+        "max_abs": 0.007809557020664215,
+        "psnr_peak_ref_db": 50.207638244701485,
+        "finite": true
+      },
+      "p2_vs_fp32": {
+        "rmse": 0.001255907234735787,
+        "nrmse": 0.012523006560267367,
+        "max_abs": 0.006755813956260681,
+        "psnr_peak_ref_db": 51.70526393566674,
+        "finite": true
+      },
+      "v4_vs_p2": {
+        "rmse": 0.0008417544886469841,
+        "nrmse": 0.008393098556957627,
+        "max_abs": 0.00537109375,
+        "psnr_peak_ref_db": 55.199925578266274,
+        "finite": true
+      }
+    },
+    {
+      "guard": "constant_v_mean_mass",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "psnr_peak_ref_db": Infinity,
+      "finite": true
+    },
+    {
+      "guard": "high_mean_low_residual",
+      "D": 128,
+      "dtype": "torch.bfloat16",
+      "fp32": {
+        "rmse": 0.0055556874722242355,
+        "nrmse": 0.0005966749961181448,
+        "max_abs": 0.03250598907470703,
+        "psnr_peak_ref_db": 69.19178427895459,
+        "finite": true
+      },
+      "shift_difference": {
+        "rmse": 0.005105810239911079,
+        "nrmse": 0.0005483754479506148,
+        "max_abs": 0.036865234375,
+        "psnr_peak_ref_db": 69.92110625335403,
+        "finite": true
+      }
+    },
+    {
+      "guard": "tile_max_rescale",
+      "D": 128,
+      "reverse": false,
+      "rmse": 0.0007366781355813146,
+      "nrmse": 0.00600064959322836,
+      "max_abs": 0.0022634565830230713,
+      "psnr_peak_ref_db": 52.854096921908436,
+      "finite": true
+    },
+    {
+      "guard": "tile_max_rescale",
+      "D": 128,
+      "reverse": true,
+      "rmse": 0.0007443263893947005,
+      "nrmse": 0.006062948469566973,
+      "max_abs": 0.0022634565830230713,
+      "psnr_peak_ref_db": 52.764384992458176,
+      "finite": true
+    },
+    {
+      "guard": "bf16_negative_nan",
+      "component": "Q",
+      "D": 128,
+      "pass": true
+    },
+    {
+      "guard": "bf16_negative_nan",
+      "component": "K",
+      "D": 128,
+      "pass": true
+    },
+    {
+      "guard": "bf16_negative_nan",
+      "component": "V",
+      "D": 128,
+      "pass": true
+    },
+    {
+      "guard": "ranks_strides_grid_scales_and_causal_nan",
+      "D": 128,
+      "pass": true
+    },
+    {
+      "guard": "idol_qkv_unbind",
+      "dtype": "torch.float16",
+      "fp32": {
+        "rmse": 0.0020826212130486965,
+        "nrmse": 0.014570643788345557,
+        "max_abs": 0.019676536321640015,
+        "psnr_peak_ref_db": 52.62977689066419,
+        "finite": true
+      },
+      "p2": {
+        "rmse": 0.0011630940716713667,
+        "nrmse": 0.008134721506872843,
+        "max_abs": 0.0087890625,
+        "psnr_peak_ref_db": 57.56655421360436,
+        "finite": true
+      }
+    },
+    {
+      "guard": "idol_qkv_unbind",
+      "dtype": "torch.float32",
+      "fp32": {
+        "rmse": 0.002059278544038534,
+        "nrmse": 0.014319195422485958,
+        "max_abs": 0.020948052406311035,
+        "psnr_peak_ref_db": 58.2335769895429,
+        "finite": true
+      },
+      "p2": {
+        "rmse": 0.001159117091447115,
+        "nrmse": 0.008059629573410807,
+        "max_abs": 0.021484375,
+        "psnr_peak_ref_db": 63.32243963988604,
+        "finite": true
+      }
+    },
+    {
+      "guard": "idol_qkv_unbind",
+      "dtype": "torch.bfloat16",
+      "fp32": {
+        "rmse": 0.0020239907316863537,
+        "nrmse": 0.014096689235793634,
+        "max_abs": 0.014483658596873283,
+        "psnr_peak_ref_db": 53.73626793738316,
+        "finite": true
+      },
+      "p2": {
+        "rmse": 0.0011696023866534233,
+        "nrmse": 0.008146556555746183,
+        "max_abs": 0.01116943359375,
+        "psnr_peak_ref_db": 58.502446592950015,
+        "finite": true
+      }
+    },
+    {
+      "guard": "three_stream_isolation_and_release",
+      "snapshot": [
+        [
+          0,
+          661831296,
+          0,
+          66048,
+          66048,
+          66048,
+          66048,
+          2608,
+          511168
+        ],
+        [
+          0,
+          661858656,
+          0,
+          66048,
+          66048,
+          66048,
+          66048,
+          2608,
+          511168
+        ],
+        [
+          0,
+          661777152,
+          0,
+          66048,
+          66048,
+          66048,
+          66048,
+          2608,
+          511168
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "bench_rows": [
+    {
+      "workload": "Qwen_cached_2400x4964_D128",
+      "A": "P2",
+      "B": "Sage2-style v4",
+      "shape": [
+        1,
+        32,
+        2400,
+        4964,
+        128
+      ],
+      "blocks": 6,
+      "reps": 2,
+      "accuracy_vs_p2": {
+        "rmse": 0.00019095686729997396,
+        "nrmse": 0.008121782989498956,
+        "max_abs": 0.0019073486328125,
+        "psnr_peak_ref_db": 60.0811381008009,
+        "finite": true
+      },
+      "a_median_ms": 8.947412967681885,
+      "b_median_ms": 8.323215007781982,
+      "paired_ratio_median": 1.0745347032982977,
+      "b_block_wins": 6,
+      "all_samples": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_ms": 8.56674861907959,
+          "b_ms": 8.049691200256348,
+          "ratio": 1.0642331992569822,
+          "slots": [
+            {
+              "block": 0,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 8.39197826385498,
+              "wall_ms": 8.415694999712287,
+              "first_cold_wall_ms": 9.766686000148184,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 8.052858352661133,
+              "wall_ms": 8.069146500019997,
+              "first_cold_wall_ms": 8.421313999861013,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 8.046524047851562,
+              "wall_ms": 8.065991999956168,
+              "first_cold_wall_ms": 8.56491400008963,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 8.7415189743042,
+              "wall_ms": 8.755902500070079,
+              "first_cold_wall_ms": 8.911492000152066,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_ms": 8.910605907440186,
+          "b_ms": 8.293456077575684,
+          "ratio": 1.074414071056961,
+          "slots": [
+            {
+              "block": 1,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 8.274218559265137,
+              "wall_ms": 8.292815499771677,
+              "first_cold_wall_ms": 8.633252999970864,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 8.907713890075684,
+              "wall_ms": 8.92062149978301,
+              "first_cold_wall_ms": 9.110340000006545,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 8.913497924804688,
+              "wall_ms": 8.928936000302201,
+              "first_cold_wall_ms": 9.260519000235945,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 8.31269359588623,
+              "wall_ms": 8.327290499892115,
+              "first_cold_wall_ms": 9.109280000302533,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_ms": 8.955018043518066,
+          "b_ms": 8.332921028137207,
+          "ratio": 1.0746553355396344,
+          "slots": [
+            {
+              "block": 2,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 8.969438552856445,
+              "wall_ms": 8.98412600008669,
+              "first_cold_wall_ms": 9.210260000145354,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 8.325718879699707,
+              "wall_ms": 8.339995000369527,
+              "first_cold_wall_ms": 8.806101999653038,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 8.340123176574707,
+              "wall_ms": 8.358884999779548,
+              "first_cold_wall_ms": 8.793261999926472,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 8.940597534179688,
+              "wall_ms": 8.952871000019513,
+              "first_cold_wall_ms": 9.249679000276956,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_ms": 8.939807891845703,
+          "b_ms": 8.313508987426758,
+          "ratio": 1.075335084783832,
+          "slots": [
+            {
+              "block": 3,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 8.317098617553711,
+              "wall_ms": 8.331290499882016,
+              "first_cold_wall_ms": 8.797261999461625,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 8.938278198242188,
+              "wall_ms": 8.950316000209568,
+              "first_cold_wall_ms": 9.243788999810931,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 8.941337585449219,
+              "wall_ms": 8.955350999713119,
+              "first_cold_wall_ms": 9.288838999964355,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 8.309919357299805,
+              "wall_ms": 8.321979999891482,
+              "first_cold_wall_ms": 8.830031999423227,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_ms": 8.976308345794678,
+          "b_ms": 8.345438957214355,
+          "ratio": 1.0755945123815154,
+          "slots": [
+            {
+              "block": 4,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 8.954158782958984,
+              "wall_ms": 8.968665999873338,
+              "first_cold_wall_ms": 9.240039999895089,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 8.350318908691406,
+              "wall_ms": 8.363610500055074,
+              "first_cold_wall_ms": 8.823672000289662,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 8.340559005737305,
+              "wall_ms": 8.354364999831887,
+              "first_cold_wall_ms": 8.827071999803593,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 8.998457908630371,
+              "wall_ms": 9.010520499941777,
+              "first_cold_wall_ms": 9.291899000345438,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_ms": 8.958037853240967,
+          "b_ms": 8.358078479766846,
+          "ratio": 1.0717819741614651,
+          "slots": [
+            {
+              "block": 5,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 8.353758811950684,
+              "wall_ms": 8.369234999918262,
+              "first_cold_wall_ms": 8.787182000560279,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 8.965417861938477,
+              "wall_ms": 8.97808600029748,
+              "first_cold_wall_ms": 9.279509000407415,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 8.950657844543457,
+              "wall_ms": 8.965985999566328,
+              "first_cold_wall_ms": 9.301379000135057,
+              "peak_alloc_mib": 408.9677734375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  7808,
+                  111524352
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 8.362398147583008,
+              "wall_ms": 8.376345000215224,
+              "first_cold_wall_ms": 8.841402000143717,
+              "peak_alloc_mib": 431.4208984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  9830400,
+                  20332544,
+                  20332544,
+                  20332544,
+                  331392,
+                  134543872
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "workload": "MOSS512_S1061_D128",
+      "A": "P2",
+      "B": "Sage2-style v4",
+      "shape": [
+        1,
+        24,
+        1061,
+        1061,
+        128
+      ],
+      "blocks": 6,
+      "reps": 2,
+      "accuracy_vs_p2": {
+        "rmse": 0.0004089615831617266,
+        "nrmse": 0.00812240280806462,
+        "max_abs": 0.00457763671875,
+        "psnr_peak_ref_db": 61.06216305241357,
+        "finite": true
+      },
+      "a_median_ms": 0.7972648739814758,
+      "b_median_ms": 0.7920996099710464,
+      "paired_ratio_median": 1.0080205191873595,
+      "b_block_wins": 5,
+      "all_samples": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_ms": 0.7818897664546967,
+          "b_ms": 0.77497997879982,
+          "ratio": 1.0089160853749766,
+          "slots": [
+            {
+              "block": 0,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 0.7826200127601624,
+              "wall_ms": 0.7942249999359774,
+              "first_cold_wall_ms": 0.9788729994397727,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 0.7802199721336365,
+              "wall_ms": 0.7912199998827418,
+              "first_cold_wall_ms": 0.9280929998567444,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 0.7697399854660034,
+              "wall_ms": 0.7818100002623396,
+              "first_cold_wall_ms": 0.9152040001936257,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 0.781159520149231,
+              "wall_ms": 0.7936495003377786,
+              "first_cold_wall_ms": 0.8990639998955885,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_ms": 0.8136197626590729,
+          "b_ms": 0.7959199845790863,
+          "ratio": 1.022238137530052,
+          "slots": [
+            {
+              "block": 1,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 0.8124799728393555,
+              "wall_ms": 0.8233845001086593,
+              "first_cold_wall_ms": 0.9288740002375562,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 0.8128600120544434,
+              "wall_ms": 0.8252295001511811,
+              "first_cold_wall_ms": 0.9416430002602283,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 0.8143795132637024,
+              "wall_ms": 0.8256495002569864,
+              "first_cold_wall_ms": 0.9121139992203098,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 0.7793599963188171,
+              "wall_ms": 0.7934899999781919,
+              "first_cold_wall_ms": 0.9619540005587623,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_ms": 0.7827500104904175,
+          "b_ms": 0.7925397455692291,
+          "ratio": 0.987647641479759,
+          "slots": [
+            {
+              "block": 2,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 0.7865200042724609,
+              "wall_ms": 0.7976750002853805,
+              "first_cold_wall_ms": 0.899474999641825,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 0.7785199880599976,
+              "wall_ms": 0.7891150003160874,
+              "first_cold_wall_ms": 0.9247040006812313,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 0.8065595030784607,
+              "wall_ms": 0.8172894999916025,
+              "first_cold_wall_ms": 0.9095539999179891,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 0.778980016708374,
+              "wall_ms": 0.7913594999990892,
+              "first_cold_wall_ms": 0.9503740002401173,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_ms": 0.7972297370433807,
+          "b_ms": 0.7958300113677979,
+          "ratio": 1.0017588249445093,
+          "slots": [
+            {
+              "block": 3,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 0.7799800038337708,
+              "wall_ms": 0.7919145000414574,
+              "first_cold_wall_ms": 0.9836330000325688,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 0.8065794706344604,
+              "wall_ms": 0.8176295000339451,
+              "first_cold_wall_ms": 0.9550739996484481,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 0.787880003452301,
+              "wall_ms": 0.7989799996721558,
+              "first_cold_wall_ms": 0.8939740000641905,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 0.811680018901825,
+              "wall_ms": 0.8227095004258445,
+              "first_cold_wall_ms": 0.9572239996487042,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_ms": 0.7989597320556641,
+          "b_ms": 0.781609982252121,
+          "ratio": 1.0221974516670729,
+          "slots": [
+            {
+              "block": 4,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 0.7843394875526428,
+              "wall_ms": 0.7956295003168634,
+              "first_cold_wall_ms": 0.8875339999576681,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 0.7828599810600281,
+              "wall_ms": 0.7948849997774232,
+              "first_cold_wall_ms": 0.9448439996049274,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 0.7803599834442139,
+              "wall_ms": 0.7913644999462122,
+              "first_cold_wall_ms": 0.9052140003404929,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 0.8135799765586853,
+              "wall_ms": 0.8262450000984245,
+              "first_cold_wall_ms": 0.9650239999245969,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_ms": 0.7973000109195709,
+          "b_ms": 0.7916594743728638,
+          "ratio": 1.0071249529997421,
+          "slots": [
+            {
+              "block": 5,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 0.7706394791603088,
+              "wall_ms": 0.7828650000192283,
+              "first_cold_wall_ms": 0.9846339999057818,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 0.7840200066566467,
+              "wall_ms": 0.7949450000523939,
+              "first_cold_wall_ms": 0.894593999873905,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 0.8105800151824951,
+              "wall_ms": 0.8231245001297793,
+              "first_cold_wall_ms": 0.949214000684151,
+              "peak_alloc_mib": 112.833984375,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3888,
+                  19571904
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 0.8126794695854187,
+              "wall_ms": 0.824659500267444,
+              "first_cold_wall_ms": 0.9233540004061069,
+              "peak_alloc_mib": 116.431640625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  3259392,
+                  3259392,
+                  3259392,
+                  3259392,
+                  59184,
+                  23344320
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "workload": "MOSS768_S3493_D128",
+      "A": "P2",
+      "B": "Sage2-style v4",
+      "shape": [
+        1,
+        24,
+        3493,
+        3493,
+        128
+      ],
+      "blocks": 6,
+      "reps": 2,
+      "accuracy_vs_p2": {
+        "rmse": 0.00022767869813833386,
+        "nrmse": 0.00814464633519111,
+        "max_abs": 0.00244140625,
+        "psnr_peak_ref_db": 61.15334520691472,
+        "finite": true
+      },
+      "a_median_ms": 6.66642153263092,
+      "b_median_ms": 6.087314128875732,
+      "paired_ratio_median": 1.095022739832126,
+      "b_block_wins": 6,
+      "all_samples": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_ms": 6.669339179992676,
+          "b_ms": 6.090609073638916,
+          "ratio": 1.0950200709578606,
+          "slots": [
+            {
+              "block": 0,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 6.669819355010986,
+              "wall_ms": 6.683861000055913,
+              "first_cold_wall_ms": 6.897234999996726,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 6.0904388427734375,
+              "wall_ms": 6.11991499999931,
+              "first_cold_wall_ms": 6.500876999780303,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 6.0907793045043945,
+              "wall_ms": 6.104599999616767,
+              "first_cold_wall_ms": 6.384958000126062,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 6.668859004974365,
+              "wall_ms": 6.680726000013237,
+              "first_cold_wall_ms": 6.856224999864935,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_ms": 6.663039445877075,
+          "b_ms": 6.08476185798645,
+          "ratio": 1.0950370123576187,
+          "slots": [
+            {
+              "block": 1,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 6.086304664611816,
+              "wall_ms": 6.100739999965299,
+              "first_cold_wall_ms": 6.476267999460106,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 6.667379379272461,
+              "wall_ms": 6.681831000150851,
+              "first_cold_wall_ms": 6.781725000109873,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 6.6586995124816895,
+              "wall_ms": 6.672140999853582,
+              "first_cold_wall_ms": 6.93419500021264,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 6.083219051361084,
+              "wall_ms": 6.094894999932876,
+              "first_cold_wall_ms": 6.484716999693774,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_ms": 6.6570892333984375,
+          "b_ms": 6.087888956069946,
+          "ratio": 1.0934971517115089,
+          "slots": [
+            {
+              "block": 2,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 6.660679340362549,
+              "wall_ms": 6.675186500160635,
+              "first_cold_wall_ms": 6.805934999647434,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 6.082298755645752,
+              "wall_ms": 6.095765000281972,
+              "first_cold_wall_ms": 6.469096999353496,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 6.093479156494141,
+              "wall_ms": 6.105714999648626,
+              "first_cold_wall_ms": 6.416207000256691,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 6.653499126434326,
+              "wall_ms": 6.671215999631386,
+              "first_cold_wall_ms": 6.800215000112075,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_ms": 6.667708873748779,
+          "b_ms": 6.084559202194214,
+          "ratio": 1.0958409068226782,
+          "slots": [
+            {
+              "block": 3,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 6.100759029388428,
+              "wall_ms": 6.113144999744691,
+              "first_cold_wall_ms": 6.46097800017742,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 6.6680588722229,
+              "wall_ms": 6.681375999960437,
+              "first_cold_wall_ms": 6.802234999668144,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 6.667358875274658,
+              "wall_ms": 6.682176000140316,
+              "first_cold_wall_ms": 6.924324999999953,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 6.068359375,
+              "wall_ms": 6.081834999804414,
+              "first_cold_wall_ms": 6.4296179998564185,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_ms": 6.6651341915130615,
+          "b_ms": 6.0867393016815186,
+          "ratio": 1.0950254087063915,
+          "slots": [
+            {
+              "block": 4,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 6.652013778686523,
+              "wall_ms": 6.668541000180994,
+              "first_cold_wall_ms": 6.760905000191997,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 6.088969707489014,
+              "wall_ms": 6.107444999997824,
+              "first_cold_wall_ms": 6.470278000051621,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 6.084508895874023,
+              "wall_ms": 6.10085500011337,
+              "first_cold_wall_ms": 6.38336799966055,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 6.6782546043396,
+              "wall_ms": 6.695525999930396,
+              "first_cold_wall_ms": 6.799056000090786,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_ms": 6.668776512145996,
+          "b_ms": 6.0903544425964355,
+          "ratio": 1.094973465830499,
+          "slots": [
+            {
+              "block": 5,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 6.090489387512207,
+              "wall_ms": 6.108720000156609,
+              "first_cold_wall_ms": 6.415637999452883,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 6.664373874664307,
+              "wall_ms": 6.683496500045294,
+              "first_cold_wall_ms": 6.820716000220273,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 6.6731791496276855,
+              "wall_ms": 6.687195999802498,
+              "first_cold_wall_ms": 6.885714999953052,
+              "peak_alloc_mib": 298.0908203125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  5712,
+                  64405824
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 6.090219497680664,
+              "wall_ms": 6.106575000103476,
+              "first_cold_wall_ms": 6.464687000516278,
+              "peak_alloc_mib": 309.7041015625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  10730496,
+                  10730496,
+                  10730496,
+                  10730496,
+                  177744,
+                  76583232
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "workload": "Idol_S12294_D64",
+      "A": "P2",
+      "B": "Sage2-style v4",
+      "shape": [
+        1,
+        16,
+        12294,
+        12294,
+        64
+      ],
+      "blocks": 6,
+      "reps": 2,
+      "accuracy_vs_p2": {
+        "rmse": 0.0001220971462316811,
+        "nrmse": 0.008131733293950599,
+        "max_abs": 0.00164794921875,
+        "psnr_peak_ref_db": 59.81374469686699,
+        "finite": true
+      },
+      "a_median_ms": 23.849366664886475,
+      "b_median_ms": 27.263500690460205,
+      "paired_ratio_median": 0.8746725030031427,
+      "b_block_wins": 0,
+      "all_samples": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_ms": 23.840307235717773,
+          "b_ms": 27.279046058654785,
+          "ratio": 0.8739421160276971,
+          "slots": [
+            {
+              "block": 0,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 23.820018768310547,
+              "wall_ms": 23.867718500241608,
+              "first_cold_wall_ms": 24.92954599983932,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 27.268295288085938,
+              "wall_ms": 27.290600500236906,
+              "first_cold_wall_ms": 27.480009000100836,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 27.289796829223633,
+              "wall_ms": 27.307320500312926,
+              "first_cold_wall_ms": 27.591549000135274,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 0,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 23.860595703125,
+              "wall_ms": 23.876338500031125,
+              "first_cold_wall_ms": 24.090732000331627,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_ms": 23.883105278015137,
+          "b_ms": 27.28241539001465,
+          "ratio": 0.8754028899785883,
+          "slots": [
+            {
+              "block": 1,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 27.310375213623047,
+              "wall_ms": 27.3286805004318,
+              "first_cold_wall_ms": 27.593898000304762,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 23.842235565185547,
+              "wall_ms": 23.85723350016633,
+              "first_cold_wall_ms": 24.04208200005087,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 23.923974990844727,
+              "wall_ms": 23.938812500091444,
+              "first_cold_wall_ms": 24.1086420001011,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 1,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 27.25445556640625,
+              "wall_ms": 27.26913100013917,
+              "first_cold_wall_ms": 27.647107999655418,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_ms": 23.79872703552246,
+          "b_ms": 27.269125938415527,
+          "ratio": 0.8727352350518824,
+          "slots": [
+            {
+              "block": 2,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 23.81975746154785,
+              "wall_ms": 23.837008000100468,
+              "first_cold_wall_ms": 23.99461299955874,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 27.262475967407227,
+              "wall_ms": 27.286585500405636,
+              "first_cold_wall_ms": 27.609789000052842,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 27.275775909423828,
+              "wall_ms": 27.30114549967766,
+              "first_cold_wall_ms": 27.567498999815143,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 2,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 23.77769660949707,
+              "wall_ms": 23.792763499841385,
+              "first_cold_wall_ms": 23.92690200031211,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_ms": 23.87027645111084,
+          "b_ms": 27.257875442504883,
+          "ratio": 0.8757203583771774,
+          "slots": [
+            {
+              "block": 3,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 27.267995834350586,
+              "wall_ms": 27.285585499612353,
+              "first_cold_wall_ms": 27.523509000275226,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 23.9180965423584,
+              "wall_ms": 23.936837500059482,
+              "first_cold_wall_ms": 24.049202000242076,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 23.82245635986328,
+              "wall_ms": 23.83922299986807,
+              "first_cold_wall_ms": 24.030732000028365,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 3,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 27.24775505065918,
+              "wall_ms": 27.262561000043206,
+              "first_cold_wall_ms": 27.557799000533123,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_ms": 23.858426094055176,
+          "b_ms": 27.225616455078125,
+          "ratio": 0.8763227136994762,
+          "slots": [
+            {
+              "block": 4,
+              "slot": 0,
+              "mode": "A",
+              "gpu_ms": 23.8933162689209,
+              "wall_ms": 23.908248000225285,
+              "first_cold_wall_ms": 24.054431999502413,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 1,
+              "mode": "B",
+              "gpu_ms": 27.242996215820312,
+              "wall_ms": 27.25845599979948,
+              "first_cold_wall_ms": 27.548908999960986,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 2,
+              "mode": "B",
+              "gpu_ms": 27.208236694335938,
+              "wall_ms": 27.223745999890525,
+              "first_cold_wall_ms": 27.503068999976676,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 4,
+              "slot": 3,
+              "mode": "A",
+              "gpu_ms": 23.823535919189453,
+              "wall_ms": 23.838827999952628,
+              "first_cold_wall_ms": 24.04095200017764,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_ms": 23.812225341796875,
+          "b_ms": 27.2487154006958,
+          "ratio": 0.8738843278163794,
+          "slots": [
+            {
+              "block": 5,
+              "slot": 0,
+              "mode": "B",
+              "gpu_ms": 27.225515365600586,
+              "wall_ms": 27.240255999913643,
+              "first_cold_wall_ms": 27.552049000405532,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 1,
+              "mode": "A",
+              "gpu_ms": 23.805435180664062,
+              "wall_ms": 23.819493500013778,
+              "first_cold_wall_ms": 24.130132000209414,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 2,
+              "mode": "A",
+              "gpu_ms": 23.819015502929688,
+              "wall_ms": 23.837788000037108,
+              "first_cold_wall_ms": 24.114550999911444,
+              "peak_alloc_mib": 281.9736328125,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  0,
+                  12589056,
+                  6176,
+                  50380928
+                ]
+              ]
+            },
+            {
+              "block": 5,
+              "slot": 3,
+              "mode": "B",
+              "gpu_ms": 27.271915435791016,
+              "wall_ms": 27.288930500162678,
+              "first_cold_wall_ms": 27.560468999581644,
+              "peak_alloc_mib": 319.5634765625,
+              "scratch": [
+                [
+                  0,
+                  0,
+                  0,
+                  12589056,
+                  12589056,
+                  12589056,
+                  12589056,
+                  205856,
+                  89796736
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "device": "AMD Radeon RX 6900 XT",
+  "build_before": {
+    "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+    "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+    "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+    "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+    "cpp_extension": {
+      "source_sha256": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+      "source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "compile_command": [
+        "g++",
+        "-O3",
+        "-fPIC",
+        "-std=c++17",
+        "-D__HIP_PLATFORM_AMD__",
+        "-DUSE_ROCM",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-isystem",
+        "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+        "-c",
+        "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+      ],
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "cxx11_abi": true,
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "hip_library_sha256": {
+        "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "link_command": [
+        "g++",
+        "-shared",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+        "-L~/rdna2-diffusion-sage-hip/src",
+        "-lrdna2_diffusion",
+        "-lrdna2_attention_v3",
+        "-lrdna2_idol_attention_v3",
+        "-lrdna2_attention_v4",
+        "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-ltorch",
+        "-ltorch_python",
+        "-lc10",
+        "-lc10_hip",
+        "-Wl,-rpath,$ORIGIN/../..",
+        "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "compile_reused": false,
+      "compile_stderr_bytes": 0,
+      "link_stderr_bytes": 0,
+      "build_wall_s": 10.411469237999881,
+      "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "extension_exists": true,
+      "actual_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "manifest_exists": true,
+      "manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+      "loaded": false,
+      "loaded_extension_path": null,
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "actual_source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "source_files_match_manifest": true,
+      "extension_matches_manifest": true
+    }
+  },
+  "build_after": {
+    "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+    "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+    "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+    "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+    "cpp_extension": {
+      "source_sha256": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+      "source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "compile_command": [
+        "g++",
+        "-O3",
+        "-fPIC",
+        "-std=c++17",
+        "-D__HIP_PLATFORM_AMD__",
+        "-DUSE_ROCM",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-isystem",
+        "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+        "-c",
+        "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+      ],
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "cxx11_abi": true,
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "hip_library_sha256": {
+        "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "link_command": [
+        "g++",
+        "-shared",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+        "-L~/rdna2-diffusion-sage-hip/src",
+        "-lrdna2_diffusion",
+        "-lrdna2_attention_v3",
+        "-lrdna2_idol_attention_v3",
+        "-lrdna2_attention_v4",
+        "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-ltorch",
+        "-ltorch_python",
+        "-lc10",
+        "-lc10_hip",
+        "-Wl,-rpath,$ORIGIN/../..",
+        "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "compile_reused": false,
+      "compile_stderr_bytes": 0,
+      "link_stderr_bytes": 0,
+      "build_wall_s": 10.411469237999881,
+      "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "extension_exists": true,
+      "actual_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "manifest_exists": true,
+      "manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+      "loaded": true,
+      "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "actual_source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "source_files_match_manifest": true,
+      "extension_matches_manifest": true
+    }
+  },
+  "immutable_hashes_before": {
+    "hip_libraries": {
+      "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+      "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+      "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+      "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+    },
+    "cpp_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+    "cpp_manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+    "cpp_source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+      "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+      "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+    }
+  },
+  "immutable_hashes_after": {
+    "hip_libraries": {
+      "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+      "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+      "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+      "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+    },
+    "cpp_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+    "cpp_manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+    "cpp_source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+      "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+      "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+    }
+  }
+}

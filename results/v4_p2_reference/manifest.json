@@ -1,0 +1,10 @@
+{
+  "base_commit": "c767a6b",
+  "libraries": {
+    "librdna2_diffusion.so": "3c494bac3a2b8fc4c05a434d6dd3aa2227e2f4de6d1caf1cf539bfb559511fb9",
+    "librdna2_attention_v3.so": "abeef7b8913a409c22c5a13067b62d7b8a38d754d749c8115c663601995f8b27",
+    "librdna2_idol_attention_v3.so": "1aba278201f414381984855dd289460ff77375af89fd680d4abf7229ca8987b6",
+    "librdna2_sage_flash_d64_v2.so": "111f9e7a62314365458db474017b5a8a044939c1877874043400f618949eb11c"
+  },
+  "vram_used_bytes": 17182720
+}

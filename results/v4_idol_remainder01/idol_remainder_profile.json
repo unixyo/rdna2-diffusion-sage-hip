@@ -1,0 +1,1780 @@
+{
+  "method": "nested CUDA events over every complete denoiser forward",
+  "timing_not_for_speedup": true,
+  "limitations": "Python hooks and CUDA event insertion add overhead; unclassified includes modulation, residuals, tensor layout, dispatch gaps and other ops.",
+  "denoiser_forward_calls": 1,
+  "recorded_regions": 865,
+  "denoiser_gpu_event_ms": 984.0855712890625,
+  "attention_exclusive_ms": 606.7040703296661,
+  "non_attention_exclusive_ms": 377.38150095939636,
+  "attention_fraction": 0.6165155633111652,
+  "categories": {
+    "denoiser_unclassified": {
+      "calls": 1,
+      "inclusive_ms": 984.0855712890625,
+      "exclusive_ms": 16.66211421508342,
+      "exclusive_fraction": 0.016931570486555927
+    },
+    "linear": {
+      "calls": 206,
+      "inclusive_ms": 268.41909726522863,
+      "exclusive_ms": 1.9115574397146702,
+      "exclusive_fraction": 0.001942470752020786
+    },
+    "linear_matmul": {
+      "calls": 206,
+      "inclusive_ms": 266.50753982551396,
+      "exclusive_ms": 266.50753982551396,
+      "exclusive_fraction": 0.2708174447435637
+    },
+    "rope": {
+      "calls": 84,
+      "inclusive_ms": 59.50274485349655,
+      "exclusive_ms": 39.89378785341978,
+      "exclusive_fraction": 0.040538941955182366
+    },
+    "norm": {
+      "calls": 226,
+      "inclusive_ms": 52.81801600661129,
+      "exclusive_ms": 32.87406207900494,
+      "exclusive_fraction": 0.033405694624648256
+    },
+    "rms_normalize": {
+      "calls": 56,
+      "inclusive_ms": 12.06719896197319,
+      "exclusive_ms": 12.06719896197319,
+      "exclusive_fraction": 0.012262347212515531
+    },
+    "attention": {
+      "calls": 28,
+      "inclusive_ms": 606.7040703296661,
+      "exclusive_ms": 606.7040703296661,
+      "exclusive_fraction": 0.6165155633111652
+    },
+    "mlp_activation": {
+      "calls": 29,
+      "inclusive_ms": 174.44997633993626,
+      "exclusive_ms": 0.5150406137108803,
+      "exclusive_fraction": 0.0005233697441943225
+    },
+    "gelu": {
+      "calls": 29,
+      "inclusive_ms": 6.950199970975518,
+      "exclusive_ms": 6.950199970975518,
+      "exclusive_fraction": 0.007062597170154003
+    }
+  },
+  "attention_shapes": [
+    {
+      "batch": 1,
+      "heads": 16,
+      "Sq": 4101,
+      "Sk": 4101,
+      "head_dim": 64,
+      "dtype": "torch.float16",
+      "calls": 2
+    },
+    {
+      "batch": 1,
+      "heads": 16,
+      "Sq": 8192,
+      "Sk": 8192,
+      "head_dim": 64,
+      "dtype": "torch.float16",
+      "calls": 2
+    },
+    {
+      "batch": 1,
+      "heads": 16,
+      "Sq": 12294,
+      "Sk": 12294,
+      "head_dim": 64,
+      "dtype": "torch.float16",
+      "calls": 24
+    }
+  ],
+  "instrumented_forward_host_span_s": 0.03403394599990861,
+  "operation_shapes": [
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            4096
+          ],
+          "stride": [
+            50356224,
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 24,
+      "inclusive_ms": 80.10900664329529
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            1024
+          ],
+          "stride": [
+            12589056,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            4096,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            4096
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 24,
+      "inclusive_ms": 73.33189415931702
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            1024
+          ],
+          "stride": [
+            12589056,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            3072,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            3072
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 24,
+      "inclusive_ms": 55.35569643974304
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            1024
+          ],
+          "stride": [
+            12589056,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 24,
+      "inclusive_ms": 20.290393114089966
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            1024
+          ],
+          "stride": [
+            12589056,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            128,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        "None"
+      ],
+      "kwargs": {},
+      "calls": 48,
+      "inclusive_ms": 13.671079874038696
+    },
+    {
+      "category": "rms_normalize",
+      "operation": "normalize",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            16,
+            64
+          ],
+          "stride": [
+            12589056,
+            1024,
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "dim": "-1"
+      },
+      "calls": 48,
+      "inclusive_ms": 11.088279947638512
+    },
+    {
+      "category": "gelu",
+      "operation": "gelu",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            4096
+          ],
+          "stride": [
+            50356224,
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "approximate": "tanh"
+      },
+      "calls": 24,
+      "inclusive_ms": 6.577399969100952
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            4096
+          ],
+          "stride": [
+            33554432,
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 4.3977978229522705
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            1024
+          ],
+          "stride": [
+            8388608,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            4096,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            4096
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 3.9564379453659058
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            1024
+          ],
+          "stride": [
+            8388608,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            3072,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            3072
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 3.060078978538513
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            4096
+          ],
+          "stride": [
+            16797696,
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 2.4586799144744873
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            1024
+          ],
+          "stride": [
+            4199424,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            4096,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            4096
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 2.156358003616333
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            1024
+          ],
+          "stride": [
+            4199424,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            3072,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            3072
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 1.729718029499054
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            12294,
+            128
+          ],
+          "stride": [
+            1573632,
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            48,
+            128
+          ],
+          "stride": [
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        "None"
+      ],
+      "kwargs": {},
+      "calls": 24,
+      "inclusive_ms": 1.2333199940621853
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            1024
+          ],
+          "stride": [
+            8388608,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 1.1574400067329407
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            1280
+          ],
+          "stride": [
+            5249280,
+            1280,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            1280
+          ],
+          "stride": [
+            1280,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.7315189838409424
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            1024
+          ],
+          "stride": [
+            4199424,
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 0.6608400046825409
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            1024
+          ],
+          "stride": [
+            8388608,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            128,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        "None"
+      ],
+      "kwargs": {},
+      "calls": 4,
+      "inclusive_ms": 0.6373599916696548
+    },
+    {
+      "category": "rms_normalize",
+      "operation": "normalize",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            16,
+            64
+          ],
+          "stride": [
+            8388608,
+            1024,
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "dim": "-1"
+      },
+      "calls": 4,
+      "inclusive_ms": 0.6074390113353729
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            1024
+          ],
+          "stride": [
+            4199424,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            128,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        "None"
+      ],
+      "kwargs": {},
+      "calls": 4,
+      "inclusive_ms": 0.4142799973487854
+    },
+    {
+      "category": "rms_normalize",
+      "operation": "normalize",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            16,
+            64
+          ],
+          "stride": [
+            4199424,
+            1024,
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "dim": "-1"
+      },
+      "calls": 4,
+      "inclusive_ms": 0.3714800029993057
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            16
+          ],
+          "stride": [
+            131072,
+            16,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            16
+          ],
+          "stride": [
+            16,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.28415998816490173
+    },
+    {
+      "category": "gelu",
+      "operation": "gelu",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            4096
+          ],
+          "stride": [
+            33554432,
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "approximate": "tanh"
+      },
+      "calls": 2,
+      "inclusive_ms": 0.23043999820947647
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            1024
+          ],
+          "stride": [
+            8388608,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            16,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            16
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.18515999615192413
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            6144,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            6144
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.15175999701023102
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            128
+          ],
+          "stride": [
+            524928,
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            128
+          ],
+          "stride": [
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.14428000152111053
+    },
+    {
+      "category": "gelu",
+      "operation": "gelu",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            4096
+          ],
+          "stride": [
+            16797696,
+            4096,
+            1
+          ],
+          "dtype": "torch.float16",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "approximate": "tanh"
+      },
+      "calls": 2,
+      "inclusive_ms": 0.13332000374794006
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            8192,
+            128
+          ],
+          "stride": [
+            1048576,
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            48,
+            128
+          ],
+          "stride": [
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        "None"
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 0.0910399965941906
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            4101,
+            128
+          ],
+          "stride": [
+            524928,
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            48,
+            128
+          ],
+          "stride": [
+            128,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        "None"
+      ],
+      "kwargs": {},
+      "calls": 2,
+      "inclusive_ms": 0.07076000049710274
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.06272000074386597
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            256
+          ],
+          "stride": [
+            256,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            256
+          ],
+          "stride": [
+            256,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.058159999549388885
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "stride": [
+            1024,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.0464400015771389
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "stride": [
+            1024,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            5,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            5
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.04408000037074089
+    },
+    {
+      "category": "linear_matmul",
+      "operation": "linear",
+      "args": [
+        {
+          "shape": [
+            1,
+            1,
+            5
+          ],
+          "stride": [
+            5,
+            5,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024,
+            5
+          ],
+          "stride": [
+            5,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {},
+      "calls": 1,
+      "inclusive_ms": 0.017079999670386314
+    },
+    {
+      "category": "gelu",
+      "operation": "gelu",
+      "args": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "stride": [
+            1024,
+            1024,
+            1
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0"
+        }
+      ],
+      "kwargs": {
+        "approximate": "tanh"
+      },
+      "calls": 1,
+      "inclusive_ms": 0.009039999917149544
+    }
+  ],
+  "library": {
+    "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+    "so_sha256": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+    "so_mtime": 1795845936.4429414,
+    "so_bytes": 3233648,
+    "backend": "cpp",
+    "backends": {
+      "gemm": "cpp",
+      "convrot": "cpp",
+      "attention_v3": "cpp",
+      "idol_attention_v3": "cpp"
+    },
+    "libraries": {
+      "diffusion": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "mtime": 1795845936.4429414,
+        "bytes": 3233648
+      },
+      "attention_v3": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "mtime": 1795845914.7852602,
+        "bytes": 874648
+      },
+      "idol_attention_v3": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "mtime": 1795845938.4283104,
+        "bytes": 229560
+      },
+      "attention_v4": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+        "exists": true,
+        "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+        "mtime": 1795845918.0770621,
+        "bytes": 411816
+      }
+    },
+    "cpp_extension": {
+      "source_sha256": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+      "source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "compile_command": [
+        "g++",
+        "-O3",
+        "-fPIC",
+        "-std=c++17",
+        "-D__HIP_PLATFORM_AMD__",
+        "-DUSE_ROCM",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-isystem",
+        "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+        "-c",
+        "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+      ],
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "cxx11_abi": true,
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "hip_library_sha256": {
+        "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "link_command": [
+        "g++",
+        "-shared",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+        "-L~/rdna2-diffusion-sage-hip/src",
+        "-lrdna2_diffusion",
+        "-lrdna2_attention_v3",
+        "-lrdna2_idol_attention_v3",
+        "-lrdna2_attention_v4",
+        "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-ltorch",
+        "-ltorch_python",
+        "-lc10",
+        "-lc10_hip",
+        "-Wl,-rpath,$ORIGIN/../..",
+        "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "compile_reused": false,
+      "compile_stderr_bytes": 0,
+      "link_stderr_bytes": 0,
+      "build_wall_s": 10.411469237999881,
+      "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "extension_exists": true,
+      "actual_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+      "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "manifest_exists": true,
+      "manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+      "loaded": true,
+      "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "actual_source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "source_files_match_manifest": true,
+      "extension_matches_manifest": true,
+      "actual_hip_library_sha256": {
+        "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "hip_libraries_match_manifest": true
+    }
+  },
+  "attention_runtime": {
+    "api": "hip_idol_sage_attention_strided",
+    "backend": "cpp",
+    "selected_attention_library": {
+      "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+      "exists": true,
+      "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+      "mtime": 1795845938.4283104,
+      "bytes": 229560
+    },
+    "library_metadata": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+      "so_mtime": 1795845936.4429414,
+      "so_bytes": 3233648,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+          "mtime": 1795845936.4429414,
+          "bytes": 3233648
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795845914.7852602,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795845938.4283104,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795845918.0770621,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.411469237999881,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "54472c7d5c80ba65f125902756e1dfed20a68e2732b83286c711be5408f9d4d5",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "55233da921a5c4a7fd6703cd0740471d691a4966a1fead9fdafc35f6f51b0c18",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "70349cdf004c287c28352e3d3c232184e696d0d223ee5e8da2d7af0a96b05edc",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "717da74d3c7e6394648c54eb94a423eabbd8ad99b1ddba729596d8982d193111",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    }
+  },
+  "output_sha256": {
+    "latent": "8b7516243fde97a1ae329663ff073167b54121f492857f1b171305c69095bb22",
+    "camera": "48fb492b15ad65415a9b955100a7aea4470c93c191aba05863ee50beb6e7254b"
+  },
+  "peak_alloc_mib": 1181.603515625
+}

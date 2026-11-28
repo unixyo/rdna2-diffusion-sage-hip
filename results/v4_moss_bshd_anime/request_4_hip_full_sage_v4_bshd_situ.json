@@ -1,0 +1,122 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "moss_image_sft_4step_v2.0.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "3": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "lora_name": "MOSS-Image-Anime-LoRA-ComfyUI.safetensors",
+      "strength_model": 0.7
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "type": "moss_image"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "text": "A gorgeous original adult (23-year-old) anime fantasy alchemist girl, high-quality Japanese 2D anime game key visual. Three-quarter body portrait from thighs up, expressive large sparkling turquoise eyes, softly smiling face, delicate nose, long silver-lavender hair in flowing twin tails tied with small star ribbons, one hand carefully holding a little luminous cyan glass potion bottle and the other hand gently resting at her waist. An elaborate navy blue and cream magical academy outfit with turquoise and gold accents, capelet, pleated skirt, embroidered star motifs, small moon pendant. Beautiful fantasy academy rooftop at golden-hour sunset with subtle magical sparkles. Immaculate clean anime line art, polished flat cel shading, hand-painted colorful background, charming moe character design, detailed fabric and hair, coherent anatomy and five-fingered hand, sharp face, vibrant color. This is a hand-drawn anime illustration, NOT a photograph or 3D render. No text, no watermark."
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 768,
+      "height": 1152,
+      "batch_size": 1
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "3",
+        0
+      ],
+      "seed": 42,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "latent_image": [
+        "7",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "10",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae_small.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "9",
+        0
+      ],
+      "filename_prefix": "moss_ab_4_hip_full_sage_v4_bshd_situ"
+    }
+  }
+}

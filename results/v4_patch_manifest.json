@@ -1,0 +1,719 @@
+{
+  "artifact_revision": "final_after_moss_short_dispatch",
+  "base_commit": "c767a6bcbed3e37f8bf01d1960b2f65be45bd296",
+  "base_revision": "c767a6b",
+  "branch": "main",
+  "construction": {
+    "actual_patch_application": false,
+    "gpu_execution": false,
+    "new": "git diff --no-index /dev/null <path> with explicit a/b headers",
+    "prior_patch_and_manifest_preserved": true,
+    "source_files_edited": false,
+    "staged_or_committed": false,
+    "tracked": "git diff HEAD with full-index and explicit a/b prefixes"
+  },
+  "coverage": {
+    "all_modified_new_code_in_requested_scope_covered": true,
+    "ignored_bench_src_code_omissions": [],
+    "missing_paths": [],
+    "new_bench_src_code": [
+      "bench/bench_gemm_v4.py",
+      "bench/bench_moss_layout_v4.py",
+      "bench/bench_v4_idol_linear.py",
+      "bench/freeze_v4.py",
+      "bench/make_v4_visual_sheets.py",
+      "bench/profile_v4_remainders.py",
+      "bench/test_gemm_v4_cpp.py",
+      "bench/test_sage2_v4.py",
+      "bench/v4_idol_linear.py",
+      "bench/v4_prefix_cache.py",
+      "bench/v4_runtime.py",
+      "bench/v4_vae.py",
+      "src/rdna2_attention_v4.hip",
+      "src/rdna2_gemm_lds_only_v4.inc",
+      "src/rdna2_gemm_v4.inc",
+      "src/rdna2_gemm_wide_v4.inc",
+      "src/rdna2_sage2_cpp.inc"
+    ],
+    "tracked_modified_code": [
+      ".gitignore",
+      "bench/bench_idol_50step_ab.py",
+      "bench/bench_idol_e2e.py",
+      "bench/bench_moss_e2e.py",
+      "bench/bench_qwen_e2e.py",
+      "bench/build_cpp.py",
+      "bench/summarize_build.py",
+      "src/rdna2_diffusion.hip",
+      "src/rdna2_hip_cpp.cpp",
+      "src/rdna2_hip_ops.py"
+    ],
+    "unexpected_patch_paths": []
+  },
+  "created_utc": "2026-11-28T07:04:39.889311+00:00",
+  "diff_stat": {
+    "added_lines": 4767,
+    "files": [
+      {
+        "added": 3,
+        "path": ".gitignore",
+        "removed": 0
+      },
+      {
+        "added": 10,
+        "path": "bench/bench_idol_50step_ab.py",
+        "removed": 7
+      },
+      {
+        "added": 6,
+        "path": "bench/bench_idol_e2e.py",
+        "removed": 3
+      },
+      {
+        "added": 173,
+        "path": "bench/bench_moss_e2e.py",
+        "removed": 10
+      },
+      {
+        "added": 136,
+        "path": "bench/bench_qwen_e2e.py",
+        "removed": 16
+      },
+      {
+        "added": 4,
+        "path": "bench/build_cpp.py",
+        "removed": 4
+      },
+      {
+        "added": 23,
+        "path": "bench/summarize_build.py",
+        "removed": 6
+      },
+      {
+        "added": 3,
+        "path": "src/rdna2_diffusion.hip",
+        "removed": 0
+      },
+      {
+        "added": 34,
+        "path": "src/rdna2_hip_cpp.cpp",
+        "removed": 4
+      },
+      {
+        "added": 47,
+        "path": "src/rdna2_hip_ops.py",
+        "removed": 0
+      },
+      {
+        "added": 298,
+        "path": "bench/bench_gemm_v4.py",
+        "removed": 0
+      },
+      {
+        "added": 140,
+        "path": "bench/bench_moss_layout_v4.py",
+        "removed": 0
+      },
+      {
+        "added": 218,
+        "path": "bench/bench_v4_idol_linear.py",
+        "removed": 0
+      },
+      {
+        "added": 209,
+        "path": "bench/freeze_v4.py",
+        "removed": 0
+      },
+      {
+        "added": 386,
+        "path": "bench/make_v4_visual_sheets.py",
+        "removed": 0
+      },
+      {
+        "added": 359,
+        "path": "bench/profile_v4_remainders.py",
+        "removed": 0
+      },
+      {
+        "added": 277,
+        "path": "bench/test_gemm_v4_cpp.py",
+        "removed": 0
+      },
+      {
+        "added": 386,
+        "path": "bench/test_sage2_v4.py",
+        "removed": 0
+      },
+      {
+        "added": 205,
+        "path": "bench/v4_idol_linear.py",
+        "removed": 0
+      },
+      {
+        "added": 101,
+        "path": "bench/v4_prefix_cache.py",
+        "removed": 0
+      },
+      {
+        "added": 166,
+        "path": "bench/v4_runtime.py",
+        "removed": 0
+      },
+      {
+        "added": 51,
+        "path": "bench/v4_vae.py",
+        "removed": 0
+      },
+      {
+        "added": 636,
+        "path": "src/rdna2_attention_v4.hip",
+        "removed": 0
+      },
+      {
+        "added": 239,
+        "path": "src/rdna2_gemm_lds_only_v4.inc",
+        "removed": 0
+      },
+      {
+        "added": 315,
+        "path": "src/rdna2_gemm_v4.inc",
+        "removed": 0
+      },
+      {
+        "added": 231,
+        "path": "src/rdna2_gemm_wide_v4.inc",
+        "removed": 0
+      },
+      {
+        "added": 111,
+        "path": "src/rdna2_sage2_cpp.inc",
+        "removed": 0
+      }
+    ],
+    "removed_lines": 50
+  },
+  "exclusions": {
+    "binaries_and_cache_not_in_patch": true,
+    "documentation_paths_at_snapshot": [
+      "REPORT_DIFFUSION_V4.md",
+      "bench/v4_profile_notes.md",
+      "docs/v4_attention_design.md",
+      "experiments/sage_v4_d64_bm64_trial.md",
+      "experiments/v4_gemm/README.md",
+      "experiments/v4_moss_bshd/README.md",
+      "experiments/v4_moss_short/README.md",
+      "results/v4_visual_final/IDOL_VISUAL_REVIEW.md",
+      "results/v4_visual_final/MOSS_BSHD_VISUAL_REVIEW.md",
+      "results/v4_visual_final/MOSS_VISUAL_REVIEW.md",
+      "results/v4_visual_final/QWEN_VISUAL_REVIEW.md",
+      "results/v4_visual_final/VAE_VISUAL_REVIEW.md"
+    ],
+    "experimental_backup": "experiments/sage_v4_bm128_pre_d64_trial.hip",
+    "experimental_backup_reason": "Pre-trial snapshot, not referenced by the runtime or build",
+    "other_changed_code_outside_requested_scope": [
+      "experiments/sage_v4_bm128_pre_d64_trial.hip",
+      "experiments/v4_gemm/inspect_isa.py",
+      "experiments/v4_moss_bshd/bench_layout.py",
+      "experiments/v4_moss_bshd/bench_moss_e2e.base.py",
+      "experiments/v4_moss_bshd/bench_moss_e2e.proposed.py",
+      "experiments/v4_moss_bshd/cpu_contract_review.py",
+      "experiments/v4_moss_short/bench_moss_e2e.base.py",
+      "experiments/v4_moss_short/bench_moss_e2e.proposed.py",
+      "experiments/v4_moss_short/cpu_contract_review.py",
+      "results/analyze_v4_final_e2e.py",
+      "results/analyze_v4_moss_bshd.py",
+      "results/analyze_v4_moss_short.py",
+      "results/create_v4_code_patch.py",
+      "results/create_v4_code_patch_final.py",
+      "results/summarize_v4_moss512_diagnostic.py",
+      "results/v4_freeze_cpu_probe/verify_freeze.py"
+    ],
+    "policy": [
+      "All results/ data, logs, analysis scripts and manifests",
+      "REPORT_DIFFUSION_V4.md and all Markdown documentation",
+      "Binaries, object files, build logs, caches and Python bytecode",
+      "Experimental HIP backup and non-runtime experiment inspection tools",
+      "Unmodified base files, already supplied by c767a6b"
+    ]
+  },
+  "files": [
+    {
+      "base_sha256": "862a55968a06eddc74c4e5a631bb1ba22c11e660fde6b2076966c7408a31e28e",
+      "change": "modified",
+      "mode": "0o664",
+      "path": ".gitignore",
+      "sha256": "743e1acff29491665bac826a2e8e450b242d5876b6ab0de0b2ada5bb152424c7",
+      "size_bytes": 652
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/bench_gemm_v4.py",
+      "sha256": "e8768455892ae575700fcb25f762ba1caa32eaf3eddfc9223085bb7dfee1fc85",
+      "size_bytes": 15109
+    },
+    {
+      "base_sha256": "059d41bf7cf9c9d2cc730267d167596a7b80d42d10d0d474e48146f8bc3d3393",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "bench/bench_idol_50step_ab.py",
+      "sha256": "0e275ea366a98a4d2bcf746bba822541c872a94984573282aabe9cde6b1f2f35",
+      "size_bytes": 20901
+    },
+    {
+      "base_sha256": "4d0280581d65c351b874008a1ec97d22d4ee7fd615104bbe9fd7cf7f4a8b3cc6",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "bench/bench_idol_e2e.py",
+      "sha256": "0dcd198e068448a02985da41a952d8c9532af76f8a288f1c5aa1e2b82f8ae59e",
+      "size_bytes": 5998
+    },
+    {
+      "base_sha256": "6b574e6155f6e12339d87f09e3c9b213a82a870f6ade1baabd0a6c8be826ed5d",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "bench/bench_moss_e2e.py",
+      "sha256": "7177da7142d76cd19898590e36f5922bd0989c9b4f3fe62bf32f00e9bb1de355",
+      "size_bytes": 42601
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/bench_moss_layout_v4.py",
+      "sha256": "96b1d20df024d0cd0170c0892e6de76391b336c853a689a8560c1539c5249c08",
+      "size_bytes": 7709
+    },
+    {
+      "base_sha256": "7458f95b388d0c3c2f7c39b95f1d1916abb1fc78ad27a7dbc5c995fb1abefc6f",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "bench/bench_qwen_e2e.py",
+      "sha256": "0124a93d0842071bcec95922861664ca287f84c12d78805c7f82fb6678131ae2",
+      "size_bytes": 47334
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/bench_v4_idol_linear.py",
+      "sha256": "d4db0a4755b5310059dbc322d020019775d221f070ecb65ef9e761e7f629300e",
+      "size_bytes": 11920
+    },
+    {
+      "base_sha256": "a401851540d901ce39cfd67bb901cdec2fd95436d1cb77ed95a55aca30df9a14",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "bench/build_cpp.py",
+      "sha256": "1f7c75dc8256bf35f6e6c7ff811f4f981a38b03b942954995e80fdf21f8d22d3",
+      "size_bytes": 5469
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/freeze_v4.py",
+      "sha256": "57a38291a4d5d344fa822efe550c6b5ccc614dc9fb03fa85c83ce7d84232dc3c",
+      "size_bytes": 9637
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/make_v4_visual_sheets.py",
+      "sha256": "a08298c47f97b802af9ecc0fe512204bcfba29ae401a943cc8e8f5dde000be04",
+      "size_bytes": 19397
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/profile_v4_remainders.py",
+      "sha256": "adb4eca35d981ebd67048c5d1c715d71251ee0645b2b35332ffdafaedab7395e",
+      "size_bytes": 19085
+    },
+    {
+      "base_sha256": "95cb85daf7b7500cafac05ada3f1db740ce5b6f1da3913e51b03ef69d6eda64f",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "bench/summarize_build.py",
+      "sha256": "57ab7f8e4241985a725bb87a91188c1dc15a0f33b63e250fadc9fd84dc29e08b",
+      "size_bytes": 9738
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/test_gemm_v4_cpp.py",
+      "sha256": "c00b6e43db3fff24fd4a08c2c4e850960a39c62a193293e157c0129dc9762c91",
+      "size_bytes": 15060
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/test_sage2_v4.py",
+      "sha256": "0364ab17780abd2242ad1b86ad7d63bf0699cc5a673131c4fbbe9449c7efcdd4",
+      "size_bytes": 17855
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/v4_idol_linear.py",
+      "sha256": "e7bf3ccf5008e5efd9d907e0a6bfe334056a167faece1ae98dc4c2314afcedce",
+      "size_bytes": 10854
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/v4_prefix_cache.py",
+      "sha256": "062647e2c87eb0ef97703f5a7ac6333611bc63195bcbf968ad5cd0510b93cb65",
+      "size_bytes": 4908
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/v4_runtime.py",
+      "sha256": "6063707734767716988cfb3e189bdd2979b75842c8bbba957c5d5b2ee6c68c76",
+      "size_bytes": 7461
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "bench/v4_vae.py",
+      "sha256": "aa231956df25a5c689e5196d17085523377c9a0a5b0dc8b628b14c3e60ea036f",
+      "size_bytes": 2113
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "src/rdna2_attention_v4.hip",
+      "sha256": "e4a13f1c45eb8a7a7bed635688187467f4a3073a8755eba6b6a88edf4a3d3acb",
+      "size_bytes": 27265
+    },
+    {
+      "base_sha256": "ab78ec2d5f11fdea3d432bc34a7ab5cc0a7d24e356213d6e6b77ce718da19bd3",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "src/rdna2_diffusion.hip",
+      "sha256": "fe610e9a2f56e65bf57a3b8ddd40640ad8f0b430824674f945d0d0c3401346a8",
+      "size_bytes": 47425
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "src/rdna2_gemm_lds_only_v4.inc",
+      "sha256": "5e44e8c83d6a7a7257788efd793ad92cbcc2d80d376516cbb2fffcc1d8f57bb2",
+      "size_bytes": 11059
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "src/rdna2_gemm_v4.inc",
+      "sha256": "698fe9819d38c55ffb63392dfc4dfbb89e773a6d4b6c4b7d4021e3e13b332fa6",
+      "size_bytes": 15265
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "src/rdna2_gemm_wide_v4.inc",
+      "sha256": "acb4d121da5ba63c6cbf91b0225f35705a89b59171189cb78c140ee55793e0bd",
+      "size_bytes": 10734
+    },
+    {
+      "base_sha256": "3abc743435393c9b5bb62208369754ea53c72e8af67118c71fbeae5c987eb5f5",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "src/rdna2_hip_cpp.cpp",
+      "sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+      "size_bytes": 23677
+    },
+    {
+      "base_sha256": "8b12263b5f2447acea9b0935b361e44a345491d4603f46d1c5e24a90532ff82f",
+      "change": "modified",
+      "mode": "0o664",
+      "path": "src/rdna2_hip_ops.py",
+      "sha256": "64cacccf965640ef63f7b28b82c056deb0452776bf67dcb752ca74ab74fb1dad",
+      "size_bytes": 17646
+    },
+    {
+      "base_sha256": null,
+      "change": "new",
+      "mode": "0o664",
+      "path": "src/rdna2_sage2_cpp.inc",
+      "sha256": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c",
+      "size_bytes": 6026
+    }
+  ],
+  "final_frozen_manifest": {
+    "file_count": 63,
+    "path": "results/v4_moss_short_freeze/frozen_manifest.json",
+    "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253"
+  },
+  "head": "c767a6bcbed3e37f8bf01d1960b2f65be45bd296",
+  "native_build_continuity": {
+    "all_native_libraries_identical": true,
+    "all_src_and_build_files_identical": true,
+    "final_manifest": {
+      "file_count": 63,
+      "path": "results/v4_moss_short_freeze/frozen_manifest.json",
+      "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253"
+    },
+    "native_libraries_sha256": {
+      "src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+      "src/librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+      "src/librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+      "src/librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "src/librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+      "src/librdna2_sage_flash_d64_v2.so": "6d2a497c859e7b9ee718e53a3ffb5d60540a3b57f0f0c102cbdda93484a04f9b"
+    },
+    "only_added_frozen_files": [
+      "bench/bench_moss_layout_v4.py"
+    ],
+    "only_changed_existing_frozen_files": {
+      "bench/bench_moss_e2e.py": {
+        "final": "7177da7142d76cd19898590e36f5922bd0989c9b4f3fe62bf32f00e9bb1de355",
+        "original": "1c2c1894f1db9f823fb8186f9c93f3587605543670918d690ffc78dc691305a4"
+      }
+    },
+    "original_manifest": {
+      "file_count": 62,
+      "path": "results/v4_final_build/frozen_manifest.json",
+      "sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75"
+    },
+    "removed_frozen_files": [],
+    "unchanged_src_and_build_file_count": 21
+  },
+  "patch": {
+    "path": "DIFFUSION_V4_CODE.patch",
+    "path_count": 27,
+    "sha256": "1e201638aff7eb7f33534686aea5afae4e7ae8ae4e8cc446196d13433c39d192",
+    "size_bytes": 280757
+  },
+  "paths": [
+    ".gitignore",
+    "bench/bench_gemm_v4.py",
+    "bench/bench_idol_50step_ab.py",
+    "bench/bench_idol_e2e.py",
+    "bench/bench_moss_e2e.py",
+    "bench/bench_moss_layout_v4.py",
+    "bench/bench_qwen_e2e.py",
+    "bench/bench_v4_idol_linear.py",
+    "bench/build_cpp.py",
+    "bench/freeze_v4.py",
+    "bench/make_v4_visual_sheets.py",
+    "bench/profile_v4_remainders.py",
+    "bench/summarize_build.py",
+    "bench/test_gemm_v4_cpp.py",
+    "bench/test_sage2_v4.py",
+    "bench/v4_idol_linear.py",
+    "bench/v4_prefix_cache.py",
+    "bench/v4_runtime.py",
+    "bench/v4_vae.py",
+    "src/rdna2_attention_v4.hip",
+    "src/rdna2_diffusion.hip",
+    "src/rdna2_gemm_lds_only_v4.inc",
+    "src/rdna2_gemm_v4.inc",
+    "src/rdna2_gemm_wide_v4.inc",
+    "src/rdna2_hip_cpp.cpp",
+    "src/rdna2_hip_ops.py",
+    "src/rdna2_sage2_cpp.inc"
+  ],
+  "previous_revision": {
+    "artifacts": [
+      {
+        "original_path": "DIFFUSION_V4_CODE.patch",
+        "path": "results/v4_patch_v1/DIFFUSION_V4_CODE.patch",
+        "sha256": "8fc8173201600aee71a183ada5c8a939dadfb377a646d7cc272b59a4151c09c0",
+        "size_bytes": 262228
+      },
+      {
+        "original_path": "results/v4_patch_manifest.json",
+        "path": "results/v4_patch_v1/v4_patch_manifest.json",
+        "sha256": "436103545b7e34011445d09cd28d8fc6924796c71c8f08807164941db461fbfa",
+        "size_bytes": 17054
+      }
+    ],
+    "preserved_before_regeneration": true
+  },
+  "root": "~/rdna2-diffusion-sage-hip",
+  "schema_version": 2,
+  "verification": {
+    "covered_source_hashes_unchanged": true,
+    "final_63_file_freeze_unchanged": true,
+    "freeze_after": {
+      "actual_file_count": 63,
+      "changed": {},
+      "errors": [],
+      "expected_file_count": 63,
+      "git_changed": {},
+      "missing": [],
+      "passed": true,
+      "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_short_freeze/frozen_manifest.json",
+      "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253",
+      "unexpected": []
+    },
+    "freeze_before": {
+      "actual_file_count": 63,
+      "changed": {},
+      "errors": [],
+      "expected_file_count": 63,
+      "git_changed": {},
+      "missing": [],
+      "passed": true,
+      "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_short_freeze/frozen_manifest.json",
+      "sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253",
+      "unexpected": []
+    },
+    "git_apply_reverse_check": {
+      "argv": [
+        "git",
+        "apply",
+        "--reverse",
+        "--check",
+        "DIFFUSION_V4_CODE.patch"
+      ],
+      "passed": true,
+      "returncode": 0
+    },
+    "git_diff_check": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD",
+        "--",
+        ".gitignore",
+        "bench/bench_idol_50step_ab.py",
+        "bench/bench_idol_e2e.py",
+        "bench/bench_moss_e2e.py",
+        "bench/bench_qwen_e2e.py",
+        "bench/build_cpp.py",
+        "bench/summarize_build.py",
+        "src/rdna2_diffusion.hip",
+        "src/rdna2_hip_cpp.cpp",
+        "src/rdna2_hip_ops.py"
+      ],
+      "passed": true,
+      "returncode": 0
+    },
+    "head_unchanged": true,
+    "index_sha256_after": "bdd8fc2c005b985b5a383e77636dc91310d2de694f37ef54fb2349b375f0d02a",
+    "index_sha256_before": "bdd8fc2c005b985b5a383e77636dc91310d2de694f37ef54fb2349b375f0d02a",
+    "index_unchanged": true,
+    "native_build_unchanged_from_original_62_file_freeze": true,
+    "new_file_whitespace_checks": [
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/bench_gemm_v4.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/bench_moss_layout_v4.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/bench_v4_idol_linear.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/freeze_v4.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/make_v4_visual_sheets.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/profile_v4_remainders.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/test_gemm_v4_cpp.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/test_sage2_v4.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/v4_idol_linear.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/v4_prefix_cache.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/v4_runtime.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "bench/v4_vae.py",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "src/rdna2_attention_v4.hip",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "src/rdna2_gemm_lds_only_v4.inc",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "src/rdna2_gemm_v4.inc",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "src/rdna2_gemm_wide_v4.inc",
+        "returncode": 1
+      },
+      {
+        "diagnostics": "",
+        "passed": true,
+        "path": "src/rdna2_sage2_cpp.inc",
+        "returncode": 1
+      }
+    ],
+    "no_binary_hunks": true
+  }
+}

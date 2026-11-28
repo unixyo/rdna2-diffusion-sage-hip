@@ -1,0 +1,107 @@
+[
+  {
+    "name": "trial_moss_short512",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "bench/v4_runtime.py",
+      "--kind",
+      "gpu",
+      "--name",
+      "trial_moss_short512",
+      "--frozen-manifest",
+      "results/v4_moss_short_freeze/frozen_manifest.json",
+      "--",
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v4_moss_short512",
+      "--workflow",
+      "sft_fast4_int8_512.json",
+      "--modes",
+      "warm,hip_full_sage_v3_situ,hip_full_sage_v3_hnd_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_hnd_situ,hip_full_sage_v4_short_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_hnd_situ",
+      "--warmup-count",
+      "4",
+      "--seed",
+      "42"
+    ],
+    "expected_candidate_coverage": {
+      "attention": 176,
+      "hnd": 176,
+      "strided": 0,
+      "p2_gemm": 672,
+      "native_situ": 168
+    }
+  },
+  {
+    "name": "trial_moss_short768",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "bench/v4_runtime.py",
+      "--kind",
+      "gpu",
+      "--name",
+      "trial_moss_short768",
+      "--frozen-manifest",
+      "results/v4_moss_short_freeze/frozen_manifest.json",
+      "--",
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v4_moss_short768",
+      "--workflow",
+      "sft_fast4_int8_768x1152.json",
+      "--modes",
+      "warm,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ",
+      "--warmup-count",
+      "3",
+      "--seed",
+      "42"
+    ],
+    "expected_candidate_coverage": {
+      "attention": 176,
+      "hnd": 8,
+      "strided": 168,
+      "p2_gemm": 672,
+      "native_situ": 168
+    }
+  },
+  {
+    "name": "trial_moss_short_anime",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "bench/v4_runtime.py",
+      "--kind",
+      "gpu",
+      "--name",
+      "trial_moss_short_anime",
+      "--frozen-manifest",
+      "results/v4_moss_short_freeze/frozen_manifest.json",
+      "--",
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/bench_moss_e2e.py",
+      "--out",
+      "results/v4_moss_short_anime",
+      "--workflow",
+      "sft_anime_style_stack_fast4_768x1152.json",
+      "--modes",
+      "warm,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ,hip_full_sage_v4_short_situ,hip_full_sage_v4_short_situ,hip_full_sage_v3_situ",
+      "--warmup-count",
+      "3",
+      "--seed",
+      "42"
+    ],
+    "expected_candidate_coverage": {
+      "attention": 176,
+      "hnd": 0,
+      "strided": 176,
+      "p2_gemm": 672,
+      "native_situ": 168
+    }
+  }
+]

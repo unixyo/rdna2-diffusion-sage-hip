@@ -1,0 +1,12 @@
+{
+  "actual_file_count": 63,
+  "changed": {},
+  "errors": [],
+  "expected_file_count": 63,
+  "git_changed": {},
+  "missing": [],
+  "passed": true,
+  "path": "~/rdna2-diffusion-sage-hip/results/v4_moss_bshd_freeze/frozen_manifest.json",
+  "sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57",
+  "unexpected": []
+}

@@ -4,7 +4,7 @@ Compares current Idol production backends (`triton_rdna2`, `sage_rdna2`) against
 Direct HIP Wave32 `hip_flash` (exact FP16) and `hip_sage` (INT8 QK + FP16 PV, FP32 acc).
 Never modifies idol-rdna2-lab01 files.
 """
-import argparse, json, os, sys, time
+import argparse, hashlib, json, os, sys, time
 from upstream_readonly import ensure_upstream_readonly, runtime_environment
 if __name__ == "__main__":
     ensure_upstream_readonly()
@@ -13,9 +13,11 @@ import torch
 from safetensors.torch import load_file
 from tensordict import TensorDict
 
-LAB = Path.home() / "DevSpace/idol-rdna2-lab01"
 REPO_DIR = Path(__file__).resolve().parent.parent
 HIP_DIR = REPO_DIR / "src"
+_DEFAULT_DEVSPACE = REPO_DIR.parents[2] if (REPO_DIR.parents[2] / "idol-rdna2-lab01").is_dir() else (Path.home() / "DevSpace")
+DEVSPACE_DIR = Path(os.environ.get("DEVSPACE_DIR", str(_DEFAULT_DEVSPACE))).expanduser()
+LAB = Path(os.environ.get("IDOL_LAB_DIR", str(DEVSPACE_DIR / "idol-rdna2-lab01"))).expanduser()
 sys.path.insert(0, str(LAB))
 sys.path.insert(0, str(LAB / "upstream"))
 sys.path.insert(0, str(LAB / "scripts"))
@@ -73,6 +75,13 @@ def main():
             layers.ATTN_BACKEND = "sage_rdna2"
             idol_sage.sdpa = make_hip_sdpa(mode)
 
+        if str(HIP_DIR) not in sys.path:
+            sys.path.insert(0, str(HIP_DIR))
+        import rdna2_hip_ops as _hops_clean
+        _hops_clean.release_cpp_scratch()
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
+
         # Warmup 1 pass + measure 3 passes median
         with torch.inference_mode():
             _ = model(noise, torch.tensor([500.0], device="cuda"), cond)
@@ -89,9 +98,13 @@ def main():
                 out_t = model(noise, torch.tensor([500.0], device="cuda"), cond)
             torch.cuda.synchronize()
             times.append(time.perf_counter() - t0)
+        times_raw = list(times)
         times.sort()
         med_s = times[1]
         peak_mib = torch.cuda.max_memory_allocated() / 1048576.0
+        cpp_scratch_bytes = sum(int(r[8]) for r in _hops_clean.cpp_scratch_snapshot())
+        _hops_clean.release_cpp_scratch()
+        torch.cuda.empty_cache()
         cur = {k: out_t[k].float().cpu() for k in ("latent", "camera")}
         if ref_out is None:
             ref_out = cur
@@ -102,11 +115,14 @@ def main():
             "hip_hits_3passes": _HITS["n"],
             "hit_counts_3passes": dict(_HITS),
             "attention_runtime": attention_metadata(mode),
-            "all_s": [round(x, 4) for x in times],
+            "all_s": times_raw,
+            "reference_mode": modes[0],
+            "output_sha256": {k: hashlib.sha256(v.contiguous().numpy().tobytes()).hexdigest() for k, v in cur.items()},
             "peak_alloc_mib": round(peak_mib, 1),
+            "cpp_scratch_mib": round(cpp_scratch_bytes / 1048576.0, 3),
             "est_50step_cfg3_s": round(med_s * 100.0, 1),
             "estimate_only_not_measured_50step": True,
-            "vs_triton_ref": {
+            "vs_reference": {
                 "lat_mean_abs": round(diff_lat.mean().item(), 6),
                 "lat_max_abs": round(diff_lat.max().item(), 6),
                 "lat_rmse": round(diff_lat.square().mean().sqrt().item(), 6),

@@ -2,12 +2,16 @@
 
 Provides:
 - hip_int8_gemm_dequant(): Direct HIP Wave32 v_dot4c_i32_i8 GEMM + dequant/bias/residual
-- hip_convrot256_quant(): Fused Radix-4 Regular Hadamard (H4^4) + optional SwiGLU/GELU + RNE rowwise INT8 quant
+- hip_convrot256_quant(): Fused Radix-4 Regular Hadamard (H4^4) + optional SwiGLU/GELU/SITU + RNE rowwise INT8 quant
+- hip_flash_attention() / hip_sage_attention(): Contiguous FP16 HND D64/D128 Flash/Sage v3
+- hip_flash_attention_strided() / hip_sage_attention_strided(): Zero-copy BSHD/BHSD + split-prefix D64/D128 Flash/Sage v3
+- hip_idol_flash_attention() / hip_idol_sage_attention(): Contiguous FP16 HND D64 Idol Flash/Sage v3
+- hip_idol_flash_attention_strided() / hip_idol_sage_attention_strided(): Zero-copy strided D64 Idol Flash/Sage v3
 - ic_head_chunked_attention(): PyTorch head-chunked FP32 attention (<=105 MiB score buffer, NOT a HIP kernel)
 
 Hardened after Sol 6.2 + Opus 5.5 external audits:
-- Strict dtype/device/shape/alignment guards (never silently drops residual or reads OOB scale_a)
-- Per-(device, stream) Split-K workspace isolation
+- Strict dtype/device/shape/alignment/stride guards (never silently drops residual or reads OOB scale_a)
+- Per-(device, stream) Split-K and attention scratch isolation
 - Explicit separate_fma rejection on unsupported fp16/bf16 outputs
 """
 from __future__ import annotations
@@ -39,6 +43,7 @@ def library_metadata() -> dict[str, object]:
         "diffusion": describe(_SO_PATH),
         "attention_v3": describe(source_dir / "librdna2_attention_v3.so"),
         "idol_attention_v3": describe(source_dir / "librdna2_idol_attention_v3.so"),
+        "attention_v4": describe(source_dir / "librdna2_attention_v4.so"),
     }
     diffusion = libraries["diffusion"]
     cpp = extension_metadata(require_built=False)
@@ -49,7 +54,7 @@ def library_metadata() -> dict[str, object]:
     cpp["hip_libraries_match_manifest"] = bool(expected) and all(
         cpp["actual_hip_library_sha256"][name] == digest for name, digest in expected.items())
     return {
-        # Preserve the original keys for v2 report readers.
+        # Preserve the original keys for v2/v3 report readers.
         "so_path": diffusion["path"], "so_sha256": diffusion.get("sha256"),
         "so_mtime": diffusion.get("mtime"), "so_bytes": diffusion.get("bytes"),
         "backend": _BACKEND,
@@ -107,11 +112,7 @@ def _ctypes_int8_gemm_dequant(
     out_dtype: torch.dtype = torch.float32,
     separate_fma: bool = False,
 ) -> torch.Tensor | None:
-    """Compute [M,K] int8 @ [N,K]^T int8 * (a_scale * w_scale) + bias (+ residual).
-
-    Contract: Returns None if ANY requested argument (dtype, shape, device, alignment,
-    residual fusion, separate_fma) is unsupported. Never silently drops residual or bias.
-    """
+    """Compute [M,K] int8 @ [N,K]^T int8 * (a_scale * w_scale) + bias (+ residual)."""
     dt_code = _dtype_code(out_dtype)
     if dt_code < 0 or a_i8.ndim != 2 or w_i8.ndim != 2:
         return None
@@ -128,7 +129,8 @@ def _ctypes_int8_gemm_dequant(
 
     M, K = a_i8.shape
     N, Kw = w_i8.shape
-    if K != Kw or (K % 32 != 0) or K > 131071 or M <= 0 or N <= 0:
+    grid = ((M + 127) // 128) * ((N + 127) // 128)
+    if K != Kw or (K % 32 != 0) or K > 131071 or M <= 0 or N <= 0 or grid > 16777215:
         return None
 
     if a_scale.device != a_i8.device or w_scale.device != a_i8.device:
@@ -153,7 +155,6 @@ def _ctypes_int8_gemm_dequant(
     has_res = 0
     r_t = rs_t = None
     if residual is not None or residual_scale is not None:
-        # Strict contract: if caller passed residual, either fuse it completely or return None!
         if residual is None or residual_scale is None:
             return None
         if dt_code != 0 or has_bias or scalar_b:
@@ -174,11 +175,10 @@ def _ctypes_int8_gemm_dequant(
     stream_id = int(torch.cuda.current_stream(a_i8.device).cuda_stream)
     stream = ctypes.c_void_p(stream_id)
 
-    # Auto Split-K=2 for small-grid deep-K shapes, isolated per (device, stream)
     grid = ((M + 127) // 128) * ((N + 127) // 128)
     split_k = 1
     ws_ptr = 0
-    if dt_code == 0 and has_res == 0 and (K % 64 == 0) and K >= 8192 and grid <= 260 and M * N <= 12_000_000:
+    if dt_code == 0 and has_res == 0 and (K % 64 == 0) and K >= 8192 and grid <= 160 and M * N <= 12_000_000:
         split_k = 2
         need = split_k * M * N
         ws_key = (a_i8.device, stream_id)
@@ -223,7 +223,7 @@ def _ctypes_convrot256_quant(
     K = (W // 2) if gated else W
     if gated and (W % 2 != 0):
         return None
-    if K <= 0 or K > 12288 or M <= 0 or M > 2147483647:
+    if K <= 0 or K > 12288 or M <= 0 or M > 16777215:
         return None
     if do_convrot and (K % 256 != 0):
         return None
@@ -245,11 +245,7 @@ def ic_head_chunked_attention(
     q: torch.Tensor, k: torch.Tensor, v: torch.Tensor,
     heads: int, scale: float, target_mib: float = 105.0,
 ) -> torch.Tensor:
-    """PyTorch head-chunked FP32 attention (targets <=105 MiB score buffer per chunk).
-
-    Pure PyTorch baddbmm/softmax/bmm (not a custom HIP kernel). Cuts peak score allocation
-    by 12-32x on long-sequence diffusion shapes, with 1-ULP FP32 tiling differences.
-    """
+    """PyTorch head-chunked FP32 attention (targets <=105 MiB score buffer per chunk)."""
     assert q.ndim == 3 and k.ndim == 3 and v.ndim == 3 and q.shape[0] == 1, "expected [1, S, H*D]"
     assert q.dtype == torch.float32 and k.dtype == torch.float32 and v.dtype == torch.float32
     Sq = q.shape[1]
@@ -298,6 +294,16 @@ def hip_int8_gemm_dequant(
         residual, residual_scale, _dtype_code(out_dtype), separate_fma)
 
 
+def hip_int8_gemm_schedule(
+    a_i8, w_i8, a_scale, w_scale, schedule_id: int,
+    bias=None, residual=None, residual_scale=None,
+    out_dtype=torch.float32, separate_fma=False,
+):
+    """Explicit schedule probe (-1=auto, 0=pad_u1, 1=pad_u2, 2=pad_u4, 3=xor_u4, 4=xor_u2, 5=splitk2)."""
+    return get_extension().int8_gemm_schedule(a_i8, w_i8, a_scale, w_scale, bias,
+        residual, residual_scale, _dtype_code(out_dtype), separate_fma, int(schedule_id))
+
+
 def hip_convrot256_quant(x_2d, act_mode=0, do_convrot=True):
     """Fused FP32 prologue: 0 none, 1 SwiGLU, 2 GELU-tanh, 3 MOSS SiTU."""
     if _BACKEND == "ctypes":
@@ -321,6 +327,28 @@ def hip_sage_attention(q, k, v, scale=None, causal=False):
     return get_extension().attention(q, k, v, float(scale), causal, True)
 
 
+def hip_flash_attention_strided(
+    q, k, v, scale=None, causal=False, prefix_k=None, prefix_v=None, bshd_output=False,
+):
+    """Zero-copy strided [B,H,S,D] view D64/D128 Flash v3 (+ optional split prefix_k/prefix_v)."""
+    if q.ndim != 4 or q.shape[-1] not in (64, 128):
+        return None
+    scale = q.shape[-1] ** -0.5 if scale is None else scale
+    return get_extension().attention_strided(
+        q, k, v, prefix_k, prefix_v, float(scale), bool(causal), False, bool(bshd_output))
+
+
+def hip_sage_attention_strided(
+    q, k, v, scale=None, causal=False, prefix_k=None, prefix_v=None, bshd_output=False,
+):
+    """Zero-copy strided [B,H,S,D] view D64/D128 INT8-QK Sage v3 (+ optional split prefix_k/prefix_v)."""
+    if q.ndim != 4 or q.shape[-1] not in (64, 128):
+        return None
+    scale = q.shape[-1] ** -0.5 if scale is None else scale
+    return get_extension().attention_strided(
+        q, k, v, prefix_k, prefix_v, float(scale), bool(causal), True, bool(bshd_output))
+
+
 def hip_idol_flash_attention(q, k, v, scale=None):
     """Idol-specific noncausal FP16 HND D64 Flash; unsupported requests return None."""
     if q.ndim != 4 or q.shape[-1] != 64:
@@ -337,10 +365,72 @@ def hip_idol_sage_attention(q, k, v, scale=None):
     return get_extension().idol_attention(q, k, v, float(scale), True)
 
 
+def hip_idol_flash_attention_strided(q, k, v, scale=None, bshd_output=True):
+    """Idol-specific noncausal strided [B,H,N,64] D64 Flash (0-copy Q & BSHD O view)."""
+    if q.ndim != 4 or q.shape[-1] != 64:
+        return None
+    scale = 64 ** -0.5 if scale is None else scale
+    return get_extension().idol_attention_strided(q, k, v, float(scale), False, bool(bshd_output))
+
+
+def hip_idol_sage_attention_strided(q, k, v, scale=None, bshd_output=True):
+    """Idol-specific noncausal strided [B,H,N,64] D64 Sage (0-copy Q/K quant & BSHD O view)."""
+    if q.ndim != 4 or q.shape[-1] != 64:
+        return None
+    scale = 64 ** -0.5 if scale is None else scale
+    return get_extension().idol_attention_strided(q, k, v, float(scale), True, bool(bshd_output))
+
+
 def cpp_scratch_snapshot():
-    """Rows are (device, stream, splitk_numel, q_i8_numel, k_i8_numel)."""
+    """Rows are (device, stream, splitk_numel, q_i8_numel, k_i8_numel, k_f16_numel, v_f16_numel, aux_f32_numel, total_bytes)."""
     return get_extension().scratch_snapshot()
 
 
 def release_cpp_scratch():
     get_extension().release_scratch()
+
+def gemm_v4_candidate_id(a_i8, w_i8, out_dtype=torch.float32, separate_fma=False, residual=None):
+    """Conservative opt-in map selected by 24-block P2-vs-v4 ABBA.
+
+    Only the two unanimous winners are selected; unsupported requests and all
+    remaining shapes retain P2. The native entry still validates every tensor.
+    """
+    if (a_i8.ndim != 2 or w_i8.ndim != 2 or out_dtype != torch.float32
+            or separate_fma or residual is not None):
+        return 0
+    shape = (a_i8.shape[0], w_i8.shape[0], a_i8.shape[1])
+    if shape == (2400, 4096, 4096):
+        return 9
+    if shape == (4964, 24576, 4096):
+        return 10
+    return 0
+
+
+def hip_int8_gemm_v4(
+    a_i8, w_i8, a_scale, w_scale, bias=None, residual=None, residual_scale=None,
+    out_dtype=torch.float32, separate_fma=False, candidate_id=None,
+):
+    """Explicit exact v4 dispatch; an explicit candidate 0 retains all P2 choices."""
+    if candidate_id is None:
+        candidate_id = gemm_v4_candidate_id(a_i8, w_i8, out_dtype, separate_fma, residual)
+    return get_extension().int8_gemm_v4(a_i8, w_i8, a_scale, w_scale, bias,
+        residual, residual_scale, _dtype_code(out_dtype), separate_fma, int(candidate_id))
+
+
+def hip_sage2_attention_strided(
+    q, k, v, scale=None, causal=False, prefix_k=None, prefix_v=None,
+    bshd_output=False, center_k=True,
+):
+    """Opt-in UINT8-probability/INT8-value PV; an approximate D64/D128 path."""
+    if q.ndim != 4 or q.shape[-1] not in (64, 128):
+        return None
+    scale = q.shape[-1] ** -0.5 if scale is None else scale
+    return get_extension().attention_sage2_v4(
+        q, k, v, prefix_k, prefix_v, float(scale), bool(causal), bool(center_k), bool(bshd_output))
+
+
+def hip_idol_sage2_attention_strided(q, k, v, scale=None, bshd_output=True):
+    """Opt-in Idol D64 Sage2 path with its existing uncentered K convention."""
+    if q.ndim != 4 or q.shape[-1] != 64:
+        return None
+    return hip_sage2_attention_strided(q, k, v, scale=scale, bshd_output=bshd_output, center_k=False)

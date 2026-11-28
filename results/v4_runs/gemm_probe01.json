@@ -1,0 +1,3228 @@
+{
+  "kind": "preallocated_operator_abba_not_e2e",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "device": "AMD Radeon RX 6900 XT",
+  "provenance": {
+    "~/rdna2-diffusion-sage-hip/results/v4_runs/gemm_build01/librdna2_diffusion.so": "654eddefd272ca560791ddc0e6706f587e8b16e613740adaa15991c120e1c62a",
+    "~/rdna2-diffusion-sage-hip/results/v4_p2_reference/librdna2_diffusion.so": "3c494bac3a2b8fc4c05a434d6dd3aa2227e2f4de6d1caf1cf539bfb559511fb9",
+    "~/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip": "fe610e9a2f56e65bf57a3b8ddd40640ad8f0b430824674f945d0d0c3401346a8",
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_v4.inc": "3be8524ba4d11d96c2224e5c1d7b93574ef44dd6e47da81c9388a19a295a773d"
+  },
+  "environment": {
+    "readonly_upstreams": {
+      "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+      "~/DevSpace/moss-image-rdna2-lab01": true,
+      "~/DevSpace/idol-rdna2-lab01": true
+    },
+    "mutable_environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/temp",
+      "TRITON_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/triton-cache",
+      "TORCH_HOME": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/torch-cache",
+      "HF_HOME": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/hf-cache",
+      "HF_HUB_CACHE": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/hf-cache/hub",
+      "HF_XET_CACHE": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/hf-cache/xet",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "XDG_CACHE_HOME": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/xdg-cache",
+      "MIOPEN_USER_DB_PATH": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/miopen-db",
+      "MIOPEN_CUSTOM_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/miopen-cache",
+      "TORCHINDUCTOR_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/inductor-cache",
+      "TORCH_EXTENSIONS_DIR": "~/rdna2-diffusion-sage-hip/results/v4_runs/runtime/torch-extensions",
+      "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+      "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+    }
+  },
+  "vram_before_bytes": 17182720,
+  "candidates": {
+    "1": "lookahead_xor",
+    "2": "rolling_xor",
+    "3": "lookahead_pad",
+    "4": "rolling_pad"
+  },
+  "guards": [
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 1,
+      "independent_int64_reference": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 2,
+      "independent_int64_reference": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 3,
+      "independent_int64_reference": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 4,
+      "independent_int64_reference": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 1,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 2,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 3,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 4,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 1,
+      "dtype_id": 0,
+      "residual": true,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 2,
+      "dtype_id": 0,
+      "residual": true,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 3,
+      "dtype_id": 0,
+      "residual": true,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 4,
+      "dtype_id": 0,
+      "residual": true,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 1,
+      "dtype_id": 1,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 2,
+      "dtype_id": 1,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 3,
+      "dtype_id": 1,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 4,
+      "dtype_id": 1,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 1,
+      "dtype_id": 2,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 2,
+      "dtype_id": 2,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 3,
+      "dtype_id": 2,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 4,
+      "dtype_id": 2,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 1,
+      "dtype_id": 0,
+      "residual": false,
+      "split_k": 2,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 2,
+      "dtype_id": 0,
+      "residual": false,
+      "split_k": 2,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 3,
+      "dtype_id": 0,
+      "residual": false,
+      "split_k": 2,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 4,
+      "dtype_id": 0,
+      "residual": false,
+      "split_k": 2,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "invalid": [
+        5,
+        1,
+        1,
+        64
+      ],
+      "rc": -2,
+      "expected": -2
+    },
+    {
+      "invalid": [
+        1,
+        0,
+        1,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        1,
+        1,
+        48
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        1,
+        1,
+        131072
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        2147483647,
+        128,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        128,
+        2147483647,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    }
+  ],
+  "rows": [
+    {
+      "name": "Qwen_proj_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "candidate": 1,
+      "candidate_name": "lookahead_xor",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 61.004788715167415,
+      "b_tops": 54.86487048285313,
+      "peak_alloc_mib": 139.4013671875,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 1.320070743560791,
+      "b_median_ms": 1.4677996337413788,
+      "speedup": 0.8993535038539074,
+      "paired_ratio_median": 0.8985313711170917,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4057610034942627,
+            1.4049814939498901
+          ],
+          "b_slots_ms": [
+            1.4416409730911255,
+            1.4454809427261353
+          ],
+          "a_ms": 1.4053712487220764,
+          "b_ms": 1.4435609579086304,
+          "ratio": 0.973544789378426
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.393941044807434,
+            1.2411210536956787
+          ],
+          "b_slots_ms": [
+            1.4847159385681152,
+            1.440780520439148
+          ],
+          "a_ms": 1.3175310492515564,
+          "b_ms": 1.4627482295036316,
+          "ratio": 0.900723051771286
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.3090405464172363,
+            1.3131204843521118
+          ],
+          "b_slots_ms": [
+            1.4683810472488403,
+            1.4773210287094116
+          ],
+          "a_ms": 1.311080515384674,
+          "b_ms": 1.472851037979126,
+          "ratio": 0.8901650483158062
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.341160535812378,
+            1.2983609437942505
+          ],
+          "b_slots_ms": [
+            1.404921054840088,
+            1.4580609798431396
+          ],
+          "a_ms": 1.3197607398033142,
+          "b_ms": 1.4314910173416138,
+          "ratio": 0.9219483208872724
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.3068004846572876,
+            1.3718810081481934
+          ],
+          "b_slots_ms": [
+            1.522881031036377,
+            1.4822009801864624
+          ],
+          "a_ms": 1.3393407464027405,
+          "b_ms": 1.5025410056114197,
+          "ratio": 0.8913838234036953
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.3102610111236572,
+            1.3305004835128784
+          ],
+          "b_slots_ms": [
+            1.4421404600143433,
+            1.5040210485458374
+          ],
+          "a_ms": 1.3203807473182678,
+          "b_ms": 1.4730807542800903,
+          "ratio": 0.8963396904628975
+        }
+      ]
+    },
+    {
+      "name": "Qwen_proj_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "candidate": 2,
+      "candidate_name": "rolling_xor",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 58.255018197845445,
+      "b_tops": 48.232733210259035,
+      "peak_alloc_mib": 139.4013671875,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 1.382381111383438,
+      "b_median_ms": 1.669626235961914,
+      "speedup": 0.8279584266277495,
+      "paired_ratio_median": 0.819339748290534,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.277480959892273,
+            1.3299809694290161
+          ],
+          "b_slots_ms": [
+            1.6105815172195435,
+            1.774520993232727
+          ],
+          "a_ms": 1.3037309646606445,
+          "b_ms": 1.6925512552261353,
+          "ratio": 0.7702756183217967
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4077609777450562,
+            1.3852609395980835
+          ],
+          "b_slots_ms": [
+            1.6353009939193726,
+            1.5193214416503906
+          ],
+          "a_ms": 1.3965109586715698,
+          "b_ms": 1.5773112177848816,
+          "ratio": 0.8853743908781546
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.3962810039520264,
+            1.4051810503005981
+          ],
+          "b_slots_ms": [
+            1.5047409534454346,
+            1.7886614799499512
+          ],
+          "a_ms": 1.4007310271263123,
+          "b_ms": 1.6467012166976929,
+          "ratio": 0.8506285250310004
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4136614799499512,
+            1.3228410482406616
+          ],
+          "b_slots_ms": [
+            1.8335214853286743,
+            1.711980938911438
+          ],
+          "a_ms": 1.3682512640953064,
+          "b_ms": 1.7727512121200562,
+          "ratio": 0.7718236234959315
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4492615461349487,
+            1.4264014959335327
+          ],
+          "b_slots_ms": [
+            1.8623415231704712,
+            1.786741018295288
+          ],
+          "a_ms": 1.4378315210342407,
+          "b_ms": 1.8245412707328796,
+          "ratio": 0.7880509715500676
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.3600209951400757,
+            1.3643009662628174
+          ],
+          "b_slots_ms": [
+            1.5871410369873047,
+            1.5812615156173706
+          ],
+          "a_ms": 1.3621609807014465,
+          "b_ms": 1.5842012763023376,
+          "ratio": 0.8598408555009169
+        }
+      ]
+    },
+    {
+      "name": "Qwen_proj_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "candidate": 3,
+      "candidate_name": "lookahead_pad",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 56.297965059788105,
+      "b_tops": 53.12254882139098,
+      "peak_alloc_mib": 139.4013671875,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 1.4304360151290894,
+      "b_median_ms": 1.5159407556056976,
+      "speedup": 0.9435962519244727,
+      "paired_ratio_median": 0.9308529423097813,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4078409671783447,
+            1.360640525817871
+          ],
+          "b_slots_ms": [
+            1.5165009498596191,
+            1.4882010221481323
+          ],
+          "a_ms": 1.384240746498108,
+          "b_ms": 1.5023509860038757,
+          "ratio": 0.9213830585488343
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.448320984840393,
+            1.3663209676742554
+          ],
+          "b_slots_ms": [
+            1.495140552520752,
+            1.4673210382461548
+          ],
+          "a_ms": 1.4073209762573242,
+          "b_ms": 1.4812307953834534,
+          "ratio": 0.9501024287663451
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4758609533309937,
+            1.3982009887695312
+          ],
+          "b_slots_ms": [
+            1.520100474357605,
+            1.4911010265350342
+          ],
+          "a_ms": 1.4370309710502625,
+          "b_ms": 1.5056007504463196,
+          "ratio": 0.9544568642279633
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.3982809782028198,
+            1.46540105342865
+          ],
+          "b_slots_ms": [
+            1.545220971107483,
+            1.5073405504226685
+          ],
+          "a_ms": 1.4318410158157349,
+          "b_ms": 1.5262807607650757,
+          "ratio": 0.9381242643050802
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4790010452270508,
+            1.379060983657837
+          ],
+          "b_slots_ms": [
+            1.5781209468841553,
+            1.5164209604263306
+          ],
+          "a_ms": 1.4290310144424438,
+          "b_ms": 1.547270953655243,
+          "ratio": 0.9235816203144825
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4468410015106201,
+            1.4843405485153198
+          ],
+          "b_slots_ms": [
+            1.6105209589004517,
+            1.5910810232162476
+          ],
+          "a_ms": 1.46559077501297,
+          "b_ms": 1.6008009910583496,
+          "ratio": 0.9155358993400003
+        }
+      ]
+    },
+    {
+      "name": "Qwen_proj_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "candidate": 4,
+      "candidate_name": "rolling_pad",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 56.205637745721795,
+      "b_tops": 55.389352881782465,
+      "peak_alloc_mib": 139.4013671875,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 1.4327857494354248,
+      "b_median_ms": 1.4539010226726532,
+      "speedup": 0.9854768151972182,
+      "paired_ratio_median": 0.9834746611117895,
+      "b_block_wins": 2,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4227205514907837,
+            1.443360447883606
+          ],
+          "b_slots_ms": [
+            1.4291809797286987,
+            1.4545810222625732
+          ],
+          "a_ms": 1.4330404996871948,
+          "b_ms": 1.441881000995636,
+          "ratio": 0.9938687719011925
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4475610256195068,
+            1.4297209978103638
+          ],
+          "b_slots_ms": [
+            1.4940005540847778,
+            1.364480972290039
+          ],
+          "a_ms": 1.4386410117149353,
+          "b_ms": 1.4292407631874084,
+          "ratio": 1.0065770923763488
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4390604496002197,
+            1.3497204780578613
+          ],
+          "b_slots_ms": [
+            1.4744410514831543,
+            1.4574010372161865
+          ],
+          "a_ms": 1.3943904638290405,
+          "b_ms": 1.4659210443496704,
+          "ratio": 0.9512043429648948
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4100010395050049,
+            1.4550609588623047
+          ],
+          "b_slots_ms": [
+            1.4870405197143555,
+            1.4572809934616089
+          ],
+          "a_ms": 1.4325309991836548,
+          "b_ms": 1.4721607565879822,
+          "ratio": 0.9730805503223866
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4730604887008667,
+            1.4589409828186035
+          ],
+          "b_slots_ms": [
+            1.4562610387802124,
+            1.4095410108566284
+          ],
+          "a_ms": 1.466000735759735,
+          "b_ms": 1.4329010248184204,
+          "ratio": 1.0230997887279125
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4562610387802124,
+            1.3945610523223877
+          ],
+          "b_slots_ms": [
+            1.5011605024337769,
+            1.50662100315094
+          ],
+          "a_ms": 1.4254110455513,
+          "b_ms": 1.5038907527923584,
+          "ratio": 0.947815553027811
+        }
+      ]
+    },
+    {
+      "name": "Qwen_up_4964",
+      "shape": [
+        4964,
+        24576,
+        4096
+      ],
+      "candidate": 1,
+      "candidate_name": "lookahead_xor",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 68.50390007004115,
+      "b_tops": 56.865581810122514,
+      "peak_alloc_mib": 1514.11767578125,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 14.58873438835144,
+      "b_median_ms": 17.57451820373535,
+      "speedup": 0.8301072165523546,
+      "paired_ratio_median": 0.8309553476910854,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.546854019165039,
+            14.484308242797852
+          ],
+          "b_slots_ms": [
+            17.5941104888916,
+            17.445890426635742
+          ],
+          "a_ms": 14.515581130981445,
+          "b_ms": 17.520000457763672,
+          "ratio": 0.8285148830888944
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.539608001708984,
+            14.618668556213379
+          ],
+          "b_slots_ms": [
+            17.618610382080078,
+            17.6707706451416
+          ],
+          "a_ms": 14.579138278961182,
+          "b_ms": 17.64469051361084,
+          "ratio": 0.8262620570032135
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.431134223937988,
+            14.540568351745605
+          ],
+          "b_slots_ms": [
+            17.54974937438965,
+            17.32564926147461
+          ],
+          "a_ms": 14.485851287841797,
+          "b_ms": 17.43769931793213,
+          "ratio": 0.8307203274772156
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.542588233947754,
+            14.707327842712402
+          ],
+          "b_slots_ms": [
+            17.645463943481445,
+            17.54492950439453
+          ],
+          "a_ms": 14.624958038330078,
+          "b_ms": 17.59519672393799,
+          "ratio": 0.8311903679049552
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.639372825622559,
+            14.55728816986084
+          ],
+          "b_slots_ms": [
+            17.61380958557129,
+            17.49386978149414
+          ],
+          "a_ms": 14.5983304977417,
+          "b_ms": 17.553839683532715,
+          "ratio": 0.8316317547001649
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.590847969055176,
+            14.746188163757324
+          ],
+          "b_slots_ms": [
+            17.60094451904297,
+            17.605989456176758
+          ],
+          "a_ms": 14.66851806640625,
+          "b_ms": 17.603466987609863,
+          "ratio": 0.8332743815028388
+        }
+      ]
+    },
+    {
+      "name": "Qwen_up_4964",
+      "shape": [
+        4964,
+        24576,
+        4096
+      ],
+      "candidate": 2,
+      "candidate_name": "rolling_xor",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 68.00837474782709,
+      "b_tops": 64.09227116860616,
+      "peak_alloc_mib": 1514.11767578125,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 14.69503140449524,
+      "b_median_ms": 15.592912912368774,
+      "speedup": 0.9424173332513576,
+      "paired_ratio_median": 0.9424642639747993,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.684422492980957,
+            14.714387893676758
+          ],
+          "b_slots_ms": [
+            15.433547973632812,
+            15.686827659606934
+          ],
+          "a_ms": 14.699405193328857,
+          "b_ms": 15.560187816619873,
+          "ratio": 0.944680447727526
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.681107521057129,
+            14.700207710266113
+          ],
+          "b_slots_ms": [
+            15.609857559204102,
+            15.57868766784668
+          ],
+          "a_ms": 14.690657615661621,
+          "b_ms": 15.59427261352539,
+          "ratio": 0.942054687624222
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.66234302520752,
+            14.680447578430176
+          ],
+          "b_slots_ms": [
+            15.677607536315918,
+            15.74772834777832
+          ],
+          "a_ms": 14.671395301818848,
+          "b_ms": 15.71266794204712,
+          "ratio": 0.9337303732205895
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.644767761230469,
+            14.756967544555664
+          ],
+          "b_slots_ms": [
+            15.636938095092773,
+            15.546168327331543
+          ],
+          "a_ms": 14.700867652893066,
+          "b_ms": 15.591553211212158,
+          "ratio": 0.9428738403253767
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.679508209228516,
+            14.620807647705078
+          ],
+          "b_slots_ms": [
+            15.498047828674316,
+            15.560248374938965
+          ],
+          "a_ms": 14.650157928466797,
+          "b_ms": 15.52914810180664,
+          "ratio": 0.943397399034556
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.710968017578125,
+            14.709967613220215
+          ],
+          "b_slots_ms": [
+            15.618317604064941,
+            15.618687629699707
+          ],
+          "a_ms": 14.71046781539917,
+          "b_ms": 15.618502616882324,
+          "ratio": 0.9418615968664216
+        }
+      ]
+    },
+    {
+      "name": "Qwen_up_4964",
+      "shape": [
+        4964,
+        24576,
+        4096
+      ],
+      "candidate": 3,
+      "candidate_name": "lookahead_pad",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 68.34130719588167,
+      "b_tops": 59.31201245394866,
+      "peak_alloc_mib": 1514.11767578125,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 14.623442888259888,
+      "b_median_ms": 16.84962558746338,
+      "speedup": 0.8678793966282647,
+      "paired_ratio_median": 0.868642300242892,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.583908081054688,
+            14.599508285522461
+          ],
+          "b_slots_ms": [
+            16.8421688079834,
+            16.756107330322266
+          ],
+          "a_ms": 14.591708183288574,
+          "b_ms": 16.799138069152832,
+          "ratio": 0.8685986223354151
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.622147560119629,
+            14.667407989501953
+          ],
+          "b_slots_ms": [
+            16.81717300415039,
+            16.8999080657959
+          ],
+          "a_ms": 14.644777774810791,
+          "b_ms": 16.858540534973145,
+          "ratio": 0.868685978150369
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.569988250732422,
+            14.63686752319336
+          ],
+          "b_slots_ms": [
+            16.977209091186523,
+            16.76004981994629
+          ],
+          "a_ms": 14.60342788696289,
+          "b_ms": 16.868629455566406,
+          "ratio": 0.8657151385908218
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.677007675170898,
+            14.683188438415527
+          ],
+          "b_slots_ms": [
+            16.931819915771484,
+            16.85736846923828
+          ],
+          "a_ms": 14.680098056793213,
+          "b_ms": 16.894594192504883,
+          "ratio": 0.8689227979980656
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.548757553100586,
+            14.548447608947754
+          ],
+          "b_slots_ms": [
+            16.875808715820312,
+            16.758228302001953
+          ],
+          "a_ms": 14.54860258102417,
+          "b_ms": 16.817018508911133,
+          "ratio": 0.8651118849227075
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.617307662963867,
+            14.669608116149902
+          ],
+          "b_slots_ms": [
+            16.821533203125,
+            16.859888076782227
+          ],
+          "a_ms": 14.643457889556885,
+          "b_ms": 16.840710639953613,
+          "ratio": 0.8695273140562209
+        }
+      ]
+    },
+    {
+      "name": "Qwen_up_4964",
+      "shape": [
+        4964,
+        24576,
+        4096
+      ],
+      "candidate": 4,
+      "candidate_name": "rolling_pad",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 68.24693674060074,
+      "b_tops": 65.2950406596535,
+      "peak_alloc_mib": 1514.11767578125,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 14.643663883209229,
+      "b_median_ms": 15.305683135986328,
+      "speedup": 0.9567468340422796,
+      "paired_ratio_median": 0.9572469160923289,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.67821216583252,
+            14.59168815612793
+          ],
+          "b_slots_ms": [
+            15.280488014221191,
+            15.289088249206543
+          ],
+          "a_ms": 14.634950160980225,
+          "b_ms": 15.284788131713867,
+          "ratio": 0.9574846595756655
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.69794750213623,
+            14.752307891845703
+          ],
+          "b_slots_ms": [
+            15.331478118896484,
+            15.281047821044922
+          ],
+          "a_ms": 14.725127696990967,
+          "b_ms": 15.306262969970703,
+          "ratio": 0.9620328440639062
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.553027153015137,
+            14.52026653289795
+          ],
+          "b_slots_ms": [
+            15.343768119812012,
+            15.217227935791016
+          ],
+          "a_ms": 14.536646842956543,
+          "b_ms": 15.280498027801514,
+          "ratio": 0.9513202263766797
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.639427185058594,
+            14.665328025817871
+          ],
+          "b_slots_ms": [
+            15.35441780090332,
+            15.266767501831055
+          ],
+          "a_ms": 14.652377605438232,
+          "b_ms": 15.310592651367188,
+          "ratio": 0.9570091726089924
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.58191204071045,
+            14.60932731628418
+          ],
+          "b_slots_ms": [
+            15.425507545471191,
+            15.218327522277832
+          ],
+          "a_ms": 14.595619678497314,
+          "b_ms": 15.321917533874512,
+          "ratio": 0.9525974569585394
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.662588119506836,
+            14.712207794189453
+          ],
+          "b_slots_ms": [
+            15.288758277893066,
+            15.32144832611084
+          ],
+          "a_ms": 14.687397956848145,
+          "b_ms": 15.305103302001953,
+          "ratio": 0.9596405634796983
+        }
+      ]
+    },
+    {
+      "name": "Qwen_down_4964",
+      "shape": [
+        4964,
+        4096,
+        12288
+      ],
+      "candidate": 1,
+      "candidate_name": "lookahead_xor",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 62.937112443693934,
+      "b_tops": 56.00959314214722,
+      "peak_alloc_mib": 340.20849609375,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 7.93955397605896,
+      "b_median_ms": 8.92155385017395,
+      "speedup": 0.8899295021241347,
+      "paired_ratio_median": 0.8930174600703012,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.289323329925537,
+            8.065363883972168
+          ],
+          "b_slots_ms": [
+            8.909503936767578,
+            8.950723648071289
+          ],
+          "a_ms": 7.6773436069488525,
+          "b_ms": 8.930113792419434,
+          "ratio": 0.8597139729021115
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            8.208784103393555,
+            7.4766035079956055
+          ],
+          "b_slots_ms": [
+            9.0098237991333,
+            8.928903579711914
+          ],
+          "a_ms": 7.84269380569458,
+          "b_ms": 8.969363689422607,
+          "ratio": 0.8743868659204123
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.932223320007324,
+            8.130123138427734
+          ],
+          "b_slots_ms": [
+            8.829263687133789,
+            9.04914379119873
+          ],
+          "a_ms": 8.03117322921753,
+          "b_ms": 8.93920373916626,
+          "ratio": 0.898421544418964
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            7.817783832550049,
+            8.067363739013672
+          ],
+          "b_slots_ms": [
+            8.849023818969727,
+            8.896284103393555
+          ],
+          "a_ms": 7.94257378578186,
+          "b_ms": 8.87265396118164,
+          "ratio": 0.8951745239396315
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            8.368618965148926,
+            8.212484359741211
+          ],
+          "b_slots_ms": [
+            8.971303939819336,
+            8.854683876037598
+          ],
+          "a_ms": 8.290551662445068,
+          "b_ms": 8.912993907928467,
+          "ratio": 0.9301646279675215
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            7.622084140777588,
+            8.250984191894531
+          ],
+          "b_slots_ms": [
+            9.006818771362305,
+            8.810864448547363
+          ],
+          "a_ms": 7.93653416633606,
+          "b_ms": 8.908841609954834,
+          "ratio": 0.890860396200971
+        }
+      ]
+    },
+    {
+      "name": "Qwen_down_4964",
+      "shape": [
+        4964,
+        4096,
+        12288
+      ],
+      "candidate": 2,
+      "candidate_name": "rolling_xor",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 62.94522138295401,
+      "b_tops": 62.68457668569099,
+      "peak_alloc_mib": 340.20849609375,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 7.938531160354614,
+      "b_median_ms": 7.971539855003357,
+      "speedup": 0.9958591821342994,
+      "paired_ratio_median": 0.9958571806432432,
+      "b_block_wins": 2,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.916974067687988,
+            7.877243518829346
+          ],
+          "b_slots_ms": [
+            7.712963581085205,
+            8.153603553771973
+          ],
+          "a_ms": 7.897108793258667,
+          "b_ms": 7.933283567428589,
+          "ratio": 0.9954401259122461
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            7.899663925170898,
+            8.270684242248535
+          ],
+          "b_slots_ms": [
+            7.8452935218811035,
+            8.248763084411621
+          ],
+          "a_ms": 8.085174083709717,
+          "b_ms": 8.047028303146362,
+          "ratio": 1.0047403562068298
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.529048442840576,
+            7.422003269195557
+          ],
+          "b_slots_ms": [
+            7.933343410491943,
+            8.272144317626953
+          ],
+          "a_ms": 7.475525856018066,
+          "b_ms": 8.102743864059448,
+          "ratio": 0.9225918999089343
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            7.925943374633789,
+            8.223923683166504
+          ],
+          "b_slots_ms": [
+            7.895723819732666,
+            7.8806633949279785
+          ],
+          "a_ms": 8.074933528900146,
+          "b_ms": 7.888193607330322,
+          "ratio": 1.0236733440969668
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.564303398132324,
+            7.833983421325684
+          ],
+          "b_slots_ms": [
+            7.806883335113525,
+            8.033224105834961
+          ],
+          "a_ms": 7.699143409729004,
+          "b_ms": 7.920053720474243,
+          "ratio": 0.9721074731887032
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            8.208463668823242,
+            7.751443386077881
+          ],
+          "b_slots_ms": [
+            7.819588661193848,
+            8.200003623962402
+          ],
+          "a_ms": 7.9799535274505615,
+          "b_ms": 8.009796142578125,
+          "ratio": 0.9962742353742404
+        }
+      ]
+    },
+    {
+      "name": "Qwen_down_4964",
+      "shape": [
+        4964,
+        4096,
+        12288
+      ],
+      "candidate": 3,
+      "candidate_name": "lookahead_pad",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 62.341190813725404,
+      "b_tops": 58.714428808518065,
+      "peak_alloc_mib": 340.20849609375,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 8.015448451042175,
+      "b_median_ms": 8.510558843612671,
+      "speedup": 0.94182398574894,
+      "paired_ratio_median": 0.9443703800854959,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.808983325958252,
+            8.209463119506836
+          ],
+          "b_slots_ms": [
+            8.437104225158691,
+            8.533224105834961
+          ],
+          "a_ms": 8.009223222732544,
+          "b_ms": 8.485164165496826,
+          "ratio": 0.943909047193265
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            8.491463661193848,
+            7.9045233726501465
+          ],
+          "b_slots_ms": [
+            8.4163236618042,
+            8.601923942565918
+          ],
+          "a_ms": 8.197993516921997,
+          "b_ms": 8.509123802185059,
+          "ratio": 0.9634356847431029
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            8.321438789367676,
+            8.321003913879395
+          ],
+          "b_slots_ms": [
+            8.68946361541748,
+            8.924723625183105
+          ],
+          "a_ms": 8.321221351623535,
+          "b_ms": 8.807093620300293,
+          "ratio": 0.9448317129777268
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            7.88624382019043,
+            8.157103538513184
+          ],
+          "b_slots_ms": [
+            8.548323631286621,
+            8.408763885498047
+          ],
+          "a_ms": 8.021673679351807,
+          "b_ms": 8.478543758392334,
+          "ratio": 0.9461145578698815
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.437582969665527,
+            8.105243682861328
+          ],
+          "b_slots_ms": [
+            8.643143653869629,
+            8.60578441619873
+          ],
+          "a_ms": 7.771413326263428,
+          "b_ms": 8.62446403503418,
+          "ratio": 0.9010894236087598
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            8.282923698425293,
+            7.405622959136963
+          ],
+          "b_slots_ms": [
+            8.408523559570312,
+            8.615464210510254
+          ],
+          "a_ms": 7.844273328781128,
+          "b_ms": 8.511993885040283,
+          "ratio": 0.9215553294237364
+        }
+      ]
+    },
+    {
+      "name": "Qwen_down_4964",
+      "shape": [
+        4964,
+        4096,
+        12288
+      ],
+      "candidate": 4,
+      "candidate_name": "rolling_pad",
+      "separate_fma": false,
+      "bitwise_eq": true,
+      "a_tops": 63.54086788589485,
+      "b_tops": 63.26292954317911,
+      "peak_alloc_mib": 340.20849609375,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 7.8641135692596436,
+      "b_median_ms": 7.898663640022278,
+      "speedup": 0.9956258333893888,
+      "paired_ratio_median": 0.9936912149948143,
+      "b_block_wins": 2,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.686023712158203,
+            8.079323768615723
+          ],
+          "b_slots_ms": [
+            7.931823253631592,
+            7.976523399353027
+          ],
+          "a_ms": 7.882673740386963,
+          "b_ms": 7.95417332649231,
+          "ratio": 0.9910110600849985
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            7.908563613891602,
+            7.904303550720215
+          ],
+          "b_slots_ms": [
+            8.028183937072754,
+            7.780703067779541
+          ],
+          "a_ms": 7.906433582305908,
+          "b_ms": 7.9044435024261475,
+          "ratio": 1.00025176723436
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.83970308303833,
+            7.724023342132568
+          ],
+          "b_slots_ms": [
+            7.730563640594482,
+            7.889843463897705
+          ],
+          "a_ms": 7.781863212585449,
+          "b_ms": 7.810203552246094,
+          "ratio": 0.9963713699046302
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            8.065163612365723,
+            8.432184219360352
+          ],
+          "b_slots_ms": [
+            7.8246235847473145,
+            7.699563026428223
+          ],
+          "a_ms": 8.248673915863037,
+          "b_ms": 7.7620933055877686,
+          "ratio": 1.0626867767648438
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            7.528462886810303,
+            8.046283721923828
+          ],
+          "b_slots_ms": [
+            7.908963680267334,
+            7.876803874969482
+          ],
+          "a_ms": 7.787373304367065,
+          "b_ms": 7.892883777618408,
+          "ratio": 0.9866322023452904
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            8.281183242797852,
+            7.409923553466797
+          ],
+          "b_slots_ms": [
+            8.0863037109375,
+            8.09610366821289
+          ],
+          "a_ms": 7.845553398132324,
+          "b_ms": 8.091203689575195,
+          "ratio": 0.9696398334700966
+        }
+      ]
+    },
+    {
+      "name": "MOSS_up_3493",
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "candidate": 1,
+      "candidate_name": "lookahead_xor",
+      "separate_fma": true,
+      "bitwise_eq": true,
+      "a_tops": 71.29018288754449,
+      "b_tops": 56.4680616795429,
+      "peak_alloc_mib": 713.25,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 4.932192325592041,
+      "b_median_ms": 6.2268277406692505,
+      "speedup": 0.7920874851537062,
+      "paired_ratio_median": 0.7916742142060951,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.8374223709106445,
+            4.865362167358398
+          ],
+          "b_slots_ms": [
+            6.16730260848999,
+            6.164022922515869
+          ],
+          "a_ms": 4.8513922691345215,
+          "b_ms": 6.16566276550293,
+          "ratio": 0.7868403533644767
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.928182601928711,
+            5.004642009735107
+          ],
+          "b_slots_ms": [
+            6.203662395477295,
+            6.283963203430176
+          ],
+          "a_ms": 4.966412305831909,
+          "b_ms": 6.243812799453735,
+          "ratio": 0.795413390078962
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.931402683258057,
+            4.9020819664001465
+          ],
+          "b_slots_ms": [
+            6.239422798156738,
+            6.169382572174072
+          ],
+          "a_ms": 4.916742324829102,
+          "b_ms": 6.204402685165405,
+          "ratio": 0.7924602212852702
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.92282247543335,
+            4.972462177276611
+          ],
+          "b_slots_ms": [
+            6.2133026123046875,
+            6.27072286605835
+          ],
+          "a_ms": 4.9476423263549805,
+          "b_ms": 6.2420127391815186,
+          "ratio": 0.7926357303467693
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.919281959533691,
+            4.8960418701171875
+          ],
+          "b_slots_ms": [
+            6.234282970428467,
+            6.189002513885498
+          ],
+          "a_ms": 4.9076619148254395,
+          "b_ms": 6.211642742156982,
+          "ratio": 0.7900747223465177
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.928562164306641,
+            4.9782023429870605
+          ],
+          "b_slots_ms": [
+            6.219262599945068,
+            6.3068623542785645
+          ],
+          "a_ms": 4.953382253646851,
+          "b_ms": 6.263062477111816,
+          "ratio": 0.79088820712692
+        }
+      ]
+    },
+    {
+      "name": "MOSS_up_3493",
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "candidate": 2,
+      "candidate_name": "rolling_xor",
+      "separate_fma": true,
+      "bitwise_eq": true,
+      "a_tops": 70.64606148635049,
+      "b_tops": 65.39206424806379,
+      "peak_alloc_mib": 713.25,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 4.977162003517151,
+      "b_median_ms": 5.3770575523376465,
+      "speedup": 0.9256292972637715,
+      "paired_ratio_median": 0.9253760828271542,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.887662410736084,
+            4.950682163238525
+          ],
+          "b_slots_ms": [
+            5.308442115783691,
+            5.330062389373779
+          ],
+          "a_ms": 4.919172286987305,
+          "b_ms": 5.319252252578735,
+          "ratio": 0.9247864273784958
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.957822322845459,
+            4.9945220947265625
+          ],
+          "b_slots_ms": [
+            5.375582218170166,
+            5.39088249206543
+          ],
+          "a_ms": 4.976172208786011,
+          "b_ms": 5.383232355117798,
+          "ratio": 0.9243836937588625
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.9764018058776855,
+            4.9799017906188965
+          ],
+          "b_slots_ms": [
+            5.3820624351501465,
+            5.370283126831055
+          ],
+          "a_ms": 4.978151798248291,
+          "b_ms": 5.376172780990601,
+          "ratio": 0.9259657382758127
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.9943623542785645,
+            5.006922721862793
+          ],
+          "b_slots_ms": [
+            5.370802402496338,
+            5.395682334899902
+          ],
+          "a_ms": 5.000642538070679,
+          "b_ms": 5.38324236869812,
+          "ratio": 0.9289276230897311
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.963617324829102,
+            4.9702019691467285
+          ],
+          "b_slots_ms": [
+            5.384802341461182,
+            5.358121871948242
+          ],
+          "a_ms": 4.966909646987915,
+          "b_ms": 5.371462106704712,
+          "ratio": 0.9246848527122941
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.9866623878479,
+            4.985382080078125
+          ],
+          "b_slots_ms": [
+            5.371362209320068,
+            5.384522438049316
+          ],
+          "a_ms": 4.986022233963013,
+          "b_ms": 5.377942323684692,
+          "ratio": 0.9271245271642936
+        }
+      ]
+    },
+    {
+      "name": "MOSS_up_3493",
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "candidate": 3,
+      "candidate_name": "lookahead_pad",
+      "separate_fma": true,
+      "bitwise_eq": true,
+      "a_tops": 71.19082702946872,
+      "b_tops": 58.820501481731064,
+      "peak_alloc_mib": 713.25,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 4.939075827598572,
+      "b_median_ms": 5.977794885635376,
+      "speedup": 0.8262370860979451,
+      "paired_ratio_median": 0.8270929649255989,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.86934232711792,
+            4.931081771850586
+          ],
+          "b_slots_ms": [
+            5.93892240524292,
+            5.894882678985596
+          ],
+          "a_ms": 4.900212049484253,
+          "b_ms": 5.916902542114258,
+          "ratio": 0.82817183730954
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.94038200378418,
+            4.970322608947754
+          ],
+          "b_slots_ms": [
+            5.9725422859191895,
+            6.0091023445129395
+          ],
+          "a_ms": 4.955352306365967,
+          "b_ms": 5.9908223152160645,
+          "ratio": 0.8271572825286252
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.928102016448975,
+            4.903182029724121
+          ],
+          "b_slots_ms": [
+            5.979702472686768,
+            5.930302619934082
+          ],
+          "a_ms": 4.915642023086548,
+          "b_ms": 5.955002546310425,
+          "ratio": 0.8254643024682098
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.92562198638916,
+            4.975602149963379
+          ],
+          "b_slots_ms": [
+            5.974682331085205,
+            5.9973626136779785
+          ],
+          "a_ms": 4.9506120681762695,
+          "b_ms": 5.986022472381592,
+          "ratio": 0.8270286473225726
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.931677341461182,
+            4.923401832580566
+          ],
+          "b_slots_ms": [
+            6.016162395477295,
+            5.930102348327637
+          ],
+          "a_ms": 4.927539587020874,
+          "b_ms": 5.973132371902466,
+          "ratio": 0.8249506758296458
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.937982082366943,
+            4.980502605438232
+          ],
+          "b_slots_ms": [
+            5.978672504425049,
+            5.986242294311523
+          ],
+          "a_ms": 4.959242343902588,
+          "b_ms": 5.982457399368286,
+          "ratio": 0.828964088306965
+        }
+      ]
+    },
+    {
+      "name": "MOSS_up_3493",
+      "shape": [
+        3493,
+        16384,
+        3072
+      ],
+      "candidate": 4,
+      "candidate_name": "rolling_pad",
+      "separate_fma": true,
+      "bitwise_eq": true,
+      "a_tops": 71.00603844941854,
+      "b_tops": 64.64541631581731,
+      "peak_alloc_mib": 713.25,
+      "blocks": 6,
+      "reps_per_slot": 2,
+      "a_median_ms": 4.951929450035095,
+      "b_median_ms": 5.439162015914917,
+      "speedup": 0.9104213912999493,
+      "paired_ratio_median": 0.9094958260435066,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.868627071380615,
+            4.91668176651001
+          ],
+          "b_slots_ms": [
+            5.395942687988281,
+            5.375842094421387
+          ],
+          "a_ms": 4.8926544189453125,
+          "b_ms": 5.385892391204834,
+          "ratio": 0.9084203811674776
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.942582130432129,
+            5.015562057495117
+          ],
+          "b_slots_ms": [
+            5.4406418800354,
+            5.444522380828857
+          ],
+          "a_ms": 4.979072093963623,
+          "b_ms": 5.442582130432129,
+          "ratio": 0.9148363726333507
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.936461925506592,
+            4.921802043914795
+          ],
+          "b_slots_ms": [
+            5.4617018699646,
+            5.4097819328308105
+          ],
+          "a_ms": 4.929131984710693,
+          "b_ms": 5.435741901397705,
+          "ratio": 0.9068002260083861
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.959321975708008,
+            4.979162216186523
+          ],
+          "b_slots_ms": [
+            5.441277027130127,
+            5.473282337188721
+          ],
+          "a_ms": 4.969242095947266,
+          "b_ms": 5.457279682159424,
+          "ratio": 0.9105712709195356
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            4.964211940765381,
+            4.933541774749756
+          ],
+          "b_slots_ms": [
+            5.447462558746338,
+            5.407281875610352
+          ],
+          "a_ms": 4.948876857757568,
+          "b_ms": 5.427372217178345,
+          "ratio": 0.9118366420666201
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            4.9234619140625,
+            4.986502170562744
+          ],
+          "b_slots_ms": [
+            5.44500207901001,
+            5.4826226234436035
+          ],
+          "a_ms": 4.954982042312622,
+          "b_ms": 5.463812351226807,
+          "ratio": 0.9068726602955287
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "scratch_protocol": "Raw C ABI allocates no scratch. No C++ extension loaded; persistent C++ scratch is absent.",
+  "start_time_unix": 1795845335.698913,
+  "provenance_stable": {
+    "~/rdna2-diffusion-sage-hip/results/v4_runs/gemm_build01/librdna2_diffusion.so": true,
+    "~/rdna2-diffusion-sage-hip/results/v4_p2_reference/librdna2_diffusion.so": true,
+    "~/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip": true,
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_v4.inc": true
+  },
+  "finish_time_unix": 1795845344.0059695,
+  "vram_in_process_end_bytes": 938926080,
+  "end_note": "Owner checks VRAM below 50 MiB after this process exits."
+}

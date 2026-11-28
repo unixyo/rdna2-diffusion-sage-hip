@@ -1,0 +1,2110 @@
+{
+  "state": "complete",
+  "timing_not_for_speedup": true,
+  "script_sha256": "02492fa4d13078b022e0905bd9f5ec60f2aaf1cf155bcd12e6d124ae8ed06df6",
+  "rows_source": {
+    "path": "results/v4_final_moss512_remainder/runs.json",
+    "sha256": "89ce2f0625cb34cc799ae0fb59069d554d6784d51c038d4021e0c4507b9e62bd",
+    "state": "present"
+  },
+  "runtime_source": {
+    "path": "results/v4_runs/final_moss512_remainder/run.json",
+    "sha256": "4491efc3719eb84bf91c606817d9f626f728b4a9d0774b05515af8ae02d51493",
+    "state": "present"
+  },
+  "selection": [
+    {
+      "idx": 3,
+      "mode": "hip_full_sage_v3_hnd_situ",
+      "arm": "A"
+    },
+    {
+      "idx": 4,
+      "mode": "hip_full_sage_v3_situ",
+      "arm": "B"
+    },
+    {
+      "idx": 5,
+      "mode": "hip_full_sage_v3_situ",
+      "arm": "B"
+    },
+    {
+      "idx": 6,
+      "mode": "hip_full_sage_v3_hnd_situ",
+      "arm": "A"
+    }
+  ],
+  "warmup_indices_excluded": [
+    0,
+    1,
+    2
+  ],
+  "scope_notes": [
+    "Four predeclared profile rows retained; profiles add events and Python wrappers, so deltas diagnose attribution and do not replace clean E2E ABBA.",
+    "Attention inclusive includes nested cast/layout categories; do not add those category deltas a second time.",
+    "Total minus attention inclusive is the measured interval outside attention, including unwrapped operations and dispatch gaps.",
+    "Implicit transpose/reshape materialization is not separately wrapped; unclassified time is not a pure output-copy measurement.",
+    "HND .to input descriptor groups cover Q/K/V input layouts; identical Q/K groups cannot be individually distinguished.",
+    "Microbench hot-input behavior and model interleaved working sets are different scopes."
+  ],
+  "profiles": [
+    {
+      "idx": 3,
+      "mode": "hip_full_sage_v3_hnd_situ",
+      "arm": "A",
+      "source": {
+        "path": "results/v4_final_moss512_remainder/profile_3_hip_full_sage_v3_hnd_situ.json",
+        "sha256": "f9bc2a1840fb42f7feb654d534166db880f62b24cb9a64e743844b20cba1c571",
+        "state": "present"
+      },
+      "denoise_instrumented_wall_s": 1.1285577090002334,
+      "stats": {
+        "direct_d128_attn_hit": 176,
+        "direct_d128_hnd_ref_hit": 176,
+        "direct_d128_H24_Sq37_Sk37": 8,
+        "hip_convrot_act0": 504,
+        "hip_gemm_hit": 672,
+        "direct_d128_H24_Sq1061_Sk1061": 168,
+        "hip_convrot_situ_hit": 168,
+        "hip_convrot_situ_cpp_hit": 168,
+        "situ_M1061_K8192": 168
+      },
+      "attention_shapes": [
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 37,
+          "Sk": 37,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 1061,
+          "Sk": 1061,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 168
+        }
+      ],
+      "latent_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true,
+        "mean_rgb_diff_255": 0.0,
+        "psnr_db": null,
+        "psnr_infinite": true,
+        "data_range": 1.0
+      },
+      "observed_input_cast_layouts": {
+        "observed_groups": [
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 336,
+            "attention_calls_at_shape": 168,
+            "calls_per_attention": 2.0,
+            "inclusive_ms": 8.534220980480313,
+            "role_inference": "Q and K shared fresh BSHD layout, inferred from 2x call count and model RMSNorm/RoPE source"
+          },
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                9778176,
+                128,
+                9216,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 168,
+            "attention_calls_at_shape": 168,
+            "calls_per_attention": 1.0,
+            "inclusive_ms": 4.6841469798237085,
+            "role_inference": "V fused-QKV slice, inferred from 1x call count and 3*H*D sequence stride"
+          },
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                37,
+                128
+              ],
+              "stride": [
+                113664,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 16,
+            "attention_calls_at_shape": 8,
+            "calls_per_attention": 2.0,
+            "inclusive_ms": 0.1409999979659915,
+            "role_inference": "Q and K shared fresh BSHD layout, inferred from 2x call count and model RMSNorm/RoPE source"
+          },
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                37,
+                128
+              ],
+              "stride": [
+                340992,
+                128,
+                9216,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 8,
+            "attention_calls_at_shape": 8,
+            "calls_per_attention": 1.0,
+            "inclusive_ms": 0.12243999913334846,
+            "role_inference": "V fused-QKV slice, inferred from 1x call count and 3*H*D sequence stride"
+          }
+        ],
+        "observed_cast_calls": 528,
+        "expected_qkv_cast_calls": 528,
+        "all_attention_inputs_covered_by_triplets": true,
+        "role_limit": "Observed descriptors are exact metadata; Q/K/V role labels are inferences because aggregation loses argument identity."
+      },
+      "largest_copy_layout_groups": [
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 504,
+          "inclusive_ms": 20.151818968355656
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "torch.float16"
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 8.534220980480313
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                135808,
+                128,
+                1
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            },
+            "torch.float32"
+          ],
+          "kwargs": {},
+          "calls": 168,
+          "inclusive_ms": 4.728709986433387
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                9778176,
+                128,
+                9216,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "torch.float16"
+          ],
+          "kwargs": {},
+          "calls": 168,
+          "inclusive_ms": 4.6841469798237085
+        },
+        {
+          "category": "layout_cat",
+          "operation": "cat",
+          "args": [
+            [
+              {
+                "shape": [
+                  1,
+                  37,
+                  4096
+                ],
+                "stride": [
+                  151552,
+                  4096,
+                  1
+                ],
+                "dtype": "torch.float32",
+                "device": "cpu"
+              }
+            ]
+          ],
+          "kwargs": {},
+          "calls": 4,
+          "inclusive_ms": 4.273829080630094
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 840,
+          "inclusive_ms": 3.6990719749592245
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                3072
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 356,
+          "inclusive_ms": 3.478150994516909
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 672,
+          "inclusive_ms": 2.932712987996638
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1061,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "device": "cuda:0",
+            "dtype": "torch.float32"
+          },
+          "calls": 672,
+          "inclusive_ms": 2.928231993224472
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 352,
+          "inclusive_ms": 2.8981490125879645
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1,
+                1061,
+                3072
+              ],
+              "stride": [
+                3259392,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 504,
+          "inclusive_ms": 2.2034349851310253
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 352,
+          "inclusive_ms": 1.5253179911524057
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "mode": "hip_full_sage_v3_situ",
+      "arm": "B",
+      "source": {
+        "path": "results/v4_final_moss512_remainder/profile_4_hip_full_sage_v3_situ.json",
+        "sha256": "b9adb00a333e35299df21bb4448d259e9c32bb9bf10ed1e786964fa09e457613",
+        "state": "present"
+      },
+      "denoise_instrumented_wall_s": 1.1222446779993334,
+      "stats": {
+        "direct_d128_attn_hit": 176,
+        "direct_d128_strided_bhsd_hit": 176,
+        "direct_d128_H24_Sq37_Sk37": 8,
+        "hip_convrot_act0": 504,
+        "hip_gemm_hit": 672,
+        "direct_d128_H24_Sq1061_Sk1061": 168,
+        "hip_convrot_situ_hit": 168,
+        "hip_convrot_situ_cpp_hit": 168,
+        "situ_M1061_K8192": 168
+      },
+      "attention_shapes": [
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 37,
+          "Sk": 37,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 1061,
+          "Sk": 1061,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 168
+        }
+      ],
+      "latent_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true,
+        "mean_rgb_diff_255": 0.0,
+        "psnr_db": null,
+        "psnr_infinite": true,
+        "data_range": 1.0
+      },
+      "observed_input_cast_layouts": null,
+      "largest_copy_layout_groups": [
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 840,
+          "inclusive_ms": 3.628749987576157
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                3072
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 356,
+          "inclusive_ms": 3.41711197886616
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1061,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "device": "cuda:0",
+            "dtype": "torch.float32"
+          },
+          "calls": 672,
+          "inclusive_ms": 2.8970709899440408
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 672,
+          "inclusive_ms": 2.895271993242204
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 352,
+          "inclusive_ms": 2.868755015078932
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1,
+                1061,
+                3072
+              ],
+              "stride": [
+                3259392,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 504,
+          "inclusive_ms": 2.1648749909363687
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 352,
+          "inclusive_ms": 1.5043189940042794
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                3072,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.455677991732955
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                16384,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.4555119932629168
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                3072,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "device": "cuda:0",
+            "dtype": "torch.float32"
+          },
+          "calls": 336,
+          "inclusive_ms": 1.4520349949598312
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                3072
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.4473159918561578
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                9216,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.4444769956171513
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "mode": "hip_full_sage_v3_situ",
+      "arm": "B",
+      "source": {
+        "path": "results/v4_final_moss512_remainder/profile_5_hip_full_sage_v3_situ.json",
+        "sha256": "5785ed39eb08b43341371ba82a0a7bd377afabd69edc9bd25a51d0e4e862723f",
+        "state": "present"
+      },
+      "denoise_instrumented_wall_s": 1.4283217219999642,
+      "stats": {
+        "direct_d128_attn_hit": 176,
+        "direct_d128_strided_bhsd_hit": 176,
+        "direct_d128_H24_Sq37_Sk37": 8,
+        "hip_convrot_act0": 504,
+        "hip_gemm_hit": 672,
+        "direct_d128_H24_Sq1061_Sk1061": 168,
+        "hip_convrot_situ_hit": 168,
+        "hip_convrot_situ_cpp_hit": 168,
+        "situ_M1061_K8192": 168
+      },
+      "attention_shapes": [
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 37,
+          "Sk": 37,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 1061,
+          "Sk": 1061,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 168
+        }
+      ],
+      "latent_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true,
+        "mean_rgb_diff_255": 0.0,
+        "psnr_db": null,
+        "psnr_infinite": true,
+        "data_range": 1.0
+      },
+      "observed_input_cast_layouts": null,
+      "largest_copy_layout_groups": [
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 840,
+          "inclusive_ms": 3.6115489886142313
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                3072
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 356,
+          "inclusive_ms": 3.403910988010466
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1061,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "device": "cuda:0",
+            "dtype": "torch.float32"
+          },
+          "calls": 672,
+          "inclusive_ms": 2.8949509975500405
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 672,
+          "inclusive_ms": 2.8834339920431376
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 352,
+          "inclusive_ms": 2.872272016014904
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1,
+                1061,
+                3072
+              ],
+              "stride": [
+                3259392,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 504,
+          "inclusive_ms": 2.166991990059614
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 352,
+          "inclusive_ms": 1.504436997231096
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                16384,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.458875993732363
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                3072
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.4429579959250987
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                9216,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.442835997324437
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                3072,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.4402759969234467
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                3072,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "device": "cuda:0",
+            "dtype": "torch.float32"
+          },
+          "calls": 336,
+          "inclusive_ms": 1.4399969964288175
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "mode": "hip_full_sage_v3_hnd_situ",
+      "arm": "A",
+      "source": {
+        "path": "results/v4_final_moss512_remainder/profile_6_hip_full_sage_v3_hnd_situ.json",
+        "sha256": "4f89b5f321201c9201ee30292c4a01540d90179f4259263748fd7b59af3387fb",
+        "state": "present"
+      },
+      "denoise_instrumented_wall_s": 1.1094589789991005,
+      "stats": {
+        "direct_d128_attn_hit": 176,
+        "direct_d128_hnd_ref_hit": 176,
+        "direct_d128_H24_Sq37_Sk37": 8,
+        "hip_convrot_act0": 504,
+        "hip_gemm_hit": 672,
+        "direct_d128_H24_Sq1061_Sk1061": 168,
+        "hip_convrot_situ_hit": 168,
+        "hip_convrot_situ_cpp_hit": 168,
+        "situ_M1061_K8192": 168
+      },
+      "attention_shapes": [
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 37,
+          "Sk": 37,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 8
+        },
+        {
+          "batch": 1,
+          "heads": 24,
+          "Sq": 1061,
+          "Sk": 1061,
+          "head_dim": 128,
+          "dtype": "torch.float32",
+          "calls": 168
+        }
+      ],
+      "latent_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true
+      },
+      "image_err_vs_p2": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "sha256_eq": true,
+        "mean_rgb_diff_255": 0.0,
+        "psnr_db": null,
+        "psnr_infinite": true,
+        "data_range": 1.0
+      },
+      "observed_input_cast_layouts": {
+        "observed_groups": [
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 336,
+            "attention_calls_at_shape": 168,
+            "calls_per_attention": 2.0,
+            "inclusive_ms": 8.218584986403584,
+            "role_inference": "Q and K shared fresh BSHD layout, inferred from 2x call count and model RMSNorm/RoPE source"
+          },
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                9778176,
+                128,
+                9216,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 168,
+            "attention_calls_at_shape": 168,
+            "calls_per_attention": 1.0,
+            "inclusive_ms": 4.647266978397965,
+            "role_inference": "V fused-QKV slice, inferred from 1x call count and 3*H*D sequence stride"
+          },
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                37,
+                128
+              ],
+              "stride": [
+                113664,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 16,
+            "attention_calls_at_shape": 8,
+            "calls_per_attention": 2.0,
+            "inclusive_ms": 0.1393200010061264,
+            "role_inference": "Q and K shared fresh BSHD layout, inferred from 2x call count and model RMSNorm/RoPE source"
+          },
+          {
+            "input": {
+              "shape": [
+                1,
+                24,
+                37,
+                128
+              ],
+              "stride": [
+                340992,
+                128,
+                9216,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "target_dtype": "torch.float16",
+            "calls": 8,
+            "attention_calls_at_shape": 8,
+            "calls_per_attention": 1.0,
+            "inclusive_ms": 0.12219999823719263,
+            "role_inference": "V fused-QKV slice, inferred from 1x call count and 3*H*D sequence stride"
+          }
+        ],
+        "observed_cast_calls": 528,
+        "expected_qkv_cast_calls": 528,
+        "all_attention_inputs_covered_by_triplets": true,
+        "role_limit": "Observed descriptors are exact metadata; Q/K/V role labels are inferences because aggregation loses argument identity."
+      },
+      "largest_copy_layout_groups": [
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 504,
+          "inclusive_ms": 19.86093696579337
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                128,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "torch.float16"
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 8.218584986403584
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                9778176,
+                128,
+                9216,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "torch.float16"
+          ],
+          "kwargs": {},
+          "calls": 168,
+          "inclusive_ms": 4.647266978397965
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1,
+                24,
+                1061,
+                128
+              ],
+              "stride": [
+                3259392,
+                135808,
+                128,
+                1
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            },
+            "torch.float32"
+          ],
+          "kwargs": {},
+          "calls": 168,
+          "inclusive_ms": 4.609351979568601
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 840,
+          "inclusive_ms": 3.6628279821015894
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                3072
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 356,
+          "inclusive_ms": 3.4529069885611534
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                1061,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "device": "cuda:0",
+            "dtype": "torch.float32"
+          },
+          "calls": 672,
+          "inclusive_ms": 2.900553985964507
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1061
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 672,
+          "inclusive_ms": 2.8949519926682115
+        },
+        {
+          "category": "cast_or_device_copy",
+          "operation": "to",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.bfloat16",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {
+            "dtype": "torch.float32"
+          },
+          "calls": 352,
+          "inclusive_ms": 2.871796009130776
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                1,
+                1061,
+                3072
+              ],
+              "stride": [
+                3259392,
+                3072,
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 504,
+          "inclusive_ms": 2.176272991579026
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                128
+              ],
+              "stride": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 352,
+          "inclusive_ms": 1.5094359968788922
+        },
+        {
+          "category": "layout_contiguous",
+          "operation": "contiguous",
+          "args": [
+            {
+              "shape": [
+                9216,
+                3072
+              ],
+              "stride": [
+                3072,
+                1
+              ],
+              "dtype": "torch.int8",
+              "device": "cuda:0"
+            }
+          ],
+          "kwargs": {},
+          "calls": 336,
+          "inclusive_ms": 1.4608779959380627
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "exit_code": 0,
+    "vram_before_bytes": 17182720,
+    "vram_after_bytes": 17182720,
+    "vram_after_pass": true,
+    "libraries_unchanged": true,
+    "expected_original_freeze": true,
+    "frozen_before": true,
+    "frozen_after": true
+  },
+  "category_deltas_ms": {
+    "activation_rotation_quant": {
+      "inclusive_ms": {
+        "a_values": [
+          35.43338509276509,
+          35.17996395006776
+        ],
+        "b_values": [
+          35.112084886059165,
+          35.02050582319498
+        ],
+        "a_mean": 35.306674521416426,
+        "b_mean": 35.06629535462707,
+        "b_minus_a": -0.2403791667893529
+      },
+      "exclusive_ms": {
+        "a_values": [
+          35.43338509276509,
+          35.17996395006776
+        ],
+        "b_values": [
+          35.112084886059165,
+          35.02050582319498
+        ],
+        "a_mean": 35.306674521416426,
+        "b_mean": 35.06629535462707,
+        "b_minus_a": -0.2403791667893529
+      },
+      "calls": {
+        "a_values": [
+          672,
+          672
+        ],
+        "b_values": [
+          672,
+          672
+        ],
+        "a_mean": 672,
+        "b_mean": 672,
+        "b_minus_a": 0
+      }
+    },
+    "attention": {
+      "inclusive_ms": {
+        "a_values": [
+          193.52954365313053,
+          192.71010395884514
+        ],
+        "b_values": [
+          143.4091222435236,
+          140.31711677461863
+        ],
+        "a_mean": 193.11982380598783,
+        "b_mean": 141.8631195090711,
+        "b_minus_a": -51.25670429691672
+      },
+      "exclusive_ms": {
+        "a_values": [
+          154.79608774371445,
+          154.74380305036902
+        ],
+        "b_values": [
+          143.4091222435236,
+          140.31711677461863
+        ],
+        "a_mean": 154.76994539704174,
+        "b_mean": 141.8631195090711,
+        "b_minus_a": -12.906825887970626
+      },
+      "calls": {
+        "a_values": [
+          176,
+          176
+        ],
+        "b_values": [
+          176,
+          176
+        ],
+        "a_mean": 176,
+        "b_mean": 176,
+        "b_minus_a": 0
+      }
+    },
+    "cast_or_device_copy": {
+      "inclusive_ms": {
+        "a_values": [
+          38.61126590380445,
+          37.65257287211716
+        ],
+        "b_values": [
+          19.8622249471955,
+          20.000913977622986
+        ],
+        "a_mean": 38.13191938796081,
+        "b_mean": 19.931569462409243,
+        "b_minus_a": -18.200349925551564
+      },
+      "exclusive_ms": {
+        "a_values": [
+          38.61126590380445,
+          37.65257287211716
+        ],
+        "b_values": [
+          19.8622249471955,
+          20.000913977622986
+        ],
+        "a_mean": 38.13191938796081,
+        "b_mean": 19.931569462409243,
+        "b_minus_a": -18.200349925551564
+      },
+      "calls": {
+        "a_values": [
+          4161,
+          4161
+        ],
+        "b_values": [
+          3457,
+          3457
+        ],
+        "a_mean": 4161,
+        "b_mean": 3457,
+        "b_minus_a": -704
+      }
+    },
+    "denoiser_unclassified": {
+      "inclusive_ms": {
+        "a_values": [
+          1126.993408203125,
+          1108.030517578125
+        ],
+        "b_values": [
+          1120.711181640625,
+          1426.7509765625
+        ],
+        "a_mean": 1117.511962890625,
+        "b_mean": 1273.7310791015625,
+        "b_minus_a": 156.2191162109375
+      },
+      "exclusive_ms": {
+        "a_values": [
+          102.73915255861357,
+          93.64170031016693
+        ],
+        "b_values": [
+          94.63700019288808,
+          403.4480344178155
+        ],
+        "a_mean": 98.19042643439025,
+        "b_mean": 249.0425173053518,
+        "b_minus_a": 150.85209087096155
+      },
+      "calls": {
+        "a_values": [
+          1,
+          1
+        ],
+        "b_values": [
+          1,
+          1
+        ],
+        "a_mean": 1,
+        "b_mean": 1,
+        "b_minus_a": 0
+      }
+    },
+    "direct_int8_gemm": {
+      "inclusive_ms": {
+        "a_values": [
+          639.6194012463093,
+          638.1433520019054
+        ],
+        "b_values": [
+          699.5697011947632,
+          698.0172999501228
+        ],
+        "a_mean": 638.8813766241074,
+        "b_mean": 698.793500572443,
+        "b_minus_a": 59.91212394833565
+      },
+      "exclusive_ms": {
+        "a_values": [
+          639.6194012463093,
+          638.1433520019054
+        ],
+        "b_values": [
+          699.5697011947632,
+          698.0172999501228
+        ],
+        "a_mean": 638.8813766241074,
+        "b_mean": 698.793500572443,
+        "b_minus_a": 59.91212394833565
+      },
+      "calls": {
+        "a_values": [
+          672,
+          672
+        ],
+        "b_values": [
+          672,
+          672
+        ],
+        "a_mean": 672,
+        "b_mean": 672,
+        "b_minus_a": 0
+      }
+    },
+    "float_linear": {
+      "inclusive_ms": {
+        "a_values": [
+          551.350121371448,
+          549.951775573194
+        ],
+        "b_values": [
+          550.1403852179646,
+          549.0530088692904
+        ],
+        "a_mean": 550.650948472321,
+        "b_mean": 549.5966970436275,
+        "b_minus_a": -1.054251428693533
+      },
+      "exclusive_ms": {
+        "a_values": [
+          44.32426678389311,
+          42.527859213296324
+        ],
+        "b_values": [
+          43.103524463716894,
+          44.39204988442361
+        ],
+        "a_mean": 43.426062998594716,
+        "b_mean": 43.747787174070254,
+        "b_minus_a": 0.3217241754755378
+      },
+      "calls": {
+        "a_values": [
+          572,
+          572
+        ],
+        "b_values": [
+          572,
+          572
+        ],
+        "a_mean": 572,
+        "b_mean": 572,
+        "b_minus_a": 0
+      }
+    },
+    "fused_norm_rope": {
+      "inclusive_ms": {
+        "a_values": [
+          18.659919910132885,
+          18.555909898132086
+        ],
+        "b_values": [
+          18.438906952738762,
+          18.408514987677336
+        ],
+        "a_mean": 18.607914904132485,
+        "b_mean": 18.42371097020805,
+        "b_minus_a": -0.18420393392443657
+      },
+      "exclusive_ms": {
+        "a_values": [
+          17.13460191898048,
+          17.046473901253194
+        ],
+        "b_values": [
+          16.934587958734483,
+          16.90407799044624
+        ],
+        "a_mean": 17.090537910116836,
+        "b_mean": 16.91933297459036,
+        "b_minus_a": -0.1712049355264753
+      },
+      "calls": {
+        "a_values": [
+          176,
+          176
+        ],
+        "b_values": [
+          176,
+          176
+        ],
+        "a_mean": 176,
+        "b_mean": 176,
+        "b_minus_a": 0
+      }
+    },
+    "int8_linear_overhead": {
+      "inclusive_ms": {
+        "a_values": [
+          724.9290553331375,
+          722.6481203436852
+        ],
+        "b_values": [
+          783.9070338606834,
+          782.1189195811749
+        ],
+        "a_mean": 723.7885878384113,
+        "b_mean": 783.0129767209291,
+        "b_minus_a": 59.224388882517815
+      },
+      "exclusive_ms": {
+        "a_values": [
+          29.35048509063199,
+          29.02553247846663
+        ],
+        "b_values": [
+          28.956018849741668,
+          28.872047860641032
+        ],
+        "a_mean": 29.18800878454931,
+        "b_mean": 28.91403335519135,
+        "b_minus_a": -0.2739754293579608
+      },
+      "calls": {
+        "a_values": [
+          672,
+          672
+        ],
+        "b_values": [
+          672,
+          672
+        ],
+        "a_mean": 672,
+        "b_mean": 672,
+        "b_minus_a": 0
+      }
+    },
+    "layout_cat": {
+      "inclusive_ms": {
+        "a_values": [
+          5.109687076881528,
+          0.5876869978383183
+        ],
+        "b_values": [
+          0.7306779925711453,
+          1.41506702080369
+        ],
+        "a_mean": 2.848687037359923,
+        "b_mean": 1.0728725066874176,
+        "b_minus_a": -1.7758145306725055
+      },
+      "exclusive_ms": {
+        "a_values": [
+          5.109687076881528,
+          0.5876869978383183
+        ],
+        "b_values": [
+          0.7306779925711453,
+          1.41506702080369
+        ],
+        "a_mean": 2.848687037359923,
+        "b_mean": 1.0728725066874176,
+        "b_minus_a": -1.7758145306725055
+      },
+      "calls": {
+        "a_values": [
+          24,
+          24
+        ],
+        "b_values": [
+          24,
+          24
+        ],
+        "a_mean": 24,
+        "b_mean": 24,
+        "b_minus_a": 0
+      }
+    },
+    "layout_contiguous": {
+      "inclusive_ms": {
+        "a_values": [
+          39.64756986498833,
+          39.147688895929605
+        ],
+        "b_values": [
+          18.925911930855364,
+          18.880110940895975
+        ],
+        "a_mean": 39.397629380458966,
+        "b_mean": 18.90301143587567,
+        "b_minus_a": -20.494617944583297
+      },
+      "exclusive_ms": {
+        "a_values": [
+          39.64756986498833,
+          39.147688895929605
+        ],
+        "b_values": [
+          18.925911930855364,
+          18.880110940895975
+        ],
+        "a_mean": 39.397629380458966,
+        "b_mean": 18.90301143587567,
+        "b_minus_a": -20.494617944583297
+      },
+      "calls": {
+        "a_values": [
+          4920,
+          4920
+        ],
+        "b_values": [
+          4392,
+          4392
+        ],
+        "a_mean": 4920,
+        "b_mean": 4392,
+        "b_minus_a": -528
+      }
+    },
+    "layout_stack": {
+      "inclusive_ms": {
+        "a_values": [
+          0.5451089981943369,
+          0.5443679988384247
+        ],
+        "b_values": [
+          0.5143099930137396,
+          0.5011069979518652
+        ],
+        "a_mean": 0.5447384985163808,
+        "b_mean": 0.5077084954828024,
+        "b_minus_a": -0.037030003033578396
+      },
+      "exclusive_ms": {
+        "a_values": [
+          0.5451089981943369,
+          0.5443679988384247
+        ],
+        "b_values": [
+          0.5143099930137396,
+          0.5011069979518652
+        ],
+        "a_mean": 0.5447384985163808,
+        "b_mean": 0.5077084954828024,
+        "b_minus_a": -0.037030003033578396
+      },
+      "calls": {
+        "a_values": [
+          16,
+          16
+        ],
+        "b_values": [
+          16,
+          16
+        ],
+        "a_mean": 16,
+        "b_mean": 16,
+        "b_minus_a": 0
+      }
+    },
+    "norm_modulation": {
+      "inclusive_ms": {
+        "a_values": [
+          21.186392914503813,
+          21.279312901198864
+        ],
+        "b_values": [
+          20.428530983626842,
+          20.447520919144154
+        ],
+        "a_mean": 21.23285290785134,
+        "b_mean": 20.438025951385498,
+        "b_minus_a": -0.7948269564658403
+      },
+      "exclusive_ms": {
+        "a_values": [
+          19.682395924348384,
+          19.789515907876194
+        ],
+        "b_values": [
+          18.95601698756218,
+          18.982644923962653
+        ],
+        "a_mean": 19.73595591611229,
+        "b_mean": 18.969330955762416,
+        "b_minus_a": -0.7666249603498727
+      },
+      "calls": {
+        "a_values": [
+          340,
+          340
+        ],
+        "b_values": [
+          340,
+          340
+        ],
+        "a_mean": 340,
+        "b_mean": 340,
+        "b_minus_a": 0
+      }
+    }
+  },
+  "scope_deltas": {
+    "total_event_ms": {
+      "a_values": [
+        1126.993408203125,
+        1108.030517578125
+      ],
+      "b_values": [
+        1120.711181640625,
+        1426.7509765625
+      ],
+      "a_mean": 1117.511962890625,
+      "b_mean": 1273.7310791015625,
+      "b_minus_a": 156.2191162109375
+    },
+    "attention_inclusive_ms": {
+      "a_values": [
+        193.52954365313053,
+        192.71010395884514
+      ],
+      "b_values": [
+        143.4091222435236,
+        140.31711677461863
+      ],
+      "a_mean": 193.11982380598783,
+      "b_mean": 141.8631195090711,
+      "b_minus_a": -51.25670429691672
+    },
+    "outside_attention_inclusive_ms": {
+      "a_values": [
+        933.4638645499945,
+        915.3204136192799
+      ],
+      "b_values": [
+        977.3020593971014,
+        1286.4338597878814
+      ],
+      "a_mean": 924.3921390846372,
+      "b_mean": 1131.8679595924914,
+      "b_minus_a": 207.47582050785422
+    },
+    "instrumented_wall_s": {
+      "a_values": [
+        1.1285577090002334,
+        1.1094589789991005
+      ],
+      "b_values": [
+        1.1222446779993334,
+        1.4283217219999642
+      ],
+      "a_mean": 1.119008343999667,
+      "b_mean": 1.2752831999996488,
+      "b_minus_a": 0.1562748559999818
+    }
+  },
+  "input_layout_metadata_consistent_across_hnd_repeats": true,
+  "all_hnd_qkv_inputs_covered": true
+}

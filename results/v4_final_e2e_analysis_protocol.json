@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "freeze_sha256": "a234e9894fb7609711df9418fbea8a449f4bae0f8c3335b754e0c6f3ff731d75",
+  "plan_sha256": "82d0ba1f56be74020be4e0e94de20a16eefade4abd426b7c9387d21bd30c6095",
+  "scope": "CPU-only postprocessing of frozen inference results; no source/benchmark edits",
+  "predeclared_exclusion": "Only mode=='warm' or idx<warmup_count from the plan. No post-hoc timed-row or outlier removal.",
+  "timing": "Use full-precision wall.denoise and wall.vae separately; derived denoise+vae is model-stage sum, not full preprocessing/request E2E. Preserve request_wall_s separately.",
+  "quality": "Latent equality and image quality are separate. Exact Qwen v4 with lowered VAE requires exact latent only and measured image quality. Sage2 is approximate. All raw hashes/errors and repetitions retained.",
+  "statistical_scope": "Qwen/MOSS comparisons each have one four-row ABBA block (A2/B2); Idol denoiser uses four rows each with three timed passes after its internal one-pass warmup. Do not claim 24 blocks or confidence intervals for those E2E comparisons. VAE has 24 alternating ABBA/BAAB blocks.",
+  "groups": [
+    {
+      "name": "qwen_exact_cpu",
+      "run": "final_qwen",
+      "indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v3",
+      "b": "hip_full_sage_v4_cpuhalf",
+      "contract": "P2 exact latent; different VAE decode is measured for image quality",
+      "changes": "v4 GEMM dispatcher + CPU-half prefix + explicit VAE lowering"
+    },
+    {
+      "name": "qwen_sage2_cpu",
+      "run": "final_qwen",
+      "indices": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v4_cpuhalf",
+      "b": "hip_full_sage2_v4_cpuhalf",
+      "contract": "approximate attention, same VAE/cache/GEMM configuration",
+      "changes": "Sage v3 attention -> Sage2 v4"
+    },
+    {
+      "name": "qwen_sage2_gpu",
+      "run": "final_qwen",
+      "indices": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v3_gpucache",
+      "b": "hip_full_sage2_v4_gpucache",
+      "contract": "approximate attention + measured VAE quality",
+      "changes": "v4 GEMM dispatcher + Sage2 v4 + VAE lowering, existing GPU cache"
+    },
+    {
+      "name": "moss512_hnd_strided",
+      "run": "final_moss512",
+      "indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v3_hnd_situ",
+      "b": "hip_full_sage_v3_situ",
+      "contract": "exact latent and image expected",
+      "changes": "HND materialization -> P2 strided"
+    },
+    {
+      "name": "moss512_sage2",
+      "run": "final_moss512",
+      "indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v3_situ",
+      "b": "hip_full_sage2_v4_situ",
+      "contract": "approximate image and latent",
+      "changes": "v4 GEMM dispatcher + Sage2 v4"
+    },
+    {
+      "name": "moss768_sage2",
+      "run": "final_moss768",
+      "indices": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v3_situ",
+      "b": "hip_full_sage2_v4_situ",
+      "contract": "approximate image and latent",
+      "changes": "v4 GEMM dispatcher + Sage2 v4"
+    },
+    {
+      "name": "moss_anime_sage2",
+      "run": "final_moss_anime",
+      "indices": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_full_sage_v3_situ",
+      "b": "hip_full_sage2_v4_situ",
+      "contract": "approximate image and latent",
+      "changes": "v4 GEMM dispatcher + Sage2 v4"
+    },
+    {
+      "name": "idol_denoiser_sage2",
+      "run": "final_idol_denoiser",
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "a": "hip_sage_v3",
+      "b": "hip_sage2_v4",
+      "contract": "approximate attention on fixed synthetic model inputs",
+      "changes": "Sage v3 -> Sage2 v4",
+      "primary_timing": "Mean of two per-row medians computed from full-precision all_s; retain all 12 raw timings."
+    }
+  ],
+  "runs": [
+    {
+      "name": "final_qwen",
+      "out": "results/v4_final_qwen",
+      "modes": [
+        "warm",
+        "hip_full_sage_v3",
+        "hip_full_sage_v4_cpuhalf",
+        "hip_full_sage2_v4_cpuhalf",
+        "hip_full_sage_v3_gpucache",
+        "hip_full_sage2_v4_gpucache",
+        "hip_full_sage_v3",
+        "hip_full_sage_v4_cpuhalf",
+        "hip_full_sage_v4_cpuhalf",
+        "hip_full_sage_v3",
+        "hip_full_sage_v4_cpuhalf",
+        "hip_full_sage2_v4_cpuhalf",
+        "hip_full_sage2_v4_cpuhalf",
+        "hip_full_sage_v4_cpuhalf",
+        "hip_full_sage_v3_gpucache",
+        "hip_full_sage2_v4_gpucache",
+        "hip_full_sage2_v4_gpucache",
+        "hip_full_sage_v3_gpucache"
+      ],
+      "warmup_count": 6,
+      "expected_row_count": 18,
+      "timed_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "name": "final_moss512",
+      "out": "results/v4_final_moss512",
+      "modes": [
+        "warm",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage_v3_hnd_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage_v3_hnd_situ",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage_v3_hnd_situ",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage_v3_situ"
+      ],
+      "warmup_count": 4,
+      "expected_row_count": 12,
+      "timed_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "final_moss768",
+      "out": "results/v4_final_moss768",
+      "modes": [
+        "warm",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage_v3_situ"
+      ],
+      "warmup_count": 3,
+      "expected_row_count": 7,
+      "timed_indices": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "final_moss_anime",
+      "out": "results/v4_final_moss_anime",
+      "modes": [
+        "warm",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage_v3_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage2_v4_situ",
+        "hip_full_sage_v3_situ"
+      ],
+      "warmup_count": 3,
+      "expected_row_count": 7,
+      "timed_indices": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "final_idol_denoiser",
+      "out": "results/v4_final_idol_denoiser",
+      "modes": [
+        "hip_sage_v3",
+        "hip_sage2_v4",
+        "hip_sage2_v4",
+        "hip_sage_v3"
+      ],
+      "warmup_count": 0,
+      "expected_row_count": 4,
+      "timed_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "final_vae",
+      "out": "results/v4_final_vae",
+      "modes": [
+        "warm",
+        "hip_full_sage_v3"
+      ],
+      "warmup_count": 0,
+      "expected_row_count": 2,
+      "timed_indices": [
+        1
+      ]
+    },
+    {
+      "name": "final_idol50_a1",
+      "out": "results/v4_final_idol50_a1",
+      "modes": [],
+      "warmup_count": 0,
+      "expected_row_count": null,
+      "timed_indices": []
+    },
+    {
+      "name": "final_idol50_b1",
+      "out": "results/v4_final_idol50_b1",
+      "modes": [],
+      "warmup_count": 0,
+      "expected_row_count": null,
+      "timed_indices": []
+    },
+    {
+      "name": "final_idol50_b2",
+      "out": "results/v4_final_idol50_b2",
+      "modes": [],
+      "warmup_count": 0,
+      "expected_row_count": null,
+      "timed_indices": []
+    },
+    {
+      "name": "final_idol50_a2",
+      "out": "results/v4_final_idol50_a2",
+      "modes": [],
+      "warmup_count": 0,
+      "expected_row_count": null,
+      "timed_indices": []
+    }
+  ],
+  "vae": {
+    "run": "final_vae",
+    "primary": "vae_remainder_profile.json.abba.rows[*].slots[*].wall_s (decode-only)",
+    "secondary": "wrapper_wall_s (includes wrapper CPU image capture)",
+    "blocks": 24,
+    "slots": 96,
+    "include_all_slots": true,
+    "cold": "Original/warmup decode and algorithm compile/tune excluded by explicit warmup before ABBA, retained as distinct evidence",
+    "quality": "same identical latent across all arms; report RGB and RGBA PSNR separately, all candidate output hashes"
+  },
+  "idol50": {
+    "sequence": [
+      "final_idol50_a1",
+      "final_idol50_b1",
+      "final_idol50_b2",
+      "final_idol50_a2"
+    ],
+    "arms": [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    "primary": "sample_metrics.json.denoise_s",
+    "secondary": "wall_total_s and explicit prepared_input_replay scope",
+    "quality": "Same prepared RGB1024 input hashes, steps50, CFG3,262144 gaussians,seed42; original PLY validity and historical448 visual threshold gates unchanged",
+    "cold": "Each member is a separate fresh process; denoise includes any native first-call startup in sample_flow and is not a warmed per-pass estimate."
+  }
+}

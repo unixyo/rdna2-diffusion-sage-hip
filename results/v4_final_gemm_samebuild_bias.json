@@ -1,0 +1,4174 @@
+{
+  "kind": "preallocated_operator_abba_not_e2e",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "device": "AMD Radeon RX 6900 XT",
+  "provenance": {
+    "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+    "~/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip": "fe610e9a2f56e65bf57a3b8ddd40640ad8f0b430824674f945d0d0c3401346a8",
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_v4.inc": "698fe9819d38c55ffb63392dfc4dfbb89e773a6d4b6c4b7d4021e3e13b332fa6",
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_wide_v4.inc": "acb4d121da5ba63c6cbf91b0225f35705a89b59171189cb78c140ee55793e0bd",
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_lds_only_v4.inc": "5e44e8c83d6a7a7257788efd793ad92cbcc2d80d376516cbb2fffcc1d8f57bb2"
+  },
+  "environment": {
+    "readonly_upstreams": {
+      "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+      "~/DevSpace/moss-image-rdna2-lab01": true,
+      "~/DevSpace/idol-rdna2-lab01": true
+    },
+    "mutable_environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "~/rdna2-diffusion-sage-hip/results/runtime/temp",
+      "TRITON_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/runtime/triton-cache",
+      "TORCH_HOME": "~/rdna2-diffusion-sage-hip/results/runtime/torch-cache",
+      "HF_HOME": "~/rdna2-diffusion-sage-hip/results/runtime/hf-cache",
+      "HF_HUB_CACHE": "~/rdna2-diffusion-sage-hip/results/runtime/hf-cache/hub",
+      "HF_XET_CACHE": "~/rdna2-diffusion-sage-hip/results/runtime/hf-cache/xet",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "XDG_CACHE_HOME": "~/rdna2-diffusion-sage-hip/results/runtime/xdg-cache",
+      "MIOPEN_USER_DB_PATH": "~/rdna2-diffusion-sage-hip/results/runtime/miopen-db",
+      "MIOPEN_CUSTOM_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/runtime/miopen-cache",
+      "TORCHINDUCTOR_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/runtime/inductor-cache",
+      "TORCH_EXTENSIONS_DIR": "~/rdna2-diffusion-sage-hip/results/runtime/torch-extensions",
+      "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+      "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+    }
+  },
+  "vram_before_bytes": 17182720,
+  "candidates": {
+    "9": "wide_mn_xor_u4",
+    "10": "p2_lds_only"
+  },
+  "timing_epilogue": {
+    "scalar_b": false,
+    "has_bias": true
+  },
+  "guards": [
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 9,
+      "independent_int64_reference": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 10,
+      "independent_int64_reference": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        17,
+        19,
+        64
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        129,
+        133,
+        192
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": false,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": false,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": false,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 9,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "shape": [
+        31,
+        67,
+        96
+      ],
+      "candidate": 10,
+      "scalar": true,
+      "bias": true,
+      "separate_fma": true,
+      "bitwise_eq": true
+    },
+    {
+      "candidate": 9,
+      "dtype_id": 0,
+      "residual": true,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 10,
+      "dtype_id": 0,
+      "residual": true,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 9,
+      "dtype_id": 1,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 10,
+      "dtype_id": 1,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 9,
+      "dtype_id": 2,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 10,
+      "dtype_id": 2,
+      "residual": false,
+      "split_k": 1,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 9,
+      "dtype_id": 0,
+      "residual": false,
+      "split_k": 2,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "candidate": 10,
+      "dtype_id": 0,
+      "residual": false,
+      "split_k": 2,
+      "fallback_bitwise_eq": true
+    },
+    {
+      "invalid": [
+        11,
+        1,
+        1,
+        64
+      ],
+      "rc": -2,
+      "expected": -2
+    },
+    {
+      "invalid": [
+        1,
+        0,
+        1,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        1,
+        1,
+        48
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        1,
+        1,
+        131072
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        2147483647,
+        128,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        1,
+        128,
+        2147483647,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        5,
+        1,
+        2147483392,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        6,
+        1,
+        2147483392,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        7,
+        2147483392,
+        1,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        8,
+        2147483392,
+        1,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        9,
+        1,
+        2147483392,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    },
+    {
+      "invalid": [
+        9,
+        2147483392,
+        1,
+        64
+      ],
+      "rc": -1,
+      "expected": -1
+    }
+  ],
+  "rows": [
+    {
+      "name": "Qwen_proj_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "candidate": 9,
+      "candidate_name": "wide_mn_xor_u4",
+      "separate_fma": false,
+      "scalar_b": false,
+      "has_bias": true,
+      "bitwise_eq": true,
+      "a_tops": 54.298293254016784,
+      "b_tops": 58.853565836525384,
+      "peak_alloc_mib": 139.4169921875,
+      "blocks": 24,
+      "reps_per_slot": 4,
+      "a_median_ms": 1.4831154346466064,
+      "b_median_ms": 1.3683221340179443,
+      "speedup": 1.083893476378682,
+      "paired_ratio_median": 1.0826827928870242,
+      "b_block_wins": 24,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.377540946006775,
+            1.3656362295150757
+          ],
+          "b_slots_ms": [
+            1.2771660089492798,
+            1.2966660261154175
+          ],
+          "a_ms": 1.3715885877609253,
+          "b_ms": 1.2869160175323486,
+          "ratio": 1.065794946270803
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.3998559713363647,
+            1.359395980834961
+          ],
+          "b_slots_ms": [
+            1.223114013671875,
+            1.2576762437820435
+          ],
+          "a_ms": 1.3796259760856628,
+          "b_ms": 1.2403951287269592,
+          "ratio": 1.1122471736095891
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.3190861940383911,
+            1.3821359872817993
+          ],
+          "b_slots_ms": [
+            1.268456220626831,
+            1.274206280708313
+          ],
+          "a_ms": 1.3506110906600952,
+          "b_ms": 1.271331250667572,
+          "ratio": 1.0623597036184658
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.381566047668457,
+            1.4096157550811768
+          ],
+          "b_slots_ms": [
+            1.2825262546539307,
+            1.3282667398452759
+          ],
+          "a_ms": 1.395590901374817,
+          "b_ms": 1.3053964972496033,
+          "ratio": 1.069093493291309
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4534962177276611,
+            1.4339262247085571
+          ],
+          "b_slots_ms": [
+            1.3304765224456787,
+            1.385506510734558
+          ],
+          "a_ms": 1.4437112212181091,
+          "b_ms": 1.3579915165901184,
+          "ratio": 1.0631224154059744
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4900962114334106,
+            1.5200259685516357
+          ],
+          "b_slots_ms": [
+            1.3782662153244019,
+            1.360946536064148
+          ],
+          "a_ms": 1.5050610899925232,
+          "b_ms": 1.369606375694275,
+          "ratio": 1.098900470019778
+        },
+        {
+          "block": 6,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4727460145950317,
+            1.5051262378692627
+          ],
+          "b_slots_ms": [
+            1.3729164600372314,
+            1.3872065544128418
+          ],
+          "a_ms": 1.4889361262321472,
+          "b_ms": 1.3800615072250366,
+          "ratio": 1.0788911352407986
+        },
+        {
+          "block": 7,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.455236554145813,
+            1.5534859895706177
+          ],
+          "b_slots_ms": [
+            1.3559942245483398,
+            1.3494465351104736
+          ],
+          "a_ms": 1.5043612718582153,
+          "b_ms": 1.3527203798294067,
+          "ratio": 1.1121006930108734
+        },
+        {
+          "block": 8,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4658137559890747,
+            1.5124460458755493
+          ],
+          "b_slots_ms": [
+            1.3643465042114258,
+            1.3839565515518188
+          ],
+          "a_ms": 1.489129900932312,
+          "b_ms": 1.3741515278816223,
+          "ratio": 1.0836722666443774
+        },
+        {
+          "block": 9,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.47852623462677,
+            1.4587162733078003
+          ],
+          "b_slots_ms": [
+            1.369841456413269,
+            1.4019465446472168
+          ],
+          "a_ms": 1.4686212539672852,
+          "b_ms": 1.385894000530243,
+          "ratio": 1.0596923382346635
+        },
+        {
+          "block": 10,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.5277334451675415,
+            1.4912062883377075
+          ],
+          "b_slots_ms": [
+            1.386386513710022,
+            1.3488965034484863
+          ],
+          "a_ms": 1.5094698667526245,
+          "b_ms": 1.3676415085792542,
+          "ratio": 1.1037028762900782
+        },
+        {
+          "block": 11,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.469156265258789,
+            1.4700562953948975
+          ],
+          "b_slots_ms": [
+            1.3779665231704712,
+            1.3825262784957886
+          ],
+          "a_ms": 1.4696062803268433,
+          "b_ms": 1.3802464008331299,
+          "ratio": 1.0647419760991768
+        },
+        {
+          "block": 12,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.5163935422897339,
+            1.4863061904907227
+          ],
+          "b_slots_ms": [
+            1.3753265142440796,
+            1.3883064985275269
+          ],
+          "a_ms": 1.5013498663902283,
+          "b_ms": 1.3818165063858032,
+          "ratio": 1.086504510151691
+        },
+        {
+          "block": 13,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4375865459442139,
+            1.5115259885787964
+          ],
+          "b_slots_ms": [
+            1.3732990026474,
+            1.373436450958252
+          ],
+          "a_ms": 1.4745562672615051,
+          "b_ms": 1.373367726802826,
+          "ratio": 1.0736791308575775
+        },
+        {
+          "block": 14,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.470213770866394,
+            1.431846261024475
+          ],
+          "b_slots_ms": [
+            1.4298162460327148,
+            1.3642164468765259
+          ],
+          "a_ms": 1.4510300159454346,
+          "b_ms": 1.3970163464546204,
+          "ratio": 1.038663591609283
+        },
+        {
+          "block": 15,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4634262323379517,
+            1.4941860437393188
+          ],
+          "b_slots_ms": [
+            1.366698980331421,
+            1.3713065385818481
+          ],
+          "a_ms": 1.4788061380386353,
+          "b_ms": 1.3690027594566345,
+          "ratio": 1.080206835102058
+        },
+        {
+          "block": 16,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4886934757232666,
+            1.4861559867858887
+          ],
+          "b_slots_ms": [
+            1.355886459350586,
+            1.3731762170791626
+          ],
+          "a_ms": 1.4874247312545776,
+          "b_ms": 1.3645313382148743,
+          "ratio": 1.090062712081407
+        },
+        {
+          "block": 17,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4545562267303467,
+            1.4879659414291382
+          ],
+          "b_slots_ms": [
+            1.3740462064743042,
+            1.3462462425231934
+          ],
+          "a_ms": 1.4712610840797424,
+          "b_ms": 1.3601462244987488,
+          "ratio": 1.0816933191296711
+        },
+        {
+          "block": 18,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.445986032485962,
+            1.4740862846374512
+          ],
+          "b_slots_ms": [
+            1.3702964782714844,
+            1.3630162477493286
+          ],
+          "a_ms": 1.4600361585617065,
+          "b_ms": 1.3666563630104065,
+          "ratio": 1.068327194808216
+        },
+        {
+          "block": 19,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4759160280227661,
+            1.5502760410308838
+          ],
+          "b_slots_ms": [
+            1.386156439781189,
+            1.3747361898422241
+          ],
+          "a_ms": 1.513096034526825,
+          "b_ms": 1.3804463148117065,
+          "ratio": 1.0960919075894755
+        },
+        {
+          "block": 20,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.5183860063552856,
+            1.5344457626342773
+          ],
+          "b_slots_ms": [
+            1.3996062278747559,
+            1.3668365478515625
+          ],
+          "a_ms": 1.5264158844947815,
+          "b_ms": 1.3832213878631592,
+          "ratio": 1.1035224714482137
+        },
+        {
+          "block": 21,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.5056962966918945,
+            1.4881559610366821
+          ],
+          "b_slots_ms": [
+            1.3832112550735474,
+            1.3712562322616577
+          ],
+          "a_ms": 1.4969261288642883,
+          "b_ms": 1.3772337436676025,
+          "ratio": 1.086907822108644
+        },
+        {
+          "block": 22,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.511468529701233,
+            1.5127156972885132
+          ],
+          "b_slots_ms": [
+            1.3604062795639038,
+            1.3739262819290161
+          ],
+          "a_ms": 1.512092113494873,
+          "b_ms": 1.36716628074646,
+          "ratio": 1.1060045400397711
+        },
+        {
+          "block": 23,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.542225956916809,
+            1.4563260078430176
+          ],
+          "b_slots_ms": [
+            1.3512587547302246,
+            1.3606462478637695
+          ],
+          "a_ms": 1.4992759823799133,
+          "b_ms": 1.355952501296997,
+          "ratio": 1.1056994850083792
+        }
+      ],
+      "telemetry_samples": [
+        {
+          "time_unix": 1795847260.814972,
+          "busy_percent": 30,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 1037.0,
+          "power_w": 28.0
+        },
+        {
+          "time_unix": 1795847260.865767,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2556.0,
+          "power_w": 189.0
+        },
+        {
+          "time_unix": 1795847260.9162068,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2367.0,
+          "power_w": 262.0
+        },
+        {
+          "time_unix": 1795847260.967231,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2268.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.0182478,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2243.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.069103,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2242.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.119605,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2241.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.1701107,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2237.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.220622,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2234.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.2712765,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2243.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.3221624,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2252.0,
+          "power_w": 271.0
+        }
+      ],
+      "sampled_sclk_mhz_median": 2243.0
+    },
+    {
+      "name": "Qwen_proj_2400",
+      "shape": [
+        2400,
+        4096,
+        4096
+      ],
+      "candidate": 10,
+      "candidate_name": "p2_lds_only",
+      "separate_fma": false,
+      "scalar_b": false,
+      "has_bias": true,
+      "bitwise_eq": true,
+      "a_tops": 54.387656487550466,
+      "b_tops": 54.648293125946445,
+      "peak_alloc_mib": 139.4169921875,
+      "blocks": 24,
+      "reps_per_slot": 4,
+      "a_median_ms": 1.4806785583496094,
+      "b_median_ms": 1.4736166894435883,
+      "speedup": 1.0047922020404692,
+      "paired_ratio_median": 1.0025736088825432,
+      "b_block_wins": 13,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4315389394760132,
+            1.4275765419006348
+          ],
+          "b_slots_ms": [
+            1.4555460214614868,
+            1.4541562795639038
+          ],
+          "a_ms": 1.429557740688324,
+          "b_ms": 1.4548511505126953,
+          "ratio": 0.982614434600091
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.3859362602233887,
+            1.4174562692642212
+          ],
+          "b_slots_ms": [
+            1.417904019355774,
+            1.4446662664413452
+          ],
+          "a_ms": 1.401696264743805,
+          "b_ms": 1.4312851428985596,
+          "ratio": 0.9793270556174203
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.418908953666687,
+            1.4970062971115112
+          ],
+          "b_slots_ms": [
+            1.5320559740066528,
+            1.4838860034942627
+          ],
+          "a_ms": 1.4579576253890991,
+          "b_ms": 1.5079709887504578,
+          "ratio": 0.9668340016257203
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.522905945777893,
+            1.438536286354065
+          ],
+          "b_slots_ms": [
+            1.474776029586792,
+            1.4483861923217773
+          ],
+          "a_ms": 1.480721116065979,
+          "b_ms": 1.4615811109542847,
+          "ratio": 1.0130954108316286
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4185287952423096,
+            1.434746265411377
+          ],
+          "b_slots_ms": [
+            1.473446249961853,
+            1.5080859661102295
+          ],
+          "a_ms": 1.4266375303268433,
+          "b_ms": 1.4907661080360413,
+          "ratio": 0.9569828041008512
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4863560199737549,
+            1.4107062816619873
+          ],
+          "b_slots_ms": [
+            1.45012629032135,
+            1.4982459545135498
+          ],
+          "a_ms": 1.448531150817871,
+          "b_ms": 1.47418612241745,
+          "ratio": 0.982597196371983
+        },
+        {
+          "block": 6,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.5446847677230835,
+            1.4558675289154053
+          ],
+          "b_slots_ms": [
+            1.4845072031021118,
+            1.477957010269165
+          ],
+          "a_ms": 1.5002761483192444,
+          "b_ms": 1.4812321066856384,
+          "ratio": 1.0128568922774828
+        },
+        {
+          "block": 7,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4559472799301147,
+            1.509167194366455
+          ],
+          "b_slots_ms": [
+            1.4696646928787231,
+            1.4778072834014893
+          ],
+          "a_ms": 1.482557237148285,
+          "b_ms": 1.4737359881401062,
+          "ratio": 1.0059856372370408
+        },
+        {
+          "block": 8,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.468387246131897,
+            1.527097225189209
+          ],
+          "b_slots_ms": [
+            1.4739972352981567,
+            1.521517038345337
+          ],
+          "a_ms": 1.497742235660553,
+          "b_ms": 1.4977571368217468,
+          "ratio": 0.9999900510163982
+        },
+        {
+          "block": 9,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4765772819519043,
+            1.5956257581710815
+          ],
+          "b_slots_ms": [
+            1.539821982383728,
+            1.4543662071228027
+          ],
+          "a_ms": 1.536101520061493,
+          "b_ms": 1.4970940947532654,
+          "ratio": 1.026055426606072
+        },
+        {
+          "block": 10,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4737462997436523,
+            1.4895960092544556
+          ],
+          "b_slots_ms": [
+            1.4562362432479858,
+            1.519726037979126
+          ],
+          "a_ms": 1.481671154499054,
+          "b_ms": 1.487981140613556,
+          "ratio": 0.995759364186632
+        },
+        {
+          "block": 11,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4514862298965454,
+            1.4713162183761597
+          ],
+          "b_slots_ms": [
+            1.48443603515625,
+            1.5141160488128662
+          ],
+          "a_ms": 1.4614012241363525,
+          "b_ms": 1.499276041984558,
+          "ratio": 0.9747379289819962
+        },
+        {
+          "block": 12,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4922184944152832,
+            1.4572463035583496
+          ],
+          "b_slots_ms": [
+            1.406656265258789,
+            1.4521162509918213
+          ],
+          "a_ms": 1.4747323989868164,
+          "b_ms": 1.4293862581253052,
+          "ratio": 1.0317242037299172
+        },
+        {
+          "block": 13,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.436195969581604,
+            1.5275959968566895
+          ],
+          "b_slots_ms": [
+            1.4962787628173828,
+            1.4557262659072876
+          ],
+          "a_ms": 1.4818959832191467,
+          "b_ms": 1.4760025143623352,
+          "ratio": 1.0039928582773165
+        },
+        {
+          "block": 14,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.449378490447998,
+            1.4609359502792358
+          ],
+          "b_slots_ms": [
+            1.4941959381103516,
+            1.472466230392456
+          ],
+          "a_ms": 1.455157220363617,
+          "b_ms": 1.4833310842514038,
+          "ratio": 0.9810063550970447
+        },
+        {
+          "block": 15,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4974859952926636,
+            1.491936206817627
+          ],
+          "b_slots_ms": [
+            1.471136212348938,
+            1.4631361961364746
+          ],
+          "a_ms": 1.4947111010551453,
+          "b_ms": 1.4671362042427063,
+          "ratio": 1.0187950489754782
+        },
+        {
+          "block": 16,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.490901231765747,
+            1.5106163024902344
+          ],
+          "b_slots_ms": [
+            1.4908159971237183,
+            1.4547462463378906
+          ],
+          "a_ms": 1.5007587671279907,
+          "b_ms": 1.4727811217308044,
+          "ratio": 1.0189964720380902
+        },
+        {
+          "block": 17,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4701062440872192,
+            1.4772661924362183
+          ],
+          "b_slots_ms": [
+            1.4590412378311157,
+            1.4650659561157227
+          ],
+          "a_ms": 1.4736862182617188,
+          "b_ms": 1.4620535969734192,
+          "ratio": 1.0079563576276411
+        },
+        {
+          "block": 18,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.5014986991882324,
+            1.4843462705612183
+          ],
+          "b_slots_ms": [
+            1.5012760162353516,
+            1.4811261892318726
+          ],
+          "a_ms": 1.4929224848747253,
+          "b_ms": 1.491201102733612,
+          "ratio": 1.0011543594877699
+        },
+        {
+          "block": 19,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4702260494232178,
+            1.4910459518432617
+          ],
+          "b_slots_ms": [
+            1.4352962970733643,
+            1.4886659383773804
+          ],
+          "a_ms": 1.4806360006332397,
+          "b_ms": 1.4619811177253723,
+          "ratio": 1.012760002630466
+        },
+        {
+          "block": 20,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.4797359704971313,
+            1.5072460174560547
+          ],
+          "b_slots_ms": [
+            1.4376662969589233,
+            1.4323660135269165
+          ],
+          "a_ms": 1.493490993976593,
+          "b_ms": 1.43501615524292,
+          "ratio": 1.0407485577915145
+        },
+        {
+          "block": 21,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4676259756088257,
+            1.4484761953353882
+          ],
+          "b_slots_ms": [
+            1.5151234865188599,
+            1.412236213684082
+          ],
+          "a_ms": 1.458051085472107,
+          "b_ms": 1.463679850101471,
+          "ratio": 0.9961543744494578
+        },
+        {
+          "block": 22,
+          "order": "ABBA",
+          "a_slots_ms": [
+            1.5164059400558472,
+            1.5547857284545898
+          ],
+          "b_slots_ms": [
+            1.477836012840271,
+            1.4688962697982788
+          ],
+          "a_ms": 1.5355958342552185,
+          "b_ms": 1.473366141319275,
+          "ratio": 1.0422364076319972
+        },
+        {
+          "block": 23,
+          "order": "BAAB",
+          "a_slots_ms": [
+            1.4273161888122559,
+            1.471835970878601
+          ],
+          "b_slots_ms": [
+            1.4681684970855713,
+            1.4788262844085693
+          ],
+          "a_ms": 1.4495760798454285,
+          "b_ms": 1.4734973907470703,
+          "ratio": 0.9837656238471426
+        }
+      ],
+      "telemetry_samples": [
+        {
+          "time_unix": 1795847261.3999305,
+          "busy_percent": 29,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 1054.0,
+          "power_w": 224.0
+        },
+        {
+          "time_unix": 1795847261.4506452,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2312.0,
+          "power_w": 268.0
+        },
+        {
+          "time_unix": 1795847261.501279,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2269.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.5522554,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2248.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.6032543,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2255.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.6543224,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2270.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.7053604,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2257.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.756208,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2255.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847261.807248,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2255.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.8583927,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2261.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.9091787,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2247.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847261.9597158,
+          "busy_percent": 99,
+          "vram_bytes": 405405696,
+          "sclk_mhz": 2262.0,
+          "power_w": 271.0
+        }
+      ],
+      "sampled_sclk_mhz_median": 2256.0
+    },
+    {
+      "name": "Qwen_up_4964",
+      "shape": [
+        4964,
+        24576,
+        4096
+      ],
+      "candidate": 9,
+      "candidate_name": "wide_mn_xor_u4",
+      "separate_fma": false,
+      "scalar_b": false,
+      "has_bias": true,
+      "bitwise_eq": true,
+      "a_tops": 67.38439640965352,
+      "b_tops": 62.7666265106899,
+      "peak_alloc_mib": 1514.21142578125,
+      "blocks": 24,
+      "reps_per_slot": 4,
+      "a_median_ms": 14.831107139587402,
+      "b_median_ms": 15.92223858833313,
+      "speedup": 0.9314712285780441,
+      "paired_ratio_median": 0.9316914894711124,
+      "b_block_wins": 0,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.739249229431152,
+            14.77882194519043
+          ],
+          "b_slots_ms": [
+            15.86043930053711,
+            15.891227722167969
+          ],
+          "a_ms": 14.759035587310791,
+          "b_ms": 15.875833511352539,
+          "ratio": 0.9296542179506263
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.792691230773926,
+            14.847600936889648
+          ],
+          "b_slots_ms": [
+            16.032947540283203,
+            15.837908744812012
+          ],
+          "a_ms": 14.820146083831787,
+          "b_ms": 15.935428142547607,
+          "ratio": 0.9300124195761006
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.63585376739502,
+            14.808351516723633
+          ],
+          "b_slots_ms": [
+            16.011547088623047,
+            15.935877799987793
+          ],
+          "a_ms": 14.722102642059326,
+          "b_ms": 15.97371244430542,
+          "ratio": 0.9216456533438919
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.785700798034668,
+            14.783620834350586
+          ],
+          "b_slots_ms": [
+            15.982928276062012,
+            15.904337882995605
+          ],
+          "a_ms": 14.784660816192627,
+          "b_ms": 15.943633079528809,
+          "ratio": 0.9273081450410277
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.736235618591309,
+            14.853611946105957
+          ],
+          "b_slots_ms": [
+            15.943737983703613,
+            15.881709098815918
+          ],
+          "a_ms": 14.794923782348633,
+          "b_ms": 15.912723541259766,
+          "ratio": 0.9297543405430998
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.822741508483887,
+            14.835762023925781
+          ],
+          "b_slots_ms": [
+            15.86893081665039,
+            15.973658561706543
+          ],
+          "a_ms": 14.829251766204834,
+          "b_ms": 15.921294689178467,
+          "ratio": 0.9314099170769145
+        },
+        {
+          "block": 6,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.806899070739746,
+            14.818490982055664
+          ],
+          "b_slots_ms": [
+            16.037738800048828,
+            15.91553783416748
+          ],
+          "a_ms": 14.812695026397705,
+          "b_ms": 15.976638317108154,
+          "ratio": 0.9271471715383285
+        },
+        {
+          "block": 7,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.844321250915527,
+            14.841401100158691
+          ],
+          "b_slots_ms": [
+            15.974477767944336,
+            15.847648620605469
+          ],
+          "a_ms": 14.84286117553711,
+          "b_ms": 15.911063194274902,
+          "ratio": 0.9328641960819971
+        },
+        {
+          "block": 8,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.783670425415039,
+            14.820932388305664
+          ],
+          "b_slots_ms": [
+            16.00676918029785,
+            15.817468643188477
+          ],
+          "a_ms": 14.802301406860352,
+          "b_ms": 15.912118911743164,
+          "ratio": 0.9302533175475602
+        },
+        {
+          "block": 9,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.801011085510254,
+            14.885770797729492
+          ],
+          "b_slots_ms": [
+            15.868892669677734,
+            15.918157577514648
+          ],
+          "a_ms": 14.843390941619873,
+          "b_ms": 15.893525123596191,
+          "ratio": 0.9339269184268476
+        },
+        {
+          "block": 10,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.824746131896973,
+            14.819022178649902
+          ],
+          "b_slots_ms": [
+            15.981947898864746,
+            15.941839218139648
+          ],
+          "a_ms": 14.821884155273438,
+          "b_ms": 15.961893558502197,
+          "ratio": 0.928579313033852
+        },
+        {
+          "block": 11,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.755321502685547,
+            14.845352172851562
+          ],
+          "b_slots_ms": [
+            15.87114429473877,
+            15.880599021911621
+          ],
+          "a_ms": 14.800336837768555,
+          "b_ms": 15.875871658325195,
+          "ratio": 0.9322534948817983
+        },
+        {
+          "block": 12,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.85072135925293,
+            14.774742126464844
+          ],
+          "b_slots_ms": [
+            15.941368103027344,
+            15.958937644958496
+          ],
+          "a_ms": 14.812731742858887,
+          "b_ms": 15.95015287399292,
+          "ratio": 0.9286890138220165
+        },
+        {
+          "block": 13,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.846681594848633,
+            14.828930854797363
+          ],
+          "b_slots_ms": [
+            15.938136100769043,
+            15.908228874206543
+          ],
+          "a_ms": 14.837806224822998,
+          "b_ms": 15.923182487487793,
+          "ratio": 0.9318367252578015
+        },
+        {
+          "block": 14,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.890625953674316,
+            14.848031044006348
+          ],
+          "b_slots_ms": [
+            16.006288528442383,
+            15.868727684020996
+          ],
+          "a_ms": 14.869328498840332,
+          "b_ms": 15.93750810623169,
+          "ratio": 0.9329769999003991
+        },
+        {
+          "block": 15,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.836551666259766,
+            14.829751968383789
+          ],
+          "b_slots_ms": [
+            15.910737991333008,
+            15.963848114013672
+          ],
+          "a_ms": 14.833151817321777,
+          "b_ms": 15.93729305267334,
+          "ratio": 0.9307196503382139
+        },
+        {
+          "block": 16,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.783554077148438,
+            14.882370948791504
+          ],
+          "b_slots_ms": [
+            15.985907554626465,
+            15.838109016418457
+          ],
+          "a_ms": 14.83296251296997,
+          "b_ms": 15.912008285522461,
+          "ratio": 0.9321867011887959
+        },
+        {
+          "block": 17,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.74952220916748,
+            14.85953140258789
+          ],
+          "b_slots_ms": [
+            15.92819595336914,
+            15.856649398803711
+          ],
+          "a_ms": 14.804526805877686,
+          "b_ms": 15.892422676086426,
+          "ratio": 0.9315462536844232
+        },
+        {
+          "block": 18,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.877593994140625,
+            14.813140869140625
+          ],
+          "b_slots_ms": [
+            15.986907958984375,
+            15.874588012695312
+          ],
+          "a_ms": 14.845367431640625,
+          "b_ms": 15.930747985839844,
+          "ratio": 0.9318688265507704
+        },
+        {
+          "block": 19,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.900200843811035,
+            14.845661163330078
+          ],
+          "b_slots_ms": [
+            15.925618171691895,
+            15.956737518310547
+          ],
+          "a_ms": 14.872931003570557,
+          "b_ms": 15.94117784500122,
+          "ratio": 0.9329882112967178
+        },
+        {
+          "block": 20,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.838030815124512,
+            14.85145092010498
+          ],
+          "b_slots_ms": [
+            15.958027839660645,
+            15.889058113098145
+          ],
+          "a_ms": 14.844740867614746,
+          "b_ms": 15.923542976379395,
+          "ratio": 0.9322511258728715
+        },
+        {
+          "block": 21,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.861620903015137,
+            14.8360013961792
+          ],
+          "b_slots_ms": [
+            15.902490615844727,
+            15.854059219360352
+          ],
+          "a_ms": 14.848811149597168,
+          "b_ms": 15.878274917602539,
+          "ratio": 0.9351652636481237
+        },
+        {
+          "block": 22,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.857149124145508,
+            14.865860939025879
+          ],
+          "b_slots_ms": [
+            15.886788368225098,
+            15.831278800964355
+          ],
+          "a_ms": 14.861505031585693,
+          "b_ms": 15.859033584594727,
+          "ratio": 0.9371002938049126
+        },
+        {
+          "block": 23,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.818310737609863,
+            14.848621368408203
+          ],
+          "b_slots_ms": [
+            15.911351203918457,
+            15.87427806854248
+          ],
+          "a_ms": 14.833466053009033,
+          "b_ms": 15.892814636230469,
+          "ratio": 0.9333441805325997
+        }
+      ],
+      "telemetry_samples": [
+        {
+          "time_unix": 1795847262.0572424,
+          "busy_percent": 95,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2373.0,
+          "power_w": 246.0
+        },
+        {
+          "time_unix": 1795847262.1081486,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2116.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847262.1586633,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2096.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847262.209297,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2050.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847262.2602167,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2133.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847262.311163,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2159.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847262.3615785,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2150.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847262.4121025,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2044.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847262.4625545,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2165.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847262.5132036,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2064.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847262.5636172,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2040.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847262.6141086,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2062.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847262.6645548,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2154.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847262.715351,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847262.766397,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2162.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847262.8172803,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2161.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847262.8683116,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2100.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847262.9192667,
+          "busy_percent": 98,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2052.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847262.970131,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2168.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.0205832,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847263.0712445,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2035.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.122161,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2131.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847263.1725898,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2122.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847263.223287,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2030.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.2743106,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2160.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.3251157,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2157.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.3755436,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2050.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847263.4262052,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2106.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847263.4766238,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2148.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847263.5273066,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2031.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847263.5783691,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2053.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847263.6293128,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2160.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.6803546,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2054.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847263.7312434,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2107.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847263.7822409,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2164.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847263.8332777,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2153.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847263.8844094,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2027.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847263.9353366,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2164.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847263.9863386,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2077.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.0371969,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.087637,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2051.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847264.1381743,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847264.1886897,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2025.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.2391505,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2145.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847264.2895873,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2154.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847264.3401723,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2136.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.3907309,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2025.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.4418454,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2153.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847264.4924688,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.5432496,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2030.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.5943978,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2114.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847264.6452286,
+          "busy_percent": 98,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2161.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847264.6957262,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2019.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.7466133,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2163.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847264.7974067,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2152.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847264.8482325,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2068.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847264.8996055,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2087.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847264.950303,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2150.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847265.0013335,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2034.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847265.0522406,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2036.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847265.103547,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2160.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847265.1542966,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2070.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847265.2052615,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2086.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.256389,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.3074186,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2155.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.3582954,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2030.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847265.4093342,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2146.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847265.4603899,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2090.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847265.511286,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847265.562237,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2042.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.6132581,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2162.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.6642191,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2040.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847265.7147436,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2136.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.7655585,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2171.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.8163445,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2142.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847265.8673959,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2024.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847265.9182417,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2154.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847265.969346,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2052.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847266.0203424,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2020.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847266.0714138,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2115.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847266.1223373,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2157.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847266.1733925,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2022.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847266.2242634,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2157.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847266.2753801,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847266.3263488,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2067.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847266.377327,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2090.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847266.428466,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847266.4793444,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2035.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847266.530394,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2042.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847266.5813863,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847266.6323225,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2071.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847266.6834717,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2091.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847266.7346346,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2167.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847266.7853947,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2151.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847266.836259,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847266.8874702,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2150.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847266.9383163,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2091.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847266.9894059,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2031.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847267.0402322,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2046.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847267.090743,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2165.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847267.1413124,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2036.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847267.1923378,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2138.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847267.243548,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2155.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847267.294283,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2144.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847267.3453,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2034.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847267.3968234,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2161.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847267.447388,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2053.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847267.4983814,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847267.5493066,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2112.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847267.6003911,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2148.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847267.6515224,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2022.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847267.7022192,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847267.7528107,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2150.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847267.8033977,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2065.0,
+          "power_w": 274.0
+        },
+        {
+          "time_unix": 1795847267.854289,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2089.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847267.9054613,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847267.956419,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.0073085,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2040.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847268.0584912,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2156.0,
+          "power_w": 270.0
+        }
+      ],
+      "sampled_sclk_mhz_median": 2106.0
+    },
+    {
+      "name": "Qwen_up_4964",
+      "shape": [
+        4964,
+        24576,
+        4096
+      ],
+      "candidate": 10,
+      "candidate_name": "p2_lds_only",
+      "separate_fma": false,
+      "scalar_b": false,
+      "has_bias": true,
+      "bitwise_eq": true,
+      "a_tops": 67.24162266679926,
+      "b_tops": 67.70851604698584,
+      "peak_alloc_mib": 1514.21142578125,
+      "blocks": 24,
+      "reps_per_slot": 4,
+      "a_median_ms": 14.862597942352295,
+      "b_median_ms": 14.760110855102539,
+      "speedup": 1.0069435174475214,
+      "paired_ratio_median": 1.0068984135658359,
+      "b_block_wins": 24,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.851017951965332,
+            14.83595085144043
+          ],
+          "b_slots_ms": [
+            14.79133129119873,
+            14.760802268981934
+          ],
+          "a_ms": 14.84348440170288,
+          "b_ms": 14.776066780090332,
+          "ratio": 1.0045626229642783
+        },
+        {
+          "block": 1,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.835821151733398,
+            14.88940143585205
+          ],
+          "b_slots_ms": [
+            14.783543586730957,
+            14.777381896972656
+          ],
+          "a_ms": 14.862611293792725,
+          "b_ms": 14.780462741851807,
+          "ratio": 1.0055579147537992
+        },
+        {
+          "block": 2,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.856253623962402,
+            14.786552429199219
+          ],
+          "b_slots_ms": [
+            14.733901023864746,
+            14.815661430358887
+          ],
+          "a_ms": 14.82140302658081,
+          "b_ms": 14.774781227111816,
+          "ratio": 1.0031554984640614
+        },
+        {
+          "block": 3,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.839920997619629,
+            14.906030654907227
+          ],
+          "b_slots_ms": [
+            14.704109191894531,
+            14.671611785888672
+          ],
+          "a_ms": 14.872975826263428,
+          "b_ms": 14.687860488891602,
+          "ratio": 1.0126032881039297
+        },
+        {
+          "block": 4,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.906835556030273,
+            14.82573127746582
+          ],
+          "b_slots_ms": [
+            14.76012134552002,
+            14.720951080322266
+          ],
+          "a_ms": 14.866283416748047,
+          "b_ms": 14.740536212921143,
+          "ratio": 1.0085307075679295
+        },
+        {
+          "block": 5,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.874991416931152,
+            14.875571250915527
+          ],
+          "b_slots_ms": [
+            14.738774299621582,
+            14.816181182861328
+          ],
+          "a_ms": 14.87528133392334,
+          "b_ms": 14.777477741241455,
+          "ratio": 1.0066184226019121
+        },
+        {
+          "block": 6,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.84277629852295,
+            14.89983081817627
+          ],
+          "b_slots_ms": [
+            14.750130653381348,
+            14.7372407913208
+          ],
+          "a_ms": 14.87130355834961,
+          "b_ms": 14.743685722351074,
+          "ratio": 1.0086557620938073
+        },
+        {
+          "block": 7,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.828121185302734,
+            14.823651313781738
+          ],
+          "b_slots_ms": [
+            14.740036010742188,
+            14.752060890197754
+          ],
+          "a_ms": 14.825886249542236,
+          "b_ms": 14.74604845046997,
+          "ratio": 1.0054141826090177
+        },
+        {
+          "block": 8,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.880587577819824,
+            14.816591262817383
+          ],
+          "b_slots_ms": [
+            14.730670928955078,
+            14.795830726623535
+          ],
+          "a_ms": 14.848589420318604,
+          "b_ms": 14.763250827789307,
+          "ratio": 1.0057804743362255
+        },
+        {
+          "block": 9,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.823941230773926,
+            14.796661376953125
+          ],
+          "b_slots_ms": [
+            14.73940372467041,
+            14.712841033935547
+          ],
+          "a_ms": 14.810301303863525,
+          "b_ms": 14.726122379302979,
+          "ratio": 1.0057162994026763
+        },
+        {
+          "block": 10,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.817337989807129,
+            14.888320922851562
+          ],
+          "b_slots_ms": [
+            14.754671096801758,
+            14.760110855102539
+          ],
+          "a_ms": 14.852829456329346,
+          "b_ms": 14.757390975952148,
+          "ratio": 1.0064671648621846
+        },
+        {
+          "block": 11,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.853460311889648,
+            14.838081359863281
+          ],
+          "b_slots_ms": [
+            14.72412109375,
+            14.771571159362793
+          ],
+          "a_ms": 14.845770835876465,
+          "b_ms": 14.747846126556396,
+          "ratio": 1.0066399329420541
+        },
+        {
+          "block": 12,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.873863220214844,
+            14.84756088256836
+          ],
+          "b_slots_ms": [
+            14.698370933532715,
+            14.805761337280273
+          ],
+          "a_ms": 14.860712051391602,
+          "b_ms": 14.752066135406494,
+          "ratio": 1.0073647931745877
+        },
+        {
+          "block": 13,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.915140151977539,
+            14.829120635986328
+          ],
+          "b_slots_ms": [
+            14.75406551361084,
+            14.777510643005371
+          ],
+          "a_ms": 14.872130393981934,
+          "b_ms": 14.765788078308105,
+          "ratio": 1.0072019397210537
+        },
+        {
+          "block": 14,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.7770414352417,
+            14.87893009185791
+          ],
+          "b_slots_ms": [
+            14.787421226501465,
+            14.765530586242676
+          ],
+          "a_ms": 14.827985763549805,
+          "b_ms": 14.77647590637207,
+          "ratio": 1.0034859365321012
+        },
+        {
+          "block": 15,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.908729553222656,
+            14.899439811706543
+          ],
+          "b_slots_ms": [
+            14.732090950012207,
+            14.793570518493652
+          ],
+          "a_ms": 14.9040846824646,
+          "b_ms": 14.76283073425293,
+          "ratio": 1.0095682156596113
+        },
+        {
+          "block": 16,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.853398323059082,
+            14.855329513549805
+          ],
+          "b_slots_ms": [
+            14.727340698242188,
+            14.736730575561523
+          ],
+          "a_ms": 14.854363918304443,
+          "b_ms": 14.732035636901855,
+          "ratio": 1.0083035558980167
+        },
+        {
+          "block": 17,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.830060958862305,
+            14.910599708557129
+          ],
+          "b_slots_ms": [
+            14.77072811126709,
+            14.729511260986328
+          ],
+          "a_ms": 14.870330333709717,
+          "b_ms": 14.750119686126709,
+          "ratio": 1.0081498082823066
+        },
+        {
+          "block": 18,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.819467544555664,
+            14.922989845275879
+          ],
+          "b_slots_ms": [
+            14.777959823608398,
+            14.734431266784668
+          ],
+          "a_ms": 14.871228694915771,
+          "b_ms": 14.756195545196533,
+          "ratio": 1.0077955831750063
+        },
+        {
+          "block": 19,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.901470184326172,
+            14.844799995422363
+          ],
+          "b_slots_ms": [
+            14.753121376037598,
+            14.781770706176758
+          ],
+          "a_ms": 14.873135089874268,
+          "b_ms": 14.767446041107178,
+          "ratio": 1.0071568941896174
+        },
+        {
+          "block": 20,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.845146179199219,
+            14.903539657592773
+          ],
+          "b_slots_ms": [
+            14.723031044006348,
+            14.741571426391602
+          ],
+          "a_ms": 14.874342918395996,
+          "b_ms": 14.732301235198975,
+          "ratio": 1.0096415136324832
+        },
+        {
+          "block": 21,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.989139556884766,
+            14.914719581604004
+          ],
+          "b_slots_ms": [
+            14.772228240966797,
+            14.784721374511719
+          ],
+          "a_ms": 14.951929569244385,
+          "b_ms": 14.778474807739258,
+          "ratio": 1.0117369866486012
+        },
+        {
+          "block": 22,
+          "order": "ABBA",
+          "a_slots_ms": [
+            14.872048377990723,
+            14.814149856567383
+          ],
+          "b_slots_ms": [
+            14.784859657287598,
+            14.800209999084473
+          ],
+          "a_ms": 14.843099117279053,
+          "b_ms": 14.792534828186035,
+          "ratio": 1.0034182301870718
+        },
+        {
+          "block": 23,
+          "order": "BAAB",
+          "a_slots_ms": [
+            14.847609519958496,
+            14.877559661865234
+          ],
+          "b_slots_ms": [
+            14.774516105651855,
+            14.790900230407715
+          ],
+          "a_ms": 14.862584590911865,
+          "b_ms": 14.782708168029785,
+          "ratio": 1.0054033687179746
+        }
+      ],
+      "telemetry_samples": [
+        {
+          "time_unix": 1795847268.2145839,
+          "busy_percent": 94,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2368.0,
+          "power_w": 227.0
+        },
+        {
+          "time_unix": 1795847268.265542,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2100.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847268.3164067,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2043.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847268.3673804,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2054.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.418348,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2027.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847268.469529,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847268.5204113,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.5713058,
+          "busy_percent": 98,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2046.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847268.622423,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2033.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.6733325,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847268.7245443,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2046.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.7754204,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2039.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.8266137,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2056.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847268.8775299,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2019.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847268.9283154,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847268.9795077,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.0303338,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847269.081634,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2034.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.1324828,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2045.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847269.1835375,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.2344122,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2025.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.2855542,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2059.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847269.3364172,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2036.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847269.3874984,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847269.4385195,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2021.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.4893978,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2046.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847269.5404012,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2043.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.5913446,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2044.0,
+          "power_w": 269.0
+        },
+        {
+          "time_unix": 1795847269.6424081,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2043.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.6934152,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2040.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.7446373,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2045.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847269.795419,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847269.846536,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847269.897431,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847269.9485567,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2052.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847269.9994838,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2052.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.050314,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2039.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847270.1014102,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.1524167,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2031.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.2034996,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2045.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847270.2544107,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2032.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.3054998,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847270.3564322,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2030.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.40733,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2039.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847270.458411,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2035.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.509513,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2035.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847270.5603852,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.6115067,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2033.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.6627328,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2032.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847270.7133865,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.7645001,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2045.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847270.8153923,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.866534,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2033.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847270.9175513,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847270.968344,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847271.019478,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2052.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.0704222,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2032.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.1216035,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2039.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847271.1725445,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2023.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.2237012,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2054.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847271.2745433,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2031.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.3253589,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847271.376413,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2048.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.4274118,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847271.4783304,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2045.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847271.5293825,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2039.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.5805416,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2048.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847271.6316555,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2033.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.682429,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2056.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847271.7335546,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.7844293,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847271.8356657,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.8863802,
+          "busy_percent": 98,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2032.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847271.9376597,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2039.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847271.9884222,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2035.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847272.0394971,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2049.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847272.0904896,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.141397,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2058.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847272.1925685,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2035.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.243346,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2031.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847272.2944756,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2040.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.345409,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2033.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.396603,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2044.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.447523,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2026.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.498414,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2048.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847272.549544,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.600395,
+          "busy_percent": 98,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2046.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847272.6513846,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2047.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.7024941,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2036.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847272.7533662,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2041.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.8043973,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2034.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.8555062,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2048.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847272.9064202,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2032.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847272.957477,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2056.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847273.0085387,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.0594919,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2040.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847273.1103892,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2045.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.1615577,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847273.212522,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847273.2634854,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2029.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.3146448,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2057.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847273.36541,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2028.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.4163237,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2057.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847273.4668417,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2048.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.5174198,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2026.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.5685728,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2054.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.619378,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2025.0,
+          "power_w": 273.0
+        },
+        {
+          "time_unix": 1795847273.6703262,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2042.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847273.7208993,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2037.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.7715251,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 270.0
+        },
+        {
+          "time_unix": 1795847273.822543,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 272.0
+        },
+        {
+          "time_unix": 1795847273.8735607,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2038.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847273.9246101,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2046.0,
+          "power_w": 271.0
+        },
+        {
+          "time_unix": 1795847273.9754117,
+          "busy_percent": 99,
+          "vram_bytes": 1835671552,
+          "sclk_mhz": 2026.0,
+          "power_w": 273.0
+        }
+      ],
+      "sampled_sclk_mhz_median": 2039.0
+    }
+  ],
+  "pass": true,
+  "scratch_protocol": "Raw C ABI allocates no scratch. No C++ extension loaded; persistent C++ scratch is absent.",
+  "start_time_unix": 1795847260.5969648,
+  "provenance_stable": {
+    "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so": true,
+    "~/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip": true,
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_v4.inc": true,
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_wide_v4.inc": true,
+    "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_lds_only_v4.inc": true
+  },
+  "finish_time_unix": 1795847274.0873597,
+  "vram_in_process_end_bytes": 1711939584,
+  "end_note": "Owner checks VRAM below 50 MiB after this process exits."
+}

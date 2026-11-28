@@ -31,7 +31,9 @@ class DiffusionProfiler(DenoiserProfiler):
                 if self.model == "qwen" and q.ndim == 3:
                     heads = args[3] if len(args) > 3 else kwargs["heads"]
                     b, sq, width = q.shape
-                    sk, d = k.shape[1], width // heads
+                    pk = kwargs.get("_prefix_k")
+                    pref_s = pk.shape[1] if pk is not None else 0
+                    sk, d = k.shape[1] + pref_s, width // heads
                 elif q.ndim == 4:
                     b, heads, sq, d = q.shape
                     sk = k.shape[2]

@@ -1,0 +1,47 @@
+{
+  "gpu_execution": false,
+  "passed": true,
+  "cases": [
+    {
+      "case": "fresh_snapshot",
+      "passed": true,
+      "file_count": 62
+    },
+    {
+      "case": "changed_hash",
+      "passed": true
+    },
+    {
+      "case": "missing_file",
+      "passed": true
+    },
+    {
+      "case": "unexpected_file",
+      "passed": true
+    },
+    {
+      "case": "changed_git_head",
+      "passed": true
+    },
+    {
+      "case": "outside_root_output_rejected",
+      "passed": true
+    },
+    {
+      "case": "cpu_runner_start_end_pass",
+      "passed": true
+    },
+    {
+      "case": "bad_start_prevents_workload",
+      "passed": true
+    },
+    {
+      "case": "manifest_replacement_fails_end_check",
+      "passed": true
+    },
+    {
+      "case": "gpu_library_and_vram_failure_status_policy",
+      "passed": true
+    }
+  ]
+}

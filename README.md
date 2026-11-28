@@ -1,12 +1,30 @@
-# RDNA2 gfx1030 Direct HIP Diffusion & Sage/Flash Attention — v3
+# RDNA2 Direct HIP Diffusion & Sage/Flash Attention — v4.0
 
-Direct HIP Wave32 inference kernels for the local AMD Radeon RX 6900 XT, covering **Qwen-Image-2.1**, **MOSS-Image**, and **Idol 3DGS**.
+Direct HIP Wave32 inference kernels and memory/VAE optimizations for AMD RDNA2 (`gfx1030`, RX 6900 XT 16 GiB), covering **Qwen-Image-2.1**, **MOSS-Image**, and **Idol 3DGS**.
 
-The final integrated build contains **89 kernels with zero VGPR spills, SGPR spills, scratch, and compiler warnings**. The ABI-specific PyTorch C++ extension compiles and links with **zero stderr bytes**. The original guard suite is preserved and extended with D64/D128, non-square, tail, causal, NaN, alignment, scale-boundary, repetition, and stream tests.
+The integrated `v4.0` build compiles **330 HIP kernels with zero VGPR spills, zero SGPR spills, zero scratch bytes, and zero compiler warnings**, paired with an ABI-verified PyTorch C++ extension shim.
 
-**[Full v3 report](results/V3_REPORT.md)** · [API and exact/approximate contracts](docs/V3_API.md) · [Attention mathematics and layout](docs/V3_ATTENTION_DESIGN.md) · [Experiment and failure index](results/V3_EXPERIMENT_INDEX.md) · [Original handoff](HANDOFF_FOR_GPT6PRO.md)
+**[Full v4 report](REPORT_DIFFUSION_V4.md)** · **[P2 zero-copy strided report](results/P2_REPORT.md)** · [v3 report](results/V3_REPORT.md) · [API contracts](docs/V3_API.md) · [Attention design](docs/V3_ATTENTION_DESIGN.md)
 
-## Changes
+---
+
+## What's New in `P2` + `v4.0` (2026-11-28)
+
+1. **Qwen Unit-Temporal `Conv3d → Conv2d` VAE Decode Lowering (`bench/v4_vae.py`):**
+   - Scoped lowering of all `716` unit-temporal (`T=1, kT=1, sT=1, pT=0, dT=1`) CUDA `Conv3d` ops per Qwen VAE decode (`0` fallbacks), cutting fixed-latent VAE decode from **`2.6463 s → 0.9135 s` (`2.896×` faster, `24/24` ABBA blocks won)** and peak allocation from **`616.6 → 419.7 MiB`**, with floating RGB **PSNR `75.08 dB`** (PNG PSNR `64.39 dB`, MAE `0.024/255`, visually indistinguishable; seed `MIOPEN_USER_DB_PATH` / `MIOPEN_CUSTOM_CACHE_DIR` once under `MIOPEN_FIND_MODE=FAST`).
+2. **Qwen `0-ULP` Exact Denoiser & Pinned Prefix Cache (`bench/v4_prefix_cache.py`, `src/rdna2_gemm_v4.inc`):**
+   - **`CpuHalfPrefixCache`:** Halves pinned CPU immutable text-condition cache from **`2.69 → 1.34 GB`** when paired with FP16-consuming split-prefix attention, producing **`0-ULP` byte-identical latents** (`76cb833a...`).
+   - **Exact INT8 `v_dot4c` GEMM `v4` (`0-ULP` vs `P2`):** Adds `256×256` wide tile (`ID 9`) on `(2400, 4096, 4096)` (`1.074–1.089×`) and LDS-only barrier (`ID 10`, `0` `buffer_gl0_inv`) on `(4964, 24576, 4096)` (`~67.7 TOPS`), dropping exact Qwen denoiser time **`9.4461 → 8.8161 s` (`-6.67%`; `8.52 s` with GPU prefix cache)**.
+   - **Combined Warmed Qwen Request (`960×640`, 8 steps):** Drops **`12.4164 s → 10.1168 s` (`-2.30 s` / `-18.52%`)**.
+3. **Zero-Copy Strided `P2` Attention (`MOSS` & `Idol` `0-ULP` vs `v3.0`):**
+   - Eliminates `BSHD ↔ BHSD` transpose/pack copies via strided C++ views: **`MOSS 768×1152`** drops **`3.83 s → 3.67 s`**, and **`Idol` D64** reaches **`0.983 s/pass`** (`0-ULP` identical to `v3.0`).
+4. **Experimental Opt-In `Sage2++` `INT8 PV` (`src/rdna2_attention_v4.hip`):**
+   - Channel-mean $V = \mu + R$ smoothing + unsigned `[0,255]` probability shift $\sum u_j v_j = \text{sdot4}(u_j - 128, v_j) + 128\sum v_j$ (`1.074×` Qwen, `1.095×` MOSS `768×1152`, `-0.25 s` extra on Qwen denoise).
+   - **Kept strictly opt-in (OFF by default):** 95-pair visual inspection confirmed clean sharpness on Qwen/MOSS, but trajectory drift alters minor details on sensitive prompts (e.g. bookmark fold on Qwen `32.5 dB`, storefront top line `18.4 dB`, anime hairpin color `17.8 dB`), and Idol D64 regressed `8.8%` while losing fine rivets. See [`REPORT_DIFFUSION_V4.md`](REPORT_DIFFUSION_V4.md) for full caveats.
+
+---
+
+## Historical v3.0 changes & baselines
 
 - New **D128/D64 Flash**: FP16 fdot2 QK/PV, FP32 online-softmax state and accumulation, BM128/BN64. No global quadratic score matrix.
 - New **general Sage**: FP32 K-mean smoothing, per64-block INT8 QK using sdot4, FP16 PV. Centered K is not materialized as FP16.
@@ -53,28 +71,31 @@ MOSS base output varies between separate processes starting at the captured posi
 ## Build and run
 
 ```bash
-# Build every src/*.hip kernel and the AOT PyTorch C++ extension.
-./build.sh
+# Build every src/*.hip kernel (330 kernels total) and the AOT PyTorch C++ extension.
+# Point PYTHON_BIN to your ROCm PyTorch virtualenv if not at ~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python:
+PYTHON_BIN=/path/to/venv/bin/python ./build.sh
 
-# Original guards plus all production v3 suites.
-~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python -B bench/test_guards.py
+# Original guards plus all production v3/v4 suites.
+PYTHON_BIN=/path/to/venv/bin/python "$PYTHON_BIN" -B bench/test_guards.py
+PYTHON_BIN=/path/to/venv/bin/python "$PYTHON_BIN" -B bench/test_gemm_v4_cpp.py
+PYTHON_BIN=/path/to/venv/bin/python "$PYTHON_BIN" -B bench/test_p2_guards_and_abba.py
 
 # Actual Qwen A/B: use a NEW output directory for each reproduction.
-~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python -B bench/bench_qwen_e2e.py \
-  --out results/my_qwen_v3 \
+/path/to/qwen-venv/bin/python -B bench/bench_qwen_e2e.py \
+  --out results/my_qwen_v4 \
   --modes warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3,hip_full_sage_v3,base
 
 # Actual MOSS native C++ SITU path; omit --situ-library.
-~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python -B bench/bench_moss_e2e.py \
-  --out results/my_moss_v3 --workflow sft_fast4_int8_768x1152.json \
+/path/to/moss-venv/bin/python -B bench/bench_moss_e2e.py \
+  --out results/my_moss_v4 --workflow sft_fast4_int8_768x1152.json \
   --modes warm,base,hip_gemm_nocache,hip_gemm,hip_full,hip_full_flash_v3_situ,hip_full_sage_v3_situ,base
 ```
 
-Run these commands sequentially on the GPU. The exact final command lines, ports, and cases are in the [native diffusion serial plan](results/v3_queue15_plan.json) and [Idol 50-step serial plan](results/v3_gpu_queue_09/plan.json). Runtime caches and rebuilt binaries are ignored; original JSON, PNG, PLY, build-resource text, and failure records remain versionable.
+Run these commands sequentially on an idle GPU. The exact final command lines, ports, and cases are in the [native diffusion serial plan](results/v3_queue15_plan.json), [Idol 50-step serial plan](results/v3_gpu_queue_09/plan.json), and [`results/v4_final_e2e_plan.json`](results/v4_final_e2e_plan.json). Runtime caches and rebuilt `.so` binaries are git-ignored; numeric JSON, build-resource text, and failure records remain tracked.
 
-[Final build provenance](results/v3_build/final_build.json) · [Final complete guard stdout](results/v3_queue14/00_corrected_full_guards.stdout.txt)
+[Final v3 build provenance](results/v3_build/final_build.json) · [Final v4 build summary](results/v4_final_build/cpp_cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1.json) · [Final complete guard stdout](results/v3_queue14/00_corrected_full_guards.stdout.txt)
 
-> **Public repository scope:** Generated PNG outputs, 3DGS `.ply` point clouds (~142 MB), and raw local filesystem-inventory `.json.gz` dumps are excluded from this public repository to keep it lightweight (~11 MB) and path-sanitized (`~`). All 89 production HIP kernels, C++ shim sources, guard/benchmark scripts, experiment/failure archives, and numeric JSON/text evidence are preserved verbatim (note: SHA-256 checksums recorded inside historical JSON logs refer to the original unsanitized local files).
+> **Public repository scope:** Generated PNG outputs, 3DGS `.ply` point clouds (~142 MB), and raw local filesystem-inventory `.json.gz` dumps are excluded via `.gitignore` to keep this repository lightweight and path-sanitized (`~`). All 330 production HIP kernels (`src/`), C++ shim sources, guard/benchmark scripts, experiment/failure archives, and numeric JSON/text evidence are preserved verbatim (note: SHA-256 checksums recorded inside historical JSON logs refer to the original unsanitized local files).
 
 ---
 
@@ -96,7 +117,7 @@ Run these commands sequentially on the GPU. The exact final command lines, ports
 ## Acknowledgments
 
 - Direction, local model workflows, and visual/3DGS quality inspection: repository owner.
-- `D=128`/`D=64` zero-spill Flash/Sage Attention, `70.1 TOPS` INT8 GEMM, C++ shim, and MOSS `SITU` fusion kernel engineering (`v2.0`/`v3.0`): **GPT Pro**.
+- `D=128`/`D=64` zero-spill Flash/Sage/`Sage2++` Attention, `70.1 TOPS` & `256×256` / LDS-only INT8 GEMM, C++ shim, MOSS `SITU` fusion, `CpuHalfPrefixCache`, and unit-temporal `Conv3d → Conv2d` VAE lowering (`v2.0`–`v4.0`): **GPT Pro**.
 - Independent cross-audit and earlier diffusion operator notes: **Claude**.
-- Queue orchestration, independent verification, path sanitization, and public repository packaging: **Gemini**.
+- Zero-copy strided `P2` integration, queue orchestration, multimodal visual inspection, path sanitization, and public repository packaging: **Gemini**.
 

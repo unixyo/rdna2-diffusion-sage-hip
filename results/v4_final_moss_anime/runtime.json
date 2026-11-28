@@ -1,0 +1,25 @@
+{
+  "readonly_upstreams": {
+    "~/DevSpace/qwen-image-21-rdna2-lab01": true,
+    "~/DevSpace/moss-image-rdna2-lab01": true,
+    "~/DevSpace/idol-rdna2-lab01": true
+  },
+  "mutable_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/temp",
+    "TRITON_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/triton-cache",
+    "TORCH_HOME": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/torch-cache",
+    "HF_HOME": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/hf-cache",
+    "HF_HUB_CACHE": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/hf-cache/hub",
+    "HF_XET_CACHE": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/hf-cache/xet",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "XDG_CACHE_HOME": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/xdg-cache",
+    "MIOPEN_USER_DB_PATH": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/miopen-db",
+    "MIOPEN_CUSTOM_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/miopen-cache",
+    "TORCHINDUCTOR_CACHE_DIR": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/inductor-cache",
+    "TORCH_EXTENSIONS_DIR": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/torch-extensions",
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  }
+}

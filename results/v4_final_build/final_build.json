@@ -1,0 +1,3740 @@
+{
+  "created_utc": "2026-11-28T06:18:39.629769+00:00",
+  "kind": "post_build_provenance_and_resource_gate",
+  "gpu_execution": false,
+  "build_script": {
+    "path": "~/rdna2-diffusion-sage-hip/build.sh",
+    "exists": true,
+    "bytes": 1941,
+    "mtime_ns": 1795820793718583264,
+    "sha256": "6d316805e4374854bc39422cc7483e0c7bcf7c4f7c2b35b5771ebddeb0d27e7b"
+  },
+  "compiler_probe_scope": "current post-build environment; run in the same environment as build.sh",
+  "environment": {
+    "GPU_ARCH": null,
+    "HIPCC": null,
+    "HIP_CLANG_PATH": null,
+    "ROCM_PATH": null,
+    "HIP_PATH": null,
+    "CXX": null,
+    "PYTHON_BIN": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python"
+  },
+  "hip": [
+    {
+      "source": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_attention_v3.hip",
+        "exists": true,
+        "bytes": 47210,
+        "mtime_ns": 1795821063383703583,
+        "sha256": "e07582425bb5fa4f8aa6f844727ef00faad8eb74b33f8bb794256a206292a4ee"
+      },
+      "included_sources": [],
+      "binary": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "bytes": 874648,
+        "mtime_ns": 1795846527721996485,
+        "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331"
+      },
+      "resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_attention_v3_build.log",
+        "exists": true,
+        "bytes": 77323,
+        "mtime_ns": 1795846526881002243,
+        "sha256": "82bf0bde2a98566419db2b4c4ab306fe8694a2bf0ffd7d70ec731fa82334f33f"
+      },
+      "tracked_resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/rdna2_attention_v3_resources.txt",
+        "exists": true,
+        "bytes": 77323,
+        "mtime_ns": 1795846719631276000,
+        "sha256": "82bf0bde2a98566419db2b4c4ab306fe8694a2bf0ffd7d70ec731fa82334f33f"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb0ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 224,
+            "sgprs": 29,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb0ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 216,
+            "sgprs": 29,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb0ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 41,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb0ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 42,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z14rdna2_kmean_v3ILi128EEvPK6__halfPfi",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 12,
+            "sgprs": 12,
+            "lds_bytes_per_block": 1024,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi128ELb0EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi128ELb1EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb1ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 217,
+            "sgprs": 62,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi128ELb1ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 210,
+            "sgprs": 61,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z14rdna2_kmean_v3ILi64EEvPK6__halfPfi",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 12,
+            "lds_bytes_per_block": 1024,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi64ELb0EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 27,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v3ILi64ELb1EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 27,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb1ELb1ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 62,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z18rdna2_attention_v3ILi64ELb1ELb0ELi128EEvPK6__halfS2_S2_PKaS4_PKfS6_PS0_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 61,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi128ELi0ELi0EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi128ELi1ELi1EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi128ELi2ELi2EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi128ELi1ELi0EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi128ELi1ELi2EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi64ELi0ELi0EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi64ELi1ELi1EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi64ELi2ELi2EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi64ELi1ELi0EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z28rdna2_pack_kv_strided_f16_v3ILi64ELi1ELi2EEvPKvS1_mmmmmmS1_S1_mmmmmmP6__halfS3_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb0ELb1ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 223,
+            "sgprs": 31,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb0ELb0ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 215,
+            "sgprs": 31,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb0ELb1ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 223,
+            "sgprs": 31,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb0ELb0ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 215,
+            "sgprs": 31,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb0ELb1ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 223,
+            "sgprs": 31,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb0ELb0ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 215,
+            "sgprs": 31,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb0ELb1ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 43,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb0ELb0ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 44,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb0ELb1ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 43,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb0ELb0ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 44,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb0ELb1ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 43,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb0ELb0ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 44,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v3ILi128ELi0EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 52,
+            "sgprs": 27,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb1ELb1ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 216,
+            "sgprs": 64,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb1ELb0ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 209,
+            "sgprs": 63,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v3ILi128ELi1EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 52,
+            "sgprs": 43,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb1ELb1ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 216,
+            "sgprs": 64,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb1ELb0ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 209,
+            "sgprs": 63,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v3ILi128ELi2EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 44,
+            "sgprs": 24,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb1ELb1ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 216,
+            "sgprs": 63,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi128ELb1ELb0ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 209,
+            "sgprs": 62,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v3ILi64ELi0EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 28,
+            "sgprs": 24,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb1ELb1ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 64,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb1ELb0ELi128ELi0ELi0EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 63,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v3ILi64ELi1EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 26,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb1ELb1ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 64,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb1ELb0ELi128ELi1ELi1EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 63,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v3ILi64ELi2EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 36,
+            "sgprs": 24,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb1ELb1ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 162,
+            "sgprs": 63,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 5
+          },
+          {
+            "name": "_Z26rdna2_attention_v3_stridedILi64ELb1ELb0ELi128ELi2ELi2EEvPKvmmmPK6__halfS4_PKaS6_PKfS8_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 146,
+            "sgprs": 62,
+            "lds_bytes_per_block": 16384,
+            "occupancy_waves_per_simd": 6
+          }
+        ],
+        "kernel_count": 54,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_attention_v4.hip",
+        "exists": true,
+        "bytes": 27265,
+        "mtime_ns": 1795846113918774901,
+        "sha256": "e4a13f1c45eb8a7a7bed635688187467f4a3073a8755eba6b6a88edf4a3d3acb"
+      },
+      "included_sources": [],
+      "binary": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+        "exists": true,
+        "bytes": 411816,
+        "mtime_ns": 1795846531027131177,
+        "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_attention_v4_build.log",
+        "exists": true,
+        "bytes": 37281,
+        "mtime_ns": 1795846530399978151,
+        "sha256": "6eadf34c8a0ed74215c1dc3cafd1023317bab9aea86d696291b7882358d25e6f"
+      },
+      "tracked_resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/rdna2_attention_v4_resources.txt",
+        "exists": true,
+        "bytes": 37281,
+        "mtime_ns": 1795846719635614750,
+        "sha256": "6eadf34c8a0ed74215c1dc3cafd1023317bab9aea86d696291b7882358d25e6f"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z15rdna2_kvmean_v4ILi128EEvPK6__halfS2_PfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 22,
+            "sgprs": 22,
+            "lds_bytes_per_block": 2048,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v4ILi128ELi0EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 52,
+            "sgprs": 27,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v4ILi128ELb1EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v4ILi128ELb0EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_quant_v_channel_v4ILi128EEvPK6__halfPKfPiPfS5_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 26,
+            "sgprs": 18,
+            "lds_bytes_per_block": 2048,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi128ELb1ELi128ELi0EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 252,
+            "sgprs": 68,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi128ELb0ELi128ELi0EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 245,
+            "sgprs": 68,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v4ILi128ELi1EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 52,
+            "sgprs": 43,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi128ELb1ELi128ELi1EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 252,
+            "sgprs": 68,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi128ELb0ELi128ELi1EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 245,
+            "sgprs": 68,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v4ILi128ELi2EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 44,
+            "sgprs": 24,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi128ELb1ELi128ELi2EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 252,
+            "sgprs": 68,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi128ELb0ELi128ELi2EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 245,
+            "sgprs": 68,
+            "lds_bytes_per_block": 24576,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z15rdna2_kvmean_v4ILi64EEvPK6__halfS2_PfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 22,
+            "sgprs": 22,
+            "lds_bytes_per_block": 2048,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v4ILi64ELi0EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 28,
+            "sgprs": 24,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v4ILi64ELb1EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 27,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z14rdna2_quant_v4ILi64ELb0EEvPK6__halfPKfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 27,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_quant_v_channel_v4ILi64EEvPK6__halfPKfPiPfS5_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 26,
+            "sgprs": 18,
+            "lds_bytes_per_block": 2048,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi64ELb1ELi64ELi0EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 109,
+            "sgprs": 64,
+            "lds_bytes_per_block": 8192,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi64ELb0ELi64ELi0EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 105,
+            "sgprs": 64,
+            "lds_bytes_per_block": 8192,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v4ILi64ELi1EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 26,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi64ELb1ELi64ELi1EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 109,
+            "sgprs": 64,
+            "lds_bytes_per_block": 8192,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi64ELb0ELi64ELi1EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 105,
+            "sgprs": 64,
+            "lds_bytes_per_block": 8192,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_quant_q_strided_v4ILi64ELi2EEvPKvmmmiPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 36,
+            "sgprs": 24,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi64ELb1ELi64ELi2EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 109,
+            "sgprs": 64,
+            "lds_bytes_per_block": 8192,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z18rdna2_sage2_v4_fwdILi64ELb0ELi64ELi2EEvPKvmmmPK6__halfPKaS6_PKfS8_PKiS8_SA_S8_Pvmmmiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 105,
+            "sgprs": 64,
+            "lds_bytes_per_block": 8192,
+            "occupancy_waves_per_simd": 8
+          }
+        ],
+        "kernel_count": 26,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_diffusion.hip",
+        "exists": true,
+        "bytes": 47425,
+        "mtime_ns": 1795845202269793847,
+        "sha256": "fe610e9a2f56e65bf57a3b8ddd40640ad8f0b430824674f945d0d0c3401346a8"
+      },
+      "included_sources": [
+        {
+          "path": "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_lds_only_v4.inc",
+          "exists": true,
+          "bytes": 11059,
+          "mtime_ns": 1795845985153621253,
+          "sha256": "5e44e8c83d6a7a7257788efd793ad92cbcc2d80d376516cbb2fffcc1d8f57bb2"
+        },
+        {
+          "path": "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_v4.inc",
+          "exists": true,
+          "bytes": 15265,
+          "mtime_ns": 1795846394570908082,
+          "sha256": "698fe9819d38c55ffb63392dfc4dfbb89e773a6d4b6c4b7d4021e3e13b332fa6"
+        },
+        {
+          "path": "~/rdna2-diffusion-sage-hip/src/rdna2_gemm_wide_v4.inc",
+          "exists": true,
+          "bytes": 10734,
+          "mtime_ns": 1795845502507793602,
+          "sha256": "acb4d121da5ba63c6cbf91b0225f35705a89b59171189cb78c140ee55793e0bd"
+        }
+      ],
+      "binary": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "bytes": 3633080,
+        "mtime_ns": 1795846551783831750,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74"
+      },
+      "resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_diffusion_build.log",
+        "exists": true,
+        "bytes": 321510,
+        "mtime_ns": 1795846550274842081,
+        "sha256": "6e8675a10238fc41cbb17f0ddd882eb159442eef2c3f408e5598d65f7b1c02cc"
+      },
+      "tracked_resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/rdna2_diffusion_resources.txt",
+        "exists": true,
+        "bytes": 321510,
+        "mtime_ns": 1795846719640856794,
+        "sha256": "6e8675a10238fc41cbb17f0ddd882eb159442eef2c3f408e5598d65f7b1c02cc"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z34rdna2_sdot4_128x128x64_splitk_prodPKaS0_Piiiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 23,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb0ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb0ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 32,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb1ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 34,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb0ELb1ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 34,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb0ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 19,
+            "sgprs": 33,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb0ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 19,
+            "sgprs": 33,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb1ELb0EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 36,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_splitk_reduce_fp32ILb1ELb1ELb1EEvPKiPfPKfS4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 21,
+            "sgprs": 36,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 106,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 106,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 24,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 24,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 120,
+            "sgprs": 32,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 32,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb0ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 32,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi64ELi0ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 32,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 120,
+            "sgprs": 32,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi64ELi0ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 32,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb1ELb1ELi32ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 32,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi1ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi1ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi1ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi1ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 120,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi1ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi1ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi1ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi1ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 105,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi1ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi1ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi1ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi1ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 24,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 101,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi1ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi1ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi1ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi1ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi32ELi1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi2ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi2ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi2ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi64ELi2ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb0ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 104,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 118,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi2ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 116,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi2ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi2ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi64ELi2ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb0ELb1ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi2ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi2ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi2ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi64ELi2ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 24,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb0ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 102,
+            "sgprs": 24,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi2ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi2ELi4ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi2ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi64ELi2ELi2ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z24rdna2_sdot4_128x128_prodILb1ELb1ELb0ELb0ELi32ELi2ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 103,
+            "sgprs": 30,
+            "lds_bytes_per_block": 16896,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi0ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 19,
+            "lds_bytes_per_block": 4160,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi1ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 58,
+            "sgprs": 23,
+            "lds_bytes_per_block": 4160,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi2ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 47,
+            "sgprs": 22,
+            "lds_bytes_per_block": 4160,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi3ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 62,
+            "sgprs": 25,
+            "lds_bytes_per_block": 4160,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi0ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 40,
+            "sgprs": 16,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi1ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 49,
+            "sgprs": 18,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi2ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 40,
+            "sgprs": 19,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z34rdna2_fused_convrot256_quant_k4096ILi3ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 46,
+            "sgprs": 21,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi0ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 20,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi1ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 44,
+            "sgprs": 22,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi2ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 21,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi3ELb1EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 45,
+            "sgprs": 23,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi0ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 18,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi1ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 39,
+            "sgprs": 20,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi2ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 20,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z33rdna2_fused_convrot256_quant_prodILi3ELb0EEvPKfPaPfii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 41,
+            "sgprs": 20,
+            "lds_bytes_per_block": 64,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb0ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb0ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb0ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb0ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 28,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb0ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 28,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb0ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 28,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb0ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 28,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb0ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 103,
+            "sgprs": 28,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb0ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb0ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb0ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb0ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb0ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb0ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb1ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 28,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb1ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 28,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb1ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 28,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb1ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 28,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb0ELb0ELb1ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 103,
+            "sgprs": 28,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb1ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb1ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb1ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb0ELb0ELb1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 28,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb1ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb1ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb1ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb0ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb0ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb0ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb0ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb0ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 108,
+            "sgprs": 30,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb0ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb0ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb0ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb1ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb1ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb0ELb1ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb1ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb1ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb1ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb1ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb0ELb1ELb0ELb1ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 108,
+            "sgprs": 30,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb1ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb1ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb1ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb0ELb1ELb0ELb1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb0ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb0ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb0ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb0ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 24,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb0ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 24,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb0ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 24,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb0ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 24,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb0ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 103,
+            "sgprs": 24,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb0ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 26,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb0ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 26,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb0ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb0ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 25,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb0ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb0ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb1ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 24,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb1ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 24,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb1ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 24,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb1ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 24,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb0ELb0ELb1ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 103,
+            "sgprs": 24,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb1ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 26,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb1ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 26,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb1ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb0ELb0ELb1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 24,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb1ELb0ELb0ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb1ELb0ELb0ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb1ELb0ELb0ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb0ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb0ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb0ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb0ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb0ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 104,
+            "sgprs": 30,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb0ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb0ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb0ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb1ELb0ELb1ELi64ELi0ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 117,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb1ELb0ELb1ELi64ELi0ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_lds_only_v4ILb1ELb1ELb0ELb1ELi64ELi0ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 114,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb1ELi256ELi128ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb1ELi256ELi128ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb1ELi128ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 112,
+            "sgprs": 30,
+            "lds_bytes_per_block": 49152,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb1ELi128ELi256ELi2ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 110,
+            "sgprs": 30,
+            "lds_bytes_per_block": 50176,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z19rdna2_sdot4_wide_v4ILb1ELb1ELb0ELb1ELi256ELi256ELi4ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 104,
+            "sgprs": 30,
+            "lds_bytes_per_block": 65536,
+            "occupancy_waves_per_simd": 9
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb1ELi0ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 130,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 7
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb1ELi1ELb1EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 32768,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb1ELi0ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 129,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          },
+          {
+            "name": "_Z31rdna2_sdot4_128x128_prefetch_v4ILb1ELb1ELb0ELb1ELi1ELb0EEvPKaS1_PvPKfS4_S4_S4_S4_iii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 30,
+            "lds_bytes_per_block": 33792,
+            "occupancy_waves_per_simd": 6
+          }
+        ],
+        "kernel_count": 229,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_idol_attention_v3.hip",
+        "exists": true,
+        "bytes": 55742,
+        "mtime_ns": 1795820980827279037,
+        "sha256": "603f163952a8544c36c0f92a3bcdd5acbbec871168b67b7b6f2e1afe2552a303"
+      },
+      "included_sources": [],
+      "binary": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "bytes": 229560,
+        "mtime_ns": 1795846553785947812,
+        "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df"
+      },
+      "resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_idol_attention_v3_build.log",
+        "exists": true,
+        "bytes": 26212,
+        "mtime_ns": 1795846553176822213,
+        "sha256": "5edcf259d76e05854a156b535d772be314616f6bd8147fe60e9beaab22cafb5c"
+      },
+      "tracked_resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/rdna2_idol_attention_v3_resources.txt",
+        "exists": true,
+        "bytes": 26212,
+        "mtime_ns": 1795846719654360592,
+        "sha256": "5edcf259d76e05854a156b535d772be314616f6bd8147fe60e9beaab22cafb5c"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z31rdna2_idol_quant_block64_d64_v3PK6__halfPaPfiifb",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 30,
+            "sgprs": 28,
+            "lds_bytes_per_block": 16448,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z26rdna2_idol_sage_d64_v3_fwdPKaS0_PK6__halfS3_PKfS5_PS1_iiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 38,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z27rdna2_idol_flash_d64_v3_fwdPK6__halfS1_S1_PS_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 178,
+            "sgprs": 31,
+            "lds_bytes_per_block": 51200,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z23rdna2_idol_pack_d64_f16ILi0ELb0EEvPKvmmmS1_mmmP6__halfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 10,
+            "sgprs": 19,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z23rdna2_idol_pack_d64_f16ILi1ELb0EEvPKvmmmS1_mmmP6__halfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 8,
+            "sgprs": 19,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z23rdna2_idol_pack_d64_f16ILi2ELb0EEvPKvmmmS1_mmmP6__halfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 19,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z39rdna2_idol_quant_block64_d64_v3_stridedILi0EEvPKvmmmiPaPfiifb",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 37,
+            "sgprs": 27,
+            "lds_bytes_per_block": 16448,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z34rdna2_idol_sage_d64_v3_strided_fwdILi0ELi0EEvPKaS1_PKvmmmPK6__halfPKfS8_Pvmmmiiiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 41,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z39rdna2_idol_quant_block64_d64_v3_stridedILi1EEvPKvmmmiPaPfiifb",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 30,
+            "sgprs": 27,
+            "lds_bytes_per_block": 16448,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z34rdna2_idol_sage_d64_v3_strided_fwdILi1ELi1EEvPKaS1_PKvmmmPK6__halfPKfS8_Pvmmmiiiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 41,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z39rdna2_idol_quant_block64_d64_v3_stridedILi2EEvPKvmmmiPaPfiifb",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 39,
+            "sgprs": 27,
+            "lds_bytes_per_block": 16448,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z34rdna2_idol_sage_d64_v3_strided_fwdILi2ELi2EEvPKaS1_PKvmmmPK6__halfPKfS8_Pvmmmiiiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 115,
+            "sgprs": 42,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z23rdna2_idol_pack_d64_f16ILi0ELb1EEvPKvmmmS1_mmmP6__halfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 9,
+            "sgprs": 30,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z23rdna2_idol_pack_d64_f16ILi1ELb1EEvPKvmmmS1_mmmP6__halfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 7,
+            "sgprs": 30,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z23rdna2_idol_pack_d64_f16ILi2ELb1EEvPKvmmmS1_mmmP6__halfS3_ii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 11,
+            "sgprs": 30,
+            "lds_bytes_per_block": 0,
+            "occupancy_waves_per_simd": 16
+          },
+          {
+            "name": "_Z35rdna2_idol_flash_d64_v3_strided_fwdILi0ELi0EEvPKvmmmPK6__halfS4_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 176,
+            "sgprs": 34,
+            "lds_bytes_per_block": 51200,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z35rdna2_idol_flash_d64_v3_strided_fwdILi1ELi1EEvPKvmmmPK6__halfS4_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 177,
+            "sgprs": 33,
+            "lds_bytes_per_block": 51200,
+            "occupancy_waves_per_simd": 4
+          },
+          {
+            "name": "_Z35rdna2_idol_flash_d64_v3_strided_fwdILi2ELi2EEvPKvmmmPK6__halfS4_Pvmmmiiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 177,
+            "sgprs": 34,
+            "lds_bytes_per_block": 51200,
+            "occupancy_waves_per_simd": 4
+          }
+        ],
+        "kernel_count": 18,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    },
+    {
+      "source": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2.hip",
+        "exists": true,
+        "bytes": 28108,
+        "mtime_ns": 1795811877845170491,
+        "sha256": "7428f441206d8e2d70406f3738d14ef709a0dbd2806f7f06fdda91c6b6ed164d"
+      },
+      "included_sources": [],
+      "binary": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_sage_flash_d64_v2.so",
+        "exists": true,
+        "bytes": 53888,
+        "mtime_ns": 1795846554957332693,
+        "sha256": "6d2a497c859e7b9ee718e53a3ffb5d60540a3b57f0f0c102cbdda93484a04f9b"
+      },
+      "resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/src/rdna2_sage_flash_d64_v2_build.log",
+        "exists": true,
+        "bytes": 4334,
+        "mtime_ns": 1795846554407813785,
+        "sha256": "16d3eedf6e91044f4355bb93b8d2c81f4a1358fadabaac9c581dbf88ae99dfcf"
+      },
+      "tracked_resource_log": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/rdna2_sage_flash_d64_v2_resources.txt",
+        "exists": true,
+        "bytes": 4334,
+        "mtime_ns": 1795846719656018051,
+        "sha256": "16d3eedf6e91044f4355bb93b8d2c81f4a1358fadabaac9c581dbf88ae99dfcf"
+      },
+      "resources": {
+        "entries": [
+          {
+            "name": "_Z26rdna2_quant_block64_d64_v2PK6__halfPaPfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 29,
+            "sgprs": 18,
+            "lds_bytes_per_block": 16416,
+            "occupancy_waves_per_simd": 14
+          },
+          {
+            "name": "_Z30rdna2_sage_attn_d64_128x64_fwdPKaS0_PK6__halfPKfS5_PS1_iiii",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 118,
+            "sgprs": 32,
+            "lds_bytes_per_block": 30208,
+            "occupancy_waves_per_simd": 8
+          },
+          {
+            "name": "_Z31rdna2_flash_attn_d64_128x64_fwdPK6__halfS1_S1_PS_Pfiif",
+            "vgpr_spill": 0,
+            "sgpr_spill": 0,
+            "scratch_bytes_per_lane": 0,
+            "vgprs": 127,
+            "sgprs": 25,
+            "lds_bytes_per_block": 34304,
+            "occupancy_waves_per_simd": 6
+          }
+        ],
+        "kernel_count": 3,
+        "warning_count": 0,
+        "error_count": 0,
+        "errors": [],
+        "pass": true
+      }
+    }
+  ],
+  "compilers": {
+    "hipcc": {
+      "requested": "hipcc",
+      "resolved": "/usr/bin/hipcc",
+      "executable": {
+        "path": "/usr/bin/hipcc",
+        "exists": true,
+        "bytes": 265640,
+        "mtime_ns": 1780244736000000000,
+        "sha256": "e476d4f6ca32c116698c2de09be5736ddade71b9435bb2e28e874d1ed9999ac1"
+      },
+      "exit_code": 0,
+      "stdout": "HIP version: 7.15.0-0000000\nUbuntu clang version 22.1.8 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-22/bin\n",
+      "stderr": "",
+      "pass_": true
+    },
+    "cxx": {
+      "requested": "g++",
+      "resolved": "/usr/bin/g++",
+      "executable": {
+        "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+        "exists": true,
+        "bytes": 1325784,
+        "mtime_ns": 1789715024000000000,
+        "sha256": "938bf01003e39bb273db5fd6293d639344429931616adf69749f4c43f804f887"
+      },
+      "exit_code": 0,
+      "stdout": "g++ (Ubuntu 15.3.0-4ubuntu1) 15.3.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "pass_": true
+    }
+  },
+  "cpp": {
+    "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+    "source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+      "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+      "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+    },
+    "compile_command": [
+      "g++",
+      "-O3",
+      "-fPIC",
+      "-std=c++17",
+      "-D__HIP_PLATFORM_AMD__",
+      "-DUSE_ROCM",
+      "-D_GLIBCXX_USE_CXX11_ABI=1",
+      "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-unused-parameter",
+      "-isystem",
+      "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+      "-isystem",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+      "-isystem",
+      "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+      "-c",
+      "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+      "-o",
+      "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+    ],
+    "torch_version": "2.12.0+rocm10.2.0a20261011",
+    "torch_hip": "7.17.26405",
+    "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+    "cxx11_abi": true,
+    "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+    "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+    "hip_library_sha256": {
+      "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+      "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+      "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+    },
+    "link_command": [
+      "g++",
+      "-shared",
+      "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+      "-L~/rdna2-diffusion-sage-hip/src",
+      "-lrdna2_diffusion",
+      "-lrdna2_attention_v3",
+      "-lrdna2_idol_attention_v3",
+      "-lrdna2_attention_v4",
+      "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+      "-ltorch",
+      "-ltorch_python",
+      "-lc10",
+      "-lc10_hip",
+      "-Wl,-rpath,$ORIGIN/../..",
+      "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+      "-o",
+      "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+    ],
+    "compile_reused": false,
+    "compile_stderr_bytes": 0,
+    "link_stderr_bytes": 0,
+    "build_wall_s": 10.9862809440001,
+    "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+    "extension_exists": true,
+    "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+    "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+    "manifest_exists": true,
+    "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+    "loaded": false,
+    "loaded_extension_path": null,
+    "runtime_abi": {
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "python_executable": "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+      "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "python_cache_tag": "cpython-312",
+      "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "cxx11_abi": true
+    },
+    "actual_source_files_sha256": {
+      "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+      "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+      "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+    },
+    "source_files_match_manifest": true,
+    "extension_matches_manifest": true,
+    "actual_hip_libraries": {
+      "librdna2_diffusion.so": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "bytes": 3633080,
+        "mtime_ns": 1795846551783831750,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74"
+      },
+      "librdna2_attention_v3.so": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "bytes": 874648,
+        "mtime_ns": 1795846527721996485,
+        "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331"
+      },
+      "librdna2_idol_attention_v3.so": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "bytes": 229560,
+        "mtime_ns": 1795846553785947812,
+        "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df"
+      },
+      "librdna2_attention_v4.so": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+        "exists": true,
+        "bytes": 411816,
+        "mtime_ns": 1795846531027131177,
+        "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      }
+    },
+    "stderr_logs": {
+      "compile": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/cpp_cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1.stderr.log",
+        "exists": true,
+        "bytes": 0,
+        "mtime_ns": 1795846719397684209,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tracked_copy": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/cpp_compile_stderr.txt",
+          "exists": true,
+          "bytes": 0,
+          "mtime_ns": 1795846720544676357,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "link": {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/cpp_cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1.link.stderr.log",
+        "exists": true,
+        "bytes": 0,
+        "mtime_ns": 1795846719449683853,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tracked_copy": {
+          "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/cpp_link_stderr.txt",
+          "exists": true,
+          "bytes": 0,
+          "mtime_ns": 1795846720544676357,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "manifest_copy": {
+      "path": "~/rdna2-diffusion-sage-hip/results/v4_final_build/resource_logs/cpp_manifest.json",
+      "exists": true,
+      "bytes": 2977,
+      "mtime_ns": 1795846720545858509,
+      "sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4"
+    }
+  },
+  "total_kernels": 330,
+  "errors": [],
+  "pass": true
+}

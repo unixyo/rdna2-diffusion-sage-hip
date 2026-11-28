@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-BUILD = ROOT / "results" / "v3_build"
+BUILD = Path(os.environ.get("RDNA2_BUILD_LOG_DIR", str(ROOT / "results" / "v4_build"))).resolve()
 
 
 def artifact(path):
@@ -28,6 +28,20 @@ def artifact(path):
                 digest.update(chunk)
         result.update(bytes=stat.st_size, mtime_ns=stat.st_mtime_ns, sha256=digest.hexdigest())
     return result
+
+
+def local_includes(source):
+    """Track every project-local quoted include used by a HIP translation unit."""
+    found = set()
+    pending = [Path(source).resolve()]
+    while pending:
+        path = pending.pop()
+        for name in re.findall(r'^\s*#\s*include\s*"([^"]+)"', path.read_text(), re.M):
+            included = (path.parent / name).resolve()
+            if included.is_relative_to(SRC) and included.is_file() and included not in found:
+                found.add(included)
+                pending.append(included)
+    return sorted(found)
 
 
 def parse_resources(text):
@@ -115,7 +129,10 @@ def main():
     for source in sources:
         log = SRC / (source.stem + "_build.log")
         binary = SRC / ("lib" + source.stem + ".so")
-        row = {"source": artifact(source), "binary": artifact(binary), "resource_log": artifact(log)}
+        dependencies = [source, *local_includes(source)]
+        newest_source_ns = max(p.stat().st_mtime_ns for p in dependencies)
+        row = {"source": artifact(source), "included_sources": [artifact(p) for p in dependencies[1:]],
+               "binary": artifact(binary), "resource_log": artifact(log)}
         if not log.is_file():
             errors.append(f"{source.name}: missing build resource log")
         else:
@@ -124,12 +141,12 @@ def main():
             row["tracked_resource_log"] = artifact(copied)
             row["resources"] = parse_resources(log.read_text(errors="replace"))
             errors.extend(f"{source.name}: {error}" for error in row["resources"]["errors"])
-            if log.stat().st_mtime_ns < source.stat().st_mtime_ns:
-                errors.append(f"{source.name}: resource log predates the source")
+            if log.stat().st_mtime_ns < newest_source_ns:
+                errors.append(f"{source.name}: resource log predates the source or an included file")
         if not binary.is_file():
             errors.append(f"{source.name}: missing compiled library")
-        elif binary.stat().st_mtime_ns < source.stat().st_mtime_ns:
-            errors.append(f"{source.name}: compiled library predates the source")
+        elif binary.stat().st_mtime_ns < newest_source_ns:
+            errors.append(f"{source.name}: compiled library predates the source or an included file")
         result["hip"].append(row)
 
     result["compilers"] = {"hipcc": compiler_probe(args.hipcc)}

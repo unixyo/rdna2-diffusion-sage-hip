@@ -13,9 +13,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-LAB = Path.home() / "DevSpace/idol-rdna2-lab01"
 REPO_DIR = Path(__file__).resolve().parent.parent
 HIP_DIR = REPO_DIR / "src"
+_DEFAULT_DEVSPACE = REPO_DIR.parents[2] if (REPO_DIR.parents[2] / "idol-rdna2-lab01").is_dir() else (Path.home() / "DevSpace")
+DEVSPACE_DIR = Path(os.environ.get("DEVSPACE_DIR", str(_DEFAULT_DEVSPACE))).expanduser()
+LAB = Path(os.environ.get("IDOL_LAB_DIR", str(DEVSPACE_DIR / "idol-rdna2-lab01"))).expanduser()
 
 # Process-local experimental v2-compatible library; never replaces production files.
 SO_PATH = Path(os.environ.get("RDNA2_IDOL_ATTENTION_LIBRARY", str(HIP_DIR / "librdna2_sage_flash_d64_v2.so"))).expanduser().resolve()
@@ -58,25 +60,35 @@ def _sage_ws(q, k, stream_id: int):
 def attention_metadata(variant):
     if variant.endswith("_v2"):
         return {"api": "legacy_v2_ctypes", "backend": "ctypes", "selected_attention_library": dict(SELECTED_SO)}
-    if variant in ("hip_flash_v3", "hip_sage_v3"):
+    if variant in ("hip_flash_v3", "hip_sage_v3", "hip_flash_v3_contig", "hip_sage_v3_contig", "hip_sage2_v4"):
         if str(HIP_DIR) not in sys.path:
             sys.path.insert(0, str(HIP_DIR))
         import rdna2_hip_ops as hops
         metadata = hops.library_metadata()
-        return {"api": "hip_idol_flash_attention" if variant == "hip_flash_v3" else "hip_idol_sage_attention",
+        is_flash = "flash" in variant
+        is_contig = variant.endswith("_contig")
+        api = ("hip_idol_sage2_attention_strided" if variant == "hip_sage2_v4" else
+               ("hip_idol_flash_attention" if is_flash else "hip_idol_sage_attention") + ("" if is_contig else "_strided"))
+        return {"api": api,
                 "backend": metadata["backends"]["idol_attention_v3"],
-                "selected_attention_library": metadata["libraries"]["idol_attention_v3"],
+                "selected_attention_library": metadata["libraries"]["attention_v4" if variant == "hip_sage2_v4" else "idol_attention_v3"],
                 "library_metadata": metadata}
     return {"api": variant, "backend": "triton", "selected_attention_library": None}
 
 
 def make_sdpa(variant: str):
     idol_fn = None
-    if variant in ("hip_flash_v3", "hip_sage_v3"):
+    idol_strided_fn = None
+    if variant in ("hip_flash_v3", "hip_sage_v3", "hip_flash_v3_contig", "hip_sage_v3_contig", "hip_sage2_v4"):
         if str(HIP_DIR) not in sys.path:
             sys.path.insert(0, str(HIP_DIR))
         import rdna2_hip_ops as hops
-        idol_fn = hops.hip_idol_flash_attention if variant == "hip_flash_v3" else hops.hip_idol_sage_attention
+        is_flash = "flash" in variant
+        idol_fn = (hops.hip_idol_sage2_attention_strided if variant == "hip_sage2_v4" else
+                   (hops.hip_idol_flash_attention if is_flash else hops.hip_idol_sage_attention))
+        if not variant.endswith("_contig"):
+            idol_strided_fn = (hops.hip_idol_sage2_attention_strided if variant == "hip_sage2_v4" else
+                               (hops.hip_idol_flash_attention_strided if is_flash else hops.hip_idol_sage_attention_strided))
     def _sdpa(q, k, v):
         if (
             q.ndim != 4 or k.ndim != 4 or v.ndim != 4
@@ -91,13 +103,23 @@ def make_sdpa(variant: str):
             raise ValueError("nonempty query/key sequences required")
         _HITS["n"] += 1
         orig_dt = q.dtype
+        B, H, NQ, D = q.shape
+        NK = k.shape[2]
+        sc = float(D ** -0.5)
+        if idol_strided_fn is not None:
+            out_s = idol_strided_fn(q, k, v, scale=sc, bshd_output=True)
+            if out_s is not None:
+                _HITS[variant] = _HITS.get(variant, 0) + 1
+                _HITS["strided_zero_copy_hit"] = _HITS.get("strided_zero_copy_hit", 0) + 1
+                shape_key = f"idol_d64_H{H}_Sq{NQ}_Sk{NK}"
+                _HITS[shape_key] = _HITS.get(shape_key, 0) + 1
+                return out_s
+            _HITS["fallback"] = _HITS.get("fallback", 0) + 1
+            _HITS["strided_fallback"] = _HITS.get("strided_fallback", 0) + 1
         q16 = q.contiguous() if orig_dt == torch.float16 else q.to(torch.float16).contiguous()
         k16 = k.contiguous() if k.dtype == torch.float16 else k.to(torch.float16).contiguous()
         v16 = v.contiguous() if v.dtype == torch.float16 else v.to(torch.float16).contiguous()
-        B, H, NQ, D = q16.shape
-        NK = k16.shape[2]
         BH = B * H
-        sc = float(D ** -0.5)
         if idol_fn is not None:
             out = idol_fn(q16, k16, v16, scale=sc)
             if out is None:
@@ -127,7 +149,12 @@ RENDER_PROTOCOLS = {
     "official_512": {"size": 512, "frames": 8, "yaw_base": 0.0, "pitch": 14.0,
                      "radius": 2.5, "fov": 34.0, "bg": 27, "flip_x180": True},
 }
-HISTORICAL_REFERENCE = Path.home() / "DevSpace/forgem/rdna2-hip-kernels/results/idol_50step_ref_triton/preview"
+HISTORICAL_REFERENCE = Path(
+    os.environ.get(
+        "IDOL_HISTORICAL_REF",
+        str(DEVSPACE_DIR / "forgem/rdna2-hip-kernels/results/idol_50step_ref_triton/preview"),
+    )
+).expanduser()
 
 
 def _image_signature(path):
@@ -168,7 +195,7 @@ def _render_preview(ply, preview_dir, out, protocol="official_512"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", choices=["triton_ref", "hip_flash_v2", "hip_sage_v2", "hip_flash_v3", "hip_sage_v3"], required=True)
+    ap.add_argument("--variant", choices=["triton_ref", "hip_flash_v2", "hip_sage_v2", "hip_flash_v3", "hip_sage_v3", "hip_flash_v3_contig", "hip_sage_v3_contig", "hip_sage2_v4"], required=True)
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--profile", action="store_true", help="Diagnostic full-denoiser event profile; do not use its wall time as a speed claim")
@@ -265,12 +292,23 @@ def main():
         "--cfg_strength", "3.0", "--num_gaussians", "262144",
         "--seed", "42", "--out", str(args.out),
     ]
+    if str(HIP_DIR) not in sys.path:
+        sys.path.insert(0, str(HIP_DIR))
+    import rdna2_hip_ops as _hops_clean
+    _hops_clean.release_cpp_scratch()
+    _WS.clear()
+    torch.cuda.synchronize()
+    torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     t0 = time.perf_counter()
     idol_sample.main()
     torch.cuda.synchronize()
     wall_s = time.perf_counter() - t0
     peak_mib = torch.cuda.max_memory_allocated() / 1048576.0
+    cpp_scratch_bytes = sum(int(r[8]) for r in _hops_clean.cpp_scratch_snapshot())
+    _hops_clean.release_cpp_scratch()
+    _WS.clear()
+    torch.cuda.empty_cache()
     attention_runtime_after_sample = attention_metadata(args.variant)
     attention_runtime_after_sample["snapshot_phase"] = "after_idol_sample_main_outside_timed_scope"
     # Persist completed GPU evidence before CPU render/visual checks, which can fail independently.
@@ -278,7 +316,8 @@ def main():
         "variant": args.variant, "steps": args.steps, "wall_total_s": wall_s,
         "denoise_s": stage["denoise_s"], "preprocess_s": stage.get("preprocess_s"),
         "preprocessing_included": not bool(args.prepared_input), "timing_not_for_speedup": args.profile,
-        "peak_alloc_mib": peak_mib, "hip_attn_hits": dict(_HITS),
+        "peak_alloc_mib": peak_mib, "cpp_scratch_mib": round(cpp_scratch_bytes / 1048576.0, 3),
+        "hip_attn_hits": dict(_HITS),
         "condition_cache": stage.get("condition_cache"), "timing_scope": timing_scope,
         "libraries_sha256_before_sample": libraries,
         "selected_attention_library": attention_runtime["selected_attention_library"],
@@ -320,7 +359,8 @@ def main():
         "timing_not_for_speedup": args.profile, "timing_scope": timing_scope,
         "prepared_input_replay": str(args.prepared_input) if args.prepared_input else None,
         "condition_cache": stage.get("condition_cache"),
-        "peak_alloc_mib": peak_mib, "hip_attn_hits": dict(_HITS),
+        "peak_alloc_mib": peak_mib, "cpp_scratch_mib": round(cpp_scratch_bytes / 1048576.0, 3),
+        "hip_attn_hits": dict(_HITS),
         "libraries_sha256": libraries,
         "selected_attention_library": attention_runtime["selected_attention_library"],
         "attention_runtime": attention_runtime,

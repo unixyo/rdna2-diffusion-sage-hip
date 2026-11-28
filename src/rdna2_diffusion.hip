@@ -12,12 +12,15 @@ __device__ __forceinline__ uint16_t f32_to_bf16_rne(float v) {
 }
 
 // ============================================================================
-// Production RDNA2 (gfx1030) Direct HIP Diffusion Kernel Library
-// 1. rdna2_sdot4_gemm_128x128x64: Wave32 v_dot4c_i32_i8, 0 VGPR spills,
-//    60-65.6 TOPS, 100% bit-exact int32 accumulation + exact IEEE epilogue.
-// 2. rdna2_sdot4_gemm_128x128x64_splitk: Exact int32 Split-K for small-grid deep-K.
-// 3. rdna2_fused_convrot256_quant_lds: Radix-4 Regular Hadamard (H4^4) +
-//    optional SwiGLU / GELU-tanh + per-row INT8 quantization in 1 kernel.
+// Production RDNA2 (gfx1030) Direct HIP Diffusion Kernel Library (Phase-2)
+// 1. rdna2_sdot4_128x128_prod: Wave32 v_dot4c_i32_i8, 0 VGPR spills,
+//    loop-invariant store_col + quarter-grouped XOR LDS swizzle (32 KiB -> 4 WGs/WGP),
+//    100% bit-exact int32 accumulation + exact IEEE epilogue.
+// 2. rdna2_sdot4_128x128x64_splitk_prod: Upgraded 32 KiB XOR LDS + quarter-unroll4
+//    exact int32 Split-K for small-grid deep-K shapes.
+// 3. rdna2_fused_convrot256_quant_k4096 / _prod: Intra-Wave32 butterfly shuffle
+//    for Hadamard stages 1-3 + register-resident fast path for K<=4096 (4.2 KiB LDS,
+//    up to 4 WGs/CU) + unlocked occupancy & 3.6x fewer barriers for K<=12288 (0 ULP).
 // ============================================================================
 
 #define LDS_PAD 4
@@ -184,7 +187,7 @@ __global__ void rdna2_sdot4_128x128_prod(
         if (ks + 1 < num_k) load_gmem(ks + 1);
         __builtin_amdgcn_sched_barrier(0);
 
-        // KK_UNROLL=1 retains the baseline disabled-unroll schedule.
+        // KK_UNROLL=1 retains the baseline disabled-unroll schedule; KK_UNROLL=4 folds (kk>>2) per group.
         #pragma unroll KK_UNROLL
         for (int kk = 0; kk < BK4; ++kk) {
             int4 av0 = *reinterpret_cast<const int4*>(&As[buf][kk][lds_column(a_off0, kk)]);
@@ -265,7 +268,7 @@ __global__ void rdna2_sdot4_128x128_prod(
 }
 
 // ----------------------------------------------------------------------------
-// 2. Exact Split-K 128x128x64 (small-grid deep-K like MOSS_down)
+// 2. Exact Split-K 128x128x64 (upgraded to 32 KiB XOR LDS + quarter-unroll4 -> 4 WGs/WGP!)
 // ----------------------------------------------------------------------------
 __attribute__((amdgpu_waves_per_eu(6, 8)))
 __launch_bounds__(256)
@@ -276,7 +279,7 @@ __global__ void rdna2_sdot4_128x128x64_splitk_prod(
     int M, int N, int K, int split_k
 ) {
     constexpr int BM = 128, BN = 128, BK = 64, BK4 = 16, K_CHUNKS = 4;
-    constexpr int STRIDE_A = BM + LDS_PAD, STRIDE_B = BN + LDS_PAD, GROUP_M = 8;
+    constexpr int STRIDE_A = BM, STRIDE_B = BN, GROUP_M = 8;
 
     const int sk = blockIdx.y;
     const int num_m = (M + BM - 1) / BM;
@@ -316,6 +319,7 @@ __global__ void rdna2_sdot4_128x128x64_splitk_prod(
     if (ks_start < ks_end) {
         const int load_r0 = tid >> 2, load_r1 = load_r0 + 64;
         const int load_kc = tid & 3, load_k4 = load_kc * 4;
+        const int sc0 = load_r0 ^ (load_kc * 8), sc1 = load_r1 ^ (load_kc * 8);
         int4 pa0, pa1, pb0, pb1;
         auto load_gmem = [&](int ks) {
             int k16 = ks * K_CHUNKS + load_kc;
@@ -327,10 +331,10 @@ __global__ void rdna2_sdot4_128x128x64_splitk_prod(
             pb1 = (gb1 < N && k16 < K16) ? B4[static_cast<size_t>(gb1) * K16 + k16] : make_int4(0,0,0,0);
         };
         auto store_lds = [&](int buf) {
-            As[buf][load_k4+0][load_r0]=pa0.x; As[buf][load_k4+1][load_r0]=pa0.y; As[buf][load_k4+2][load_r0]=pa0.z; As[buf][load_k4+3][load_r0]=pa0.w;
-            As[buf][load_k4+0][load_r1]=pa1.x; As[buf][load_k4+1][load_r1]=pa1.y; As[buf][load_k4+2][load_r1]=pa1.z; As[buf][load_k4+3][load_r1]=pa1.w;
-            Bs[buf][load_k4+0][load_r0]=pb0.x; Bs[buf][load_k4+1][load_r0]=pb0.y; Bs[buf][load_k4+2][load_r0]=pb0.z; Bs[buf][load_k4+3][load_r0]=pb0.w;
-            Bs[buf][load_k4+0][load_r1]=pb1.x; Bs[buf][load_k4+1][load_r1]=pb1.y; Bs[buf][load_k4+2][load_r1]=pb1.z; Bs[buf][load_k4+3][load_r1]=pb1.w;
+            As[buf][load_k4+0][sc0]=pa0.x; As[buf][load_k4+1][sc0]=pa0.y; As[buf][load_k4+2][sc0]=pa0.z; As[buf][load_k4+3][sc0]=pa0.w;
+            As[buf][load_k4+0][sc1]=pa1.x; As[buf][load_k4+1][sc1]=pa1.y; As[buf][load_k4+2][sc1]=pa1.z; As[buf][load_k4+3][sc1]=pa1.w;
+            Bs[buf][load_k4+0][sc0]=pb0.x; Bs[buf][load_k4+1][sc0]=pb0.y; Bs[buf][load_k4+2][sc0]=pb0.z; Bs[buf][load_k4+3][sc0]=pb0.w;
+            Bs[buf][load_k4+0][sc1]=pb1.x; Bs[buf][load_k4+1][sc1]=pb1.y; Bs[buf][load_k4+2][sc1]=pb1.z; Bs[buf][load_k4+3][sc1]=pb1.w;
         };
 
         load_gmem(ks_start);
@@ -342,17 +346,24 @@ __global__ void rdna2_sdot4_128x128x64_splitk_prod(
             int next_buf = buf ^ 1;
             if (ks + 1 < ks_end) load_gmem(ks + 1);
             __builtin_amdgcn_sched_barrier(0);
-            #pragma nounroll
-            for (int kk = 0; kk < BK4; ++kk) {
-                int4 av0 = *reinterpret_cast<const int4*>(&As[buf][kk][a_off0]);
-                int4 av1 = *reinterpret_cast<const int4*>(&As[buf][kk][a_off1]);
-                int4 bv0 = *reinterpret_cast<const int4*>(&Bs[buf][kk][b_off0]);
-                int4 bv1 = *reinterpret_cast<const int4*>(&Bs[buf][kk][b_off1]);
-                int32_t a[8] = {av0.x, av0.y, av0.z, av0.w, av1.x, av1.y, av1.z, av1.w};
-                int32_t b[8] = {bv0.x, bv0.y, bv0.z, bv0.w, bv1.x, bv1.y, bv1.z, bv1.w};
-                __builtin_amdgcn_sched_barrier(0);
-                mma_8x8_sdot4(acc, a, b);
-                __builtin_amdgcn_sched_barrier(0);
+            #pragma unroll 1
+            for (int qg = 0; qg < 4; ++qg) {
+                const int sw = qg * 8;
+                const int ac0 = a_off0 ^ sw, ac1 = a_off1 ^ sw;
+                const int bc0 = b_off0 ^ sw, bc1 = b_off1 ^ sw;
+                #pragma unroll
+                for (int sub = 0; sub < 4; ++sub) {
+                    const int kk = qg * 4 + sub;
+                    int4 av0 = *reinterpret_cast<const int4*>(&As[buf][kk][ac0]);
+                    int4 av1 = *reinterpret_cast<const int4*>(&As[buf][kk][ac1]);
+                    int4 bv0 = *reinterpret_cast<const int4*>(&Bs[buf][kk][bc0]);
+                    int4 bv1 = *reinterpret_cast<const int4*>(&Bs[buf][kk][bc1]);
+                    int32_t a[8] = {av0.x, av0.y, av0.z, av0.w, av1.x, av1.y, av1.z, av1.w};
+                    int32_t b[8] = {bv0.x, bv0.y, bv0.z, bv0.w, bv1.x, bv1.y, bv1.z, bv1.w};
+                    __builtin_amdgcn_sched_barrier(0);
+                    mma_8x8_sdot4(acc, a, b);
+                    __builtin_amdgcn_sched_barrier(0);
+                }
             }
             if (ks + 1 < ks_end) {
                 store_lds(next_buf);
@@ -424,8 +435,8 @@ __global__ void rdna2_splitk_reduce_fp32(
 }
 
 // ----------------------------------------------------------------------------
-// 3. Fused Regular-Hadamard ConvRot256 (H4^4) + optional SwiGLU/GELU + Quant
-//    Also supports plain Rowwise Quant (NO ConvRot) cleanly via quant_mode!
+// 3. Fused Regular-Hadamard ConvRot256 (H4^4) + optional SwiGLU/GELU/SITU + Quant
+//    Intra-Wave32 butterfly shuffles eliminate 3 of 4 barriers per group (0 ULP).
 // ----------------------------------------------------------------------------
 __device__ __forceinline__ void h4_inplace(float& a, float& b, float& c, float& d) {
     float s = a + b + c + d;
@@ -434,6 +445,29 @@ __device__ __forceinline__ void h4_inplace(float& a, float& b, float& c, float& 
     float y2 = s - 2.0f * b;
     float y3 = s - 2.0f * a;
     a = y0; b = y1; c = y2; d = y3;
+}
+
+// Exact bit-preserving 4x4 register transpose across 4 lanes separated by xor_stride (1 or 4).
+__device__ __forceinline__ void transpose4x4_shfl(
+    float& x0, float& x1, float& x2, float& x3, int m, int xor_stride
+) {
+    float send_a = (m & 1) ? x0 : x1;
+    float send_b = (m & 1) ? x2 : x3;
+    float recv_a = __shfl_xor(send_a, xor_stride, 32);
+    float recv_b = __shfl_xor(send_b, xor_stride, 32);
+    float t0 = (m & 1) ? recv_a : x0;
+    float t1 = (m & 1) ? x1     : recv_a;
+    float t2 = (m & 1) ? recv_b : x2;
+    float t3 = (m & 1) ? x3     : recv_b;
+
+    float send_c = (m & 2) ? t0 : t2;
+    float send_d = (m & 2) ? t1 : t3;
+    float recv_c = __shfl_xor(send_c, 2 * xor_stride, 32);
+    float recv_d = __shfl_xor(send_d, 2 * xor_stride, 32);
+    x0 = (m & 2) ? recv_c : t0;
+    x1 = (m & 2) ? recv_d : t1;
+    x2 = (m & 2) ? t2     : recv_c;
+    x3 = (m & 2) ? t3     : recv_d;
 }
 
 __device__ __forceinline__ float silu_f(float x) {
@@ -448,8 +482,190 @@ __device__ __forceinline__ float situ_f(float hidden, float gate) {
     return (tanhf(hidden * 0.04f) * 25.0f) * gated;
 }
 
+template <int ACT_MODE>
+__device__ __forceinline__ float4 load_and_activate_f4(const float* x_row, int K, int idx) {
+    if constexpr (ACT_MODE == 0) {
+        return *reinterpret_cast<const float4*>(x_row + idx);
+    } else if constexpr (ACT_MODE == 1) {
+        float4 fg = *reinterpret_cast<const float4*>(x_row + idx);
+        float4 fu = *reinterpret_cast<const float4*>(x_row + K + idx);
+        return make_float4(silu_f(fg.x) * fu.x, silu_f(fg.y) * fu.y, silu_f(fg.z) * fu.z, silu_f(fg.w) * fu.w);
+    } else if constexpr (ACT_MODE == 3) {
+        float4 fh = *reinterpret_cast<const float4*>(x_row + idx);
+        float4 fg = *reinterpret_cast<const float4*>(x_row + K + idx);
+        return make_float4(situ_f(fh.x, fg.x), situ_f(fh.y, fg.y), situ_f(fh.z, fg.z), situ_f(fh.w, fg.w));
+    } else {
+        float4 f = *reinterpret_cast<const float4*>(x_row + idx);
+        auto gt = [](float v) {
+            const float c = 0.7978845608028654f;
+            return 0.5f * v * (1.0f + tanhf(c * (v + 0.044715f * v * v * v)));
+        };
+        return make_float4(gt(f.x), gt(f.y), gt(f.z), gt(f.w));
+    }
+}
+
+__device__ __forceinline__ uint8_t quant_rne_i8(float v, float sc) {
+    float q = rintf(v / sc);
+    q = fminf(fmaxf(q, -128.0f), 127.0f);
+    return static_cast<uint8_t>(static_cast<int8_t>(static_cast<int32_t>(q)));
+}
+
+// Fast register-resident kernel for K <= 4096 (covers Qwen K=4096 and MOSS K=3072):
+// Only 4.2 KiB static LDS -> up to 4 WGs/CU (16 waves/SIMD) occupancy, 0 smem float round-trip!
 template <int ACT_MODE, bool DO_CONVROT>
-__launch_bounds__(256, 1)
+__launch_bounds__(256)
+__global__ void rdna2_fused_convrot256_quant_k4096(
+    const float* __restrict__ X,
+    int8_t* __restrict__ Y,
+    float* __restrict__ S,
+    int M, int K
+) {
+    __shared__ float stage4_lds[4][256];
+    __shared__ float warp_max[8];
+    __shared__ int warp_nan[8];
+
+    const int row = blockIdx.x;
+    if (row >= M) return;
+
+    const int tid = threadIdx.x;
+    const int lane = tid & 31;
+    const float* x_row = (ACT_MODE == 1 || ACT_MODE == 3)
+        ? (X + static_cast<size_t>(row) * (2 * K))
+        : (X + static_cast<size_t>(row) * K);
+
+    float local_max = 0.0f;
+    int saw_nan = 0;
+    float rv[4][4];
+
+    if constexpr (DO_CONVROT) {
+        const int n_groups = K >> 8;
+        const int g_in_wave4 = tid >> 6;
+        const int lt = tid & 63;
+        const int b3 = (lt >> 4) * 64 + (lt & 15);
+
+        #pragma unroll
+        for (int it = 0; it < 4; ++it) {
+            const int g = it * 4 + g_in_wave4;
+            if (g < n_groups) {
+                float4 f = load_and_activate_f4<ACT_MODE>(x_row, K, g * 256 + lt * 4);
+                float v0 = f.x, v1 = f.y, v2 = f.z, v3 = f.w;
+                h4_inplace(v0, v1, v2, v3);
+                transpose4x4_shfl(v0, v1, v2, v3, lane & 3, 1);
+                h4_inplace(v0, v1, v2, v3);
+                transpose4x4_shfl(v0, v1, v2, v3, (lane >> 2) & 3, 4);
+                h4_inplace(v0, v1, v2, v3);
+                stage4_lds[g_in_wave4][b3 + 0]  = v0;
+                stage4_lds[g_in_wave4][b3 + 16] = v1;
+                stage4_lds[g_in_wave4][b3 + 32] = v2;
+                stage4_lds[g_in_wave4][b3 + 48] = v3;
+            }
+            __syncthreads();
+            if (g < n_groups) {
+                float v0 = stage4_lds[g_in_wave4][lt + 0];
+                float v1 = stage4_lds[g_in_wave4][lt + 64];
+                float v2 = stage4_lds[g_in_wave4][lt + 128];
+                float v3 = stage4_lds[g_in_wave4][lt + 192];
+                h4_inplace(v0, v1, v2, v3);
+                v0 *= 0.0625f; v1 *= 0.0625f; v2 *= 0.0625f; v3 *= 0.0625f;
+                if (isnan(v0) || isnan(v1) || isnan(v2) || isnan(v3)) saw_nan = 1;
+                local_max = fmaxf(local_max, fmaxf(fmaxf(fabsf(v0), fabsf(v1)), fmaxf(fabsf(v2), fabsf(v3))));
+                rv[it][0] = v0; rv[it][1] = v1; rv[it][2] = v2; rv[it][3] = v3;
+            }
+            if ((it + 1) * 4 < n_groups) __syncthreads();
+        }
+    } else {
+        const int K4 = K >> 2;
+        #pragma unroll
+        for (int it = 0; it < 4; ++it) {
+            const int i4 = it * 256 + tid;
+            if (i4 < K4) {
+                float4 f = load_and_activate_f4<ACT_MODE>(x_row, K, i4 * 4);
+                if (isnan(f.x) || isnan(f.y) || isnan(f.z) || isnan(f.w)) saw_nan = 1;
+                local_max = fmaxf(local_max, fmaxf(fmaxf(fabsf(f.x), fabsf(f.y)), fmaxf(fabsf(f.z), fabsf(f.w))));
+                rv[it][0] = f.x; rv[it][1] = f.y; rv[it][2] = f.z; rv[it][3] = f.w;
+            }
+        }
+    }
+
+    #pragma unroll
+    for (int offset = 16; offset > 0; offset >>= 1) {
+        local_max = fmaxf(local_max, __shfl_xor(local_max, offset, 32));
+        saw_nan |= __shfl_xor(saw_nan, offset, 32);
+    }
+    if (lane == 0) {
+        warp_max[tid >> 5] = local_max;
+        warp_nan[tid >> 5] = saw_nan;
+    }
+    __syncthreads();
+
+    if (tid < 32) {
+        float row_max = (tid < 8) ? warp_max[tid] : 0.0f;
+        int any_nan = (tid < 8) ? warp_nan[tid] : 0;
+        #pragma unroll
+        for (int offset = 4; offset > 0; offset >>= 1) {
+            row_max = fmaxf(row_max, __shfl_xor(row_max, offset, 32));
+            any_nan |= __shfl_xor(any_nan, offset, 32);
+        }
+        if (tid == 0) {
+            float sc = any_nan ? NAN : fmaxf(row_max / 127.0f, 1e-30f);
+            warp_max[0] = sc;
+            S[row] = sc;
+        }
+    }
+    __syncthreads();
+
+    const float sc = warp_max[0];
+    int32_t* y4_row = reinterpret_cast<int32_t*>(Y + static_cast<size_t>(row) * K);
+
+    if constexpr (DO_CONVROT) {
+        const int n_groups = K >> 8;
+        const int g_in_wave4 = tid >> 6;
+        const int lt = tid & 63;
+        const int q = lt >> 2;
+        const int m = lt & 3;
+        const int quad_base = lane & ~3;
+        #pragma unroll
+        for (int it = 0; it < 4; ++it) {
+            const int g = it * 4 + g_in_wave4;
+            if (g < n_groups) {
+                uint32_t my_b =
+                    static_cast<uint32_t>(quant_rne_i8(rv[it][0], sc)) |
+                    (static_cast<uint32_t>(quant_rne_i8(rv[it][1], sc)) << 8) |
+                    (static_cast<uint32_t>(quant_rne_i8(rv[it][2], sc)) << 16) |
+                    (static_cast<uint32_t>(quant_rne_i8(rv[it][3], sc)) << 24);
+                uint32_t u0 = __shfl(my_b, quad_base + 0, 32);
+                uint32_t u1 = __shfl(my_b, quad_base + 1, 32);
+                uint32_t u2 = __shfl(my_b, quad_base + 2, 32);
+                uint32_t u3 = __shfl(my_b, quad_base + 3, 32);
+                const int shift = m * 8;
+                uint32_t packed =
+                    ((u0 >> shift) & 0xffu) |
+                    (((u1 >> shift) & 0xffu) << 8) |
+                    (((u2 >> shift) & 0xffu) << 16) |
+                    (((u3 >> shift) & 0xffu) << 24);
+                y4_row[g * 64 + m * 16 + q] = static_cast<int32_t>(packed);
+            }
+        }
+    } else {
+        const int K4 = K >> 2;
+        #pragma unroll
+        for (int it = 0; it < 4; ++it) {
+            const int i4 = it * 256 + tid;
+            if (i4 < K4) {
+                uint32_t packed =
+                    static_cast<uint32_t>(quant_rne_i8(rv[it][0], sc)) |
+                    (static_cast<uint32_t>(quant_rne_i8(rv[it][1], sc)) << 8) |
+                    (static_cast<uint32_t>(quant_rne_i8(rv[it][2], sc)) << 16) |
+                    (static_cast<uint32_t>(quant_rne_i8(rv[it][3], sc)) << 24);
+                y4_row[i4] = static_cast<int32_t>(packed);
+            }
+        }
+    }
+}
+
+// Large-K path (4096 < K <= 12288): unlocked occupancy + 1 barrier per g_base via Wave32 shuffles!
+template <int ACT_MODE, bool DO_CONVROT>
+__launch_bounds__(256)
 __global__ void rdna2_fused_convrot256_quant_prod(
     const float* __restrict__ X,
     int8_t* __restrict__ Y,
@@ -458,20 +674,23 @@ __global__ void rdna2_fused_convrot256_quant_prod(
 ) {
     extern __shared__ float smem[];
     __shared__ float warp_max[8];
+    __shared__ int warp_nan[8];
 
     const int row = blockIdx.x;
     if (row >= M) return;
 
     const int tid = threadIdx.x;
+    const int lane = tid & 31;
     const int n_groups = K >> 8;
     const float* x_row = (ACT_MODE == 1 || ACT_MODE == 3)
         ? (X + static_cast<size_t>(row) * (2 * K))
         : (X + static_cast<size_t>(row) * K);
 
     float local_max = 0.0f;
-    bool saw_nan = false;
+    int saw_nan = 0;
     const int g_in_wave4 = tid >> 6;
     const int lt = tid & 63;
+    const int b3 = (lt >> 4) * 64 + (lt & 15);
 
     if constexpr (DO_CONVROT) {
         for (int g_base = 0; g_base < n_groups; g_base += 4) {
@@ -479,111 +698,64 @@ __global__ void rdna2_fused_convrot256_quant_prod(
             if (g < n_groups) {
                 int base = g * 256;
                 float* gmem = smem + base;
-                int idx = base + lt * 4;
-                float v0, v1, v2, v3;
-                if constexpr (ACT_MODE == 0) {
-                    float4 f = *reinterpret_cast<const float4*>(x_row + idx);
-                    v0 = f.x; v1 = f.y; v2 = f.z; v3 = f.w;
-                } else if constexpr (ACT_MODE == 1) {
-                    float4 fg = *reinterpret_cast<const float4*>(x_row + idx);
-                    float4 fu = *reinterpret_cast<const float4*>(x_row + K + idx);
-                    v0 = silu_f(fg.x) * fu.x; v1 = silu_f(fg.y) * fu.y;
-                    v2 = silu_f(fg.z) * fu.z; v3 = silu_f(fg.w) * fu.w;
-                } else if constexpr (ACT_MODE == 3) {
-                    float4 fh = *reinterpret_cast<const float4*>(x_row + idx);
-                    float4 fg = *reinterpret_cast<const float4*>(x_row + K + idx);
-                    v0 = situ_f(fh.x, fg.x); v1 = situ_f(fh.y, fg.y);
-                    v2 = situ_f(fh.z, fg.z); v3 = situ_f(fh.w, fg.w);
-                } else {
-                    float4 f = *reinterpret_cast<const float4*>(x_row + idx);
-                    auto gt = [](float v) {
-                        const float c = 0.7978845608028654f;
-                        return 0.5f * v * (1.0f + tanhf(c * (v + 0.044715f * v * v * v)));
-                    };
-                    v0 = gt(f.x); v1 = gt(f.y); v2 = gt(f.z); v3 = gt(f.w);
-                }
+                float4 f = load_and_activate_f4<ACT_MODE>(x_row, K, base + lt * 4);
+                float v0 = f.x, v1 = f.y, v2 = f.z, v3 = f.w;
                 h4_inplace(v0, v1, v2, v3);
-                gmem[lt * 4 + 0] = v0; gmem[lt * 4 + 1] = v1;
-                gmem[lt * 4 + 2] = v2; gmem[lt * 4 + 3] = v3;
+                transpose4x4_shfl(v0, v1, v2, v3, lane & 3, 1);
+                h4_inplace(v0, v1, v2, v3);
+                transpose4x4_shfl(v0, v1, v2, v3, (lane >> 2) & 3, 4);
+                h4_inplace(v0, v1, v2, v3);
+                gmem[b3 + 0]  = v0;
+                gmem[b3 + 16] = v1;
+                gmem[b3 + 32] = v2;
+                gmem[b3 + 48] = v3;
             }
             __syncthreads();
             if (g < n_groups) {
                 float* gmem = smem + g * 256;
-                int i0 = (lt >> 2) * 16 + (lt & 3);
-                float v0=gmem[i0], v1=gmem[i0+4], v2=gmem[i0+8], v3=gmem[i0+12];
-                h4_inplace(v0, v1, v2, v3);
-                gmem[i0]=v0; gmem[i0+4]=v1; gmem[i0+8]=v2; gmem[i0+12]=v3;
-            }
-            __syncthreads();
-            if (g < n_groups) {
-                float* gmem = smem + g * 256;
-                int i0 = (lt >> 4) * 64 + (lt & 15);
-                float v0=gmem[i0], v1=gmem[i0+16], v2=gmem[i0+32], v3=gmem[i0+48];
-                h4_inplace(v0, v1, v2, v3);
-                gmem[i0]=v0; gmem[i0+16]=v1; gmem[i0+32]=v2; gmem[i0+48]=v3;
-            }
-            __syncthreads();
-            if (g < n_groups) {
-                float* gmem = smem + g * 256;
-                int i0 = lt;
-                float v0=gmem[i0], v1=gmem[i0+64], v2=gmem[i0+128], v3=gmem[i0+192];
+                float v0 = gmem[lt], v1 = gmem[lt + 64], v2 = gmem[lt + 128], v3 = gmem[lt + 192];
                 h4_inplace(v0, v1, v2, v3);
                 v0 *= 0.0625f; v1 *= 0.0625f; v2 *= 0.0625f; v3 *= 0.0625f;
-                gmem[i0]=v0; gmem[i0+64]=v1; gmem[i0+128]=v2; gmem[i0+192]=v3;
-                if (isnan(v0) || isnan(v1) || isnan(v2) || isnan(v3)) saw_nan = true;
+                gmem[lt] = v0; gmem[lt + 64] = v1; gmem[lt + 128] = v2; gmem[lt + 192] = v3;
+                if (isnan(v0) || isnan(v1) || isnan(v2) || isnan(v3)) saw_nan = 1;
                 local_max = fmaxf(local_max, fmaxf(fmaxf(fabsf(v0), fabsf(v1)), fmaxf(fabsf(v2), fabsf(v3))));
             }
-            __syncthreads();
         }
     } else {
         const int K4 = K >> 2;
         for (int i4 = tid; i4 < K4; i4 += 256) {
             int idx = i4 * 4;
-            float4 f;
-            if constexpr (ACT_MODE == 0) {
-                f = *reinterpret_cast<const float4*>(x_row + idx);
-            } else if constexpr (ACT_MODE == 1) {
-                float4 fg = *reinterpret_cast<const float4*>(x_row + idx);
-                float4 fu = *reinterpret_cast<const float4*>(x_row + K + idx);
-                f = make_float4(silu_f(fg.x)*fu.x, silu_f(fg.y)*fu.y, silu_f(fg.z)*fu.z, silu_f(fg.w)*fu.w);
-            } else if constexpr (ACT_MODE == 3) {
-                float4 fh = *reinterpret_cast<const float4*>(x_row + idx);
-                float4 fg = *reinterpret_cast<const float4*>(x_row + K + idx);
-                f = make_float4(situ_f(fh.x,fg.x),situ_f(fh.y,fg.y),situ_f(fh.z,fg.z),situ_f(fh.w,fg.w));
-            } else {
-                float4 raw = *reinterpret_cast<const float4*>(x_row + idx);
-                auto gt = [](float v) {
-                    const float c = 0.7978845608028654f;
-                    return 0.5f * v * (1.0f + tanhf(c * (v + 0.044715f * v * v * v)));
-                };
-                f = make_float4(gt(raw.x), gt(raw.y), gt(raw.z), gt(raw.w));
-            }
+            float4 f = load_and_activate_f4<ACT_MODE>(x_row, K, idx);
             *reinterpret_cast<float4*>(smem + idx) = f;
-            if (isnan(f.x) || isnan(f.y) || isnan(f.z) || isnan(f.w)) saw_nan = true;
+            if (isnan(f.x) || isnan(f.y) || isnan(f.z) || isnan(f.w)) saw_nan = 1;
             local_max = fmaxf(local_max, fmaxf(fmaxf(fabsf(f.x), fabsf(f.y)), fmaxf(fabsf(f.z), fabsf(f.w))));
         }
-        __syncthreads();
     }
 
-    __shared__ int any_nan;
-    if (tid == 0) any_nan = 0;
-    __syncthreads();
-    if (saw_nan) atomicOr(&any_nan, 1);
-
     #pragma unroll
-    for (int offset = 16; offset > 0; offset >>= 1)
+    for (int offset = 16; offset > 0; offset >>= 1) {
         local_max = fmaxf(local_max, __shfl_xor(local_max, offset, 32));
-    if ((tid & 31) == 0) warp_max[tid >> 5] = local_max;
+        saw_nan |= __shfl_xor(saw_nan, offset, 32);
+    }
+    if (lane == 0) {
+        warp_max[tid >> 5] = local_max;
+        warp_nan[tid >> 5] = saw_nan;
+    }
     __syncthreads();
 
-    float row_max = (tid < 8) ? warp_max[tid] : 0.0f;
-    #pragma unroll
-    for (int offset = 4; offset > 0; offset >>= 1)
-        row_max = fmaxf(row_max, __shfl_xor(row_max, offset, 32));
-    if (tid == 0) {
-        float sc = any_nan ? NAN : fmaxf(row_max / 127.0f, 1e-30f);
-        warp_max[0] = sc;
-        S[row] = sc;
+    if (tid < 32) {
+        float row_max = (tid < 8) ? warp_max[tid] : 0.0f;
+        int any_nan = (tid < 8) ? warp_nan[tid] : 0;
+        #pragma unroll
+        for (int offset = 4; offset > 0; offset >>= 1) {
+            row_max = fmaxf(row_max, __shfl_xor(row_max, offset, 32));
+            any_nan |= __shfl_xor(any_nan, offset, 32);
+        }
+        if (tid == 0) {
+            float sc = any_nan ? NAN : fmaxf(row_max / 127.0f, 1e-30f);
+            warp_max[0] = sc;
+            S[row] = sc;
+        }
     }
     __syncthreads();
 
@@ -592,42 +764,42 @@ __global__ void rdna2_fused_convrot256_quant_prod(
     const int K4 = K >> 2;
     for (int i4 = tid; i4 < K4; i4 += 256) {
         float4 f = *reinterpret_cast<const float4*>(smem + i4 * 4);
-        auto qfn = [&](float v) -> uint8_t {
-            float q = rintf(v / sc);
-            q = fminf(fmaxf(q, -128.0f), 127.0f);
-            return static_cast<uint8_t>(static_cast<int8_t>(static_cast<int32_t>(q)));
-        };
         uint32_t packed =
-            (static_cast<uint32_t>(qfn(f.x))) |
-            (static_cast<uint32_t>(qfn(f.y)) << 8) |
-            (static_cast<uint32_t>(qfn(f.z)) << 16) |
-            (static_cast<uint32_t>(qfn(f.w)) << 24);
+            (static_cast<uint32_t>(quant_rne_i8(f.x, sc))) |
+            (static_cast<uint32_t>(quant_rne_i8(f.y, sc)) << 8) |
+            (static_cast<uint32_t>(quant_rne_i8(f.z, sc)) << 16) |
+            (static_cast<uint32_t>(quant_rne_i8(f.w, sc)) << 24);
         y4_row[i4] = static_cast<int32_t>(packed);
     }
 }
 
 extern "C" {
 
-int rdna2_int8_gemm_launch(
+int rdna2_int8_gemm_tuned_launch(
     const int8_t* A, const int8_t* B, void* C,
     const float* sa, const float* sb,
     const float* bias, const float* residual, const float* residual_scale,
     int32_t* splitk_ws,
     int M, int N, int K,
     int scalar_b, int has_bias, int has_residual, int separate_fma,
-    int out_dtype, // 0=fp32, 1=fp16, 2=bf16
-    int split_k,   // 1=normal, 2=split-k (fp32 no-residual only)
+    int out_dtype,   // 0=fp32, 1=fp16, 2=bf16
+    int split_k,     // 1=normal, 2=split-k (fp32 no-residual only)
+    int schedule_id, // -1=auto, 0=pad_u1, 1=pad_u2, 2=pad_u4, 3=xor_u4, 4=xor_u2, 5=splitk2
     hipStream_t stream
 ) {
     if (M <= 0 || N <= 0 || K <= 0 || (K % 32 != 0)) return -1;
     if (((reinterpret_cast<uintptr_t>(A) & 15) != 0) || ((reinterpret_cast<uintptr_t>(B) & 15) != 0)) return -4;
     if (has_bias && bias == nullptr) return -1;
     if (has_residual && (residual == nullptr || residual_scale == nullptr)) return -1;
-    const int grid = ((M + 127) / 128) * ((N + 127) / 128);
+    const int64_t grid64 = (static_cast<int64_t>(M + 127) / 128) * ((static_cast<int64_t>(N) + 127) / 128);
+    if (grid64 <= 0 || grid64 > 16777215) return -1;
+    const int grid = static_cast<int>(grid64);
 
+    const int req_split_k = (schedule_id == 5) ? 2 : split_k;
     // Split-K path (exact int32, fp32 output, K%64==0, no residual)
-    if (split_k > 1 && out_dtype == 0 && !has_residual && (K % 64 == 0) && splitk_ws != nullptr) {
-        int eff_split_k = min(split_k, K / 64);
+    if ((schedule_id < 0 || schedule_id == 5) &&
+        req_split_k > 1 && out_dtype == 0 && !has_residual && (K % 64 == 0) && splitk_ws != nullptr) {
+        int eff_split_k = min(req_split_k, K / 64);
         if (eff_split_k > 1) {
             hipLaunchKernelGGL(rdna2_sdot4_128x128x64_splitk_prod,
                 dim3(grid, eff_split_k), dim3(256), 0, stream, A, B, splitk_ws, M, N, K, eff_split_k);
@@ -649,6 +821,7 @@ int rdna2_int8_gemm_launch(
             return static_cast<int>(hipGetLastError());
         }
     }
+    if (schedule_id == 5) return -2;
 
     auto dispatch = [&](auto sb_c, auto hb_c, auto hr_c, auto sf_c, auto dt_c) {
         constexpr bool SB = decltype(sb_c)::value;
@@ -656,26 +829,50 @@ int rdna2_int8_gemm_launch(
         constexpr bool HR = decltype(hr_c)::value;
         constexpr bool SF = decltype(sf_c)::value;
         constexpr int DT = decltype(dt_c)::value;
-        // Adopt only measured FP32 non-residual shapes. Evidence:
-        // results/v3_gemm_actual_shapes.json and v3_gemm_focused_recheck.json.
-        // All candidates bitwise equal. Qwen M2400 up: unroll2;
-        // Qwen projection reverted after paired non-win; MLP down wins retained.
-        // The measured remaining Qwen/MOSS MLP shapes: XOR LDS + unroll4.
-        // Split-K, BK32, FP16/BF16, residual fusion and other shapes keep baseline.
+        if (K % 64 == 0 && schedule_id >= 0) {
+            if (schedule_id == 0)
+                hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 1, false>),
+                    dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
+            else if (schedule_id == 1)
+                hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 2, false>),
+                    dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
+            else if (schedule_id == 2)
+                hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 4, false>),
+                    dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
+            else if (schedule_id == 3)
+                hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 4, true>),
+                    dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
+            else
+                hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 2, true>),
+                    dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
+            return;
+        }
         if constexpr (DT == 0 && !HR) {
+            // Schedule selection strictly governed by 24-block paired ABBA (results/p2_abba_and_guards.json):
+            // - Quarter-grouped XOR-LDS + unroll4 wins on large-N / deep-K shapes (up to 70 TOPS).
+            // - Pad + unroll2 beats both pad_u1 and xor_u4 on Qwen N=4096 K=4096 and Qwen (2400,24576,4096).
+            // - MOSS512 (1061,3072,8192) uses single-pass pad_u1 (grid=216 > auto_split=160, beating Split-K=2).
             const bool use_swizzle4 =
                 (M == 4964 && N == 24576 && K == 4096) ||
                 (M == 4964 && N == 4096 && K == 12288) ||
-                (M == 1061 && N == 16384 && K == 3072) ||
                 (M == 2400 && N == 4096 && K == 12288) ||
+                (M == 1061 && N == 16384 && K == 3072) ||
+                (M == 1061 && N == 9216 && K == 3072) ||
+                (M == 1061 && N == 3072 && K == 3072) ||
                 (M == 3493 && N == 16384 && K == 3072) ||
+                (M == 3493 && N == 9216 && K == 3072) ||
+                (M == 3493 && N == 3072 && K == 3072) ||
                 (M == 3493 && N == 3072 && K == 8192);
             if (use_swizzle4) {
                 hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 4, true>),
                     dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
                 return;
             }
-            if (M == 2400 && N == 24576 && K == 4096) {
+            const bool use_pad_u2 =
+                (M == 2400 && N == 24576 && K == 4096) ||
+                (M == 2400 && N == 4096 && K == 4096) ||
+                (M == 4964 && N == 4096 && K == 4096);
+            if (use_pad_u2) {
                 hipLaunchKernelGGL((rdna2_sdot4_128x128_prod<SB, HB, HR, SF, 64, DT, 2, false>),
                     dim3(grid), dim3(256), 0, stream, A, B, C, sa, sb, bias, residual, residual_scale, M, N, K);
                 return;
@@ -721,14 +918,47 @@ int rdna2_int8_gemm_launch(
     return static_cast<int>(hipGetLastError());
 }
 
+int rdna2_int8_gemm_launch(
+    const int8_t* A, const int8_t* B, void* C,
+    const float* sa, const float* sb,
+    const float* bias, const float* residual, const float* residual_scale,
+    int32_t* splitk_ws,
+    int M, int N, int K,
+    int scalar_b, int has_bias, int has_residual, int separate_fma,
+    int out_dtype,
+    int split_k,
+    hipStream_t stream
+) {
+    return rdna2_int8_gemm_tuned_launch(
+        A, B, C, sa, sb, bias, residual, residual_scale, splitk_ws,
+        M, N, K, scalar_b, has_bias, has_residual, separate_fma, out_dtype, split_k, -1, stream);
+}
+
 int rdna2_fused_convrot256_quant_launch(
     const float* X, int8_t* Y, float* S,
     int M, int K, int act_mode, int do_convrot, hipStream_t stream
 ) {
-    if (M <= 0 || K <= 0 || K > 12288) return -1;
-    if (((reinterpret_cast<uintptr_t>(X) & 15) != 0) || ((reinterpret_cast<uintptr_t>(Y) & 3) != 0)) return -4;
+    if (M <= 0 || M > 16777215 || K <= 0 || K > 12288 || !X || !Y || !S) return -1;
+    if (((reinterpret_cast<uintptr_t>(X) & 15) != 0) || ((reinterpret_cast<uintptr_t>(Y) & 3) != 0) ||
+        ((reinterpret_cast<uintptr_t>(S) & 3) != 0)) return -4;
     if (do_convrot && (K % 256 != 0)) return -1;
     if (!do_convrot && (K % 4 != 0)) return -1;
+    if (K <= 4096) {
+        if (do_convrot) {
+            if (act_mode == 0) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<0, true>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else if (act_mode == 1) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<1, true>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else if (act_mode == 2) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<2, true>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else if (act_mode == 3) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<3, true>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else return -2;
+        } else {
+            if (act_mode == 0) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<0, false>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else if (act_mode == 1) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<1, false>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else if (act_mode == 2) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<2, false>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else if (act_mode == 3) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_k4096<3, false>), dim3(M), dim3(256), 0, stream, X, Y, S, M, K);
+            else return -2;
+        }
+        return static_cast<int>(hipGetLastError());
+    }
     size_t smem_bytes = static_cast<size_t>(K) * sizeof(float);
     if (do_convrot) {
         if (act_mode == 0) hipLaunchKernelGGL((rdna2_fused_convrot256_quant_prod<0, true>), dim3(M), dim3(256), smem_bytes, stream, X, Y, S, M, K);
@@ -747,3 +977,6 @@ int rdna2_fused_convrot256_quant_launch(
 }
 
 } // extern "C"
+
+// Explicit opt-in v4 candidates; P2 entry points above remain unchanged.
+#include "rdna2_gemm_v4.inc"

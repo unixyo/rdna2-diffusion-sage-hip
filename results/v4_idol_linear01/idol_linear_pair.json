@@ -1,0 +1,1763 @@
+{
+  "candidate": "RePo gate/content paired FP32 Linear",
+  "accepted": false,
+  "seed": 20261103,
+  "timestep": 500.0,
+  "scope": "all",
+  "library": {
+    "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+    "so_sha256": "fb5fb23d277765e34c327c68b049db91951134d836489a5dcbb93ebabd695074",
+    "so_mtime": 1795846071.450054,
+    "so_bytes": 3633080,
+    "backend": "cpp",
+    "backends": {
+      "gemm": "cpp",
+      "convrot": "cpp",
+      "attention_v3": "cpp",
+      "idol_attention_v3": "cpp"
+    },
+    "libraries": {
+      "diffusion": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "fb5fb23d277765e34c327c68b049db91951134d836489a5dcbb93ebabd695074",
+        "mtime": 1795846071.450054,
+        "bytes": 3633080
+      },
+      "attention_v3": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+        "exists": true,
+        "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "mtime": 1795846047.5522103,
+        "bytes": 874648
+      },
+      "idol_attention_v3": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+        "exists": true,
+        "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "mtime": 1795846073.442041,
+        "bytes": 229560
+      },
+      "attention_v4": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+        "exists": true,
+        "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+        "mtime": 1795846050.8516834,
+        "bytes": 411816
+      }
+    },
+    "cpp_extension": {
+      "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+      "source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "compile_command": [
+        "g++",
+        "-O3",
+        "-fPIC",
+        "-std=c++17",
+        "-D__HIP_PLATFORM_AMD__",
+        "-DUSE_ROCM",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-isystem",
+        "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+        "-isystem",
+        "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+        "-c",
+        "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+      ],
+      "torch_version": "2.12.0+rocm10.2.0a20261011",
+      "torch_hip": "7.17.26405",
+      "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+      "cxx11_abi": true,
+      "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+      "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+      "hip_library_sha256": {
+        "librdna2_diffusion.so": "fb5fb23d277765e34c327c68b049db91951134d836489a5dcbb93ebabd695074",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "link_command": [
+        "g++",
+        "-shared",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+        "-L~/rdna2-diffusion-sage-hip/src",
+        "-lrdna2_diffusion",
+        "-lrdna2_attention_v3",
+        "-lrdna2_idol_attention_v3",
+        "-lrdna2_attention_v4",
+        "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-ltorch",
+        "-ltorch_python",
+        "-lc10",
+        "-lc10_hip",
+        "-Wl,-rpath,$ORIGIN/../..",
+        "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+        "-o",
+        "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "compile_reused": false,
+      "compile_stderr_bytes": 0,
+      "link_stderr_bytes": 0,
+      "build_wall_s": 10.291287566999927,
+      "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+      "extension_exists": true,
+      "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+      "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+      "manifest_exists": true,
+      "manifest_sha256": "149fdcccdef7188ce27b305fbf44e623f1ef028cf1e6ea0d08c5542bda2a9595",
+      "loaded": false,
+      "loaded_extension_path": null,
+      "runtime_abi": {
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "python_executable": "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+        "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "python_cache_tag": "cpython-312",
+        "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "cxx11_abi": true
+      },
+      "actual_source_files_sha256": {
+        "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+        "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+      },
+      "source_files_match_manifest": true,
+      "extension_matches_manifest": true,
+      "actual_hip_library_sha256": {
+        "librdna2_diffusion.so": "fb5fb23d277765e34c327c68b049db91951134d836489a5dcbb93ebabd695074",
+        "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+        "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+        "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+      },
+      "hip_libraries_match_manifest": true
+    }
+  },
+  "micro": [],
+  "full": null,
+  "timing_scope": "official model shape synthetic-input forward; not 50-step sample_flow",
+  "calibration_output": {
+    "latent": {
+      "shape": [
+        1,
+        8192,
+        16
+      ],
+      "baseline_sha256": "8b7516243fde97a1ae329663ff073167b54121f492857f1b171305c69095bb22",
+      "candidate_sha256": "8b7516243fde97a1ae329663ff073167b54121f492857f1b171305c69095bb22",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "camera": {
+      "shape": [
+        1,
+        1,
+        5
+      ],
+      "baseline_sha256": "48fb492b15ad65415a9b955100a7aea4470c93c191aba05863ee50beb6e7254b",
+      "candidate_sha256": "48fb492b15ad65415a9b955100a7aea4470c93c191aba05863ee50beb6e7254b",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "finite": true
+    }
+  },
+  "calibration": {
+    "candidate": "FP32 RePo gate/content output-axis Linear pairing",
+    "scope": "all",
+    "mode": "validate",
+    "counts": {
+      "validation_calls": 28,
+      "pair_byte_failures": 28,
+      "paired_content_returns": 28
+    },
+    "expected_modules": 28,
+    "validated_modules": 0,
+    "rejected_modules": 28,
+    "all_actual_pairs_passed": false,
+    "per_module": [
+      {
+        "name": "noise_repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "noise_repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "context_repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "context_repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.2",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.3",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.4",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.5",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.6",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.7",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.8",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.9",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.10",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.11",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.12",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.13",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.14",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.15",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.16",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.17",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.18",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.19",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.20",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.21",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.22",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.23",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      }
+    ],
+    "rejections": [
+      {
+        "module": "noise_repo_layers.0",
+        "input_shape": [
+          1,
+          8192,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 8.106231689453125e-06,
+        "content_max_abs": 5.7220458984375e-06
+      },
+      {
+        "module": "noise_repo_layers.1",
+        "input_shape": [
+          1,
+          8192,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 7.152557373046875e-06,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "context_repo_layers.0",
+        "input_shape": [
+          1,
+          4101,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 8.106231689453125e-06,
+        "content_max_abs": 5.304813385009766e-06
+      },
+      {
+        "module": "context_repo_layers.1",
+        "input_shape": [
+          1,
+          4101,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 5.245208740234375e-06
+      },
+      {
+        "module": "repo_layers.0",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 6.9141387939453125e-06
+      },
+      {
+        "module": "repo_layers.1",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.7642974853515625e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.2",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.3",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.4",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.5",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.621246337890625e-05,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "repo_layers.6",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 9.775161743164062e-06,
+        "content_max_abs": 8.344650268554688e-06
+      },
+      {
+        "module": "repo_layers.7",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.52587890625e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.8",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.7642974853515625e-05,
+        "content_max_abs": 8.344650268554688e-06
+      },
+      {
+        "module": "repo_layers.9",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.198883056640625e-06
+      },
+      {
+        "module": "repo_layers.10",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.11",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 5.245208740234375e-06
+      },
+      {
+        "module": "repo_layers.12",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.13",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.430511474609375e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.14",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 2.002716064453125e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.15",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 2.1457672119140625e-05,
+        "content_max_abs": 5.7220458984375e-06
+      },
+      {
+        "module": "repo_layers.16",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.33514404296875e-05,
+        "content_max_abs": 4.76837158203125e-06
+      },
+      {
+        "module": "repo_layers.17",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.621246337890625e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.18",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.19",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.2874603271484375e-05,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "repo_layers.20",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.21",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.22",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.71661376953125e-05,
+        "content_max_abs": 7.867813110351562e-06
+      },
+      {
+        "module": "repo_layers.23",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 1.3828277587890625e-05
+      }
+    ],
+    "peak_packed_bytes": 29360128,
+    "packed_bytes_current": 29360128,
+    "pending_pairs": 0,
+    "captured_shapes": [],
+    "cleared_at_exit": false,
+    "contract": "Actual model-input byte gate plus full-forward byte gate; final sample_flow verification is separate"
+  },
+  "rejection_reason": "Actual paired projection or full-forward output changed bits; no candidate timing/adoption",
+  "before_exit": {
+    "candidate": "FP32 RePo gate/content output-axis Linear pairing",
+    "scope": "all",
+    "mode": "validate",
+    "counts": {
+      "validation_calls": 28,
+      "pair_byte_failures": 28,
+      "paired_content_returns": 28
+    },
+    "expected_modules": 28,
+    "validated_modules": 0,
+    "rejected_modules": 28,
+    "all_actual_pairs_passed": false,
+    "per_module": [
+      {
+        "name": "noise_repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "noise_repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "context_repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "context_repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.2",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.3",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.4",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.5",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.6",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.7",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.8",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.9",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.10",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.11",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.12",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.13",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.14",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.15",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.16",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.17",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.18",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.19",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.20",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.21",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.22",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.23",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      }
+    ],
+    "rejections": [
+      {
+        "module": "noise_repo_layers.0",
+        "input_shape": [
+          1,
+          8192,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 8.106231689453125e-06,
+        "content_max_abs": 5.7220458984375e-06
+      },
+      {
+        "module": "noise_repo_layers.1",
+        "input_shape": [
+          1,
+          8192,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 7.152557373046875e-06,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "context_repo_layers.0",
+        "input_shape": [
+          1,
+          4101,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 8.106231689453125e-06,
+        "content_max_abs": 5.304813385009766e-06
+      },
+      {
+        "module": "context_repo_layers.1",
+        "input_shape": [
+          1,
+          4101,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 5.245208740234375e-06
+      },
+      {
+        "module": "repo_layers.0",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 6.9141387939453125e-06
+      },
+      {
+        "module": "repo_layers.1",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.7642974853515625e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.2",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.3",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.4",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.5",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.621246337890625e-05,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "repo_layers.6",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 9.775161743164062e-06,
+        "content_max_abs": 8.344650268554688e-06
+      },
+      {
+        "module": "repo_layers.7",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.52587890625e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.8",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.7642974853515625e-05,
+        "content_max_abs": 8.344650268554688e-06
+      },
+      {
+        "module": "repo_layers.9",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.198883056640625e-06
+      },
+      {
+        "module": "repo_layers.10",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.11",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 5.245208740234375e-06
+      },
+      {
+        "module": "repo_layers.12",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.13",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.430511474609375e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.14",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 2.002716064453125e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.15",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 2.1457672119140625e-05,
+        "content_max_abs": 5.7220458984375e-06
+      },
+      {
+        "module": "repo_layers.16",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.33514404296875e-05,
+        "content_max_abs": 4.76837158203125e-06
+      },
+      {
+        "module": "repo_layers.17",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.621246337890625e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.18",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.19",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.2874603271484375e-05,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "repo_layers.20",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.21",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.22",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.71661376953125e-05,
+        "content_max_abs": 7.867813110351562e-06
+      },
+      {
+        "module": "repo_layers.23",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 1.3828277587890625e-05
+      }
+    ],
+    "peak_packed_bytes": 29360128,
+    "packed_bytes_current": 29360128,
+    "pending_pairs": 0,
+    "captured_shapes": [],
+    "cleared_at_exit": false,
+    "contract": "Actual model-input byte gate plus full-forward byte gate; final sample_flow verification is separate"
+  },
+  "after_exit": {
+    "candidate": "FP32 RePo gate/content output-axis Linear pairing",
+    "scope": "all",
+    "mode": "disabled",
+    "counts": {
+      "validation_calls": 28,
+      "pair_byte_failures": 28,
+      "paired_content_returns": 28
+    },
+    "expected_modules": 28,
+    "validated_modules": 0,
+    "rejected_modules": 28,
+    "all_actual_pairs_passed": false,
+    "per_module": [
+      {
+        "name": "noise_repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "noise_repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "context_repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "context_repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.0",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.1",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.2",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.3",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.4",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.5",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.6",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.7",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.8",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.9",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.10",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.11",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.12",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.13",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.14",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.15",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.16",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.17",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.18",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.19",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.20",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.21",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.22",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      },
+      {
+        "name": "repo_layers.23",
+        "validation_calls": 1,
+        "approved_shape_keys": 0,
+        "rejected_shape_keys": 1
+      }
+    ],
+    "rejections": [
+      {
+        "module": "noise_repo_layers.0",
+        "input_shape": [
+          1,
+          8192,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 8.106231689453125e-06,
+        "content_max_abs": 5.7220458984375e-06
+      },
+      {
+        "module": "noise_repo_layers.1",
+        "input_shape": [
+          1,
+          8192,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 7.152557373046875e-06,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "context_repo_layers.0",
+        "input_shape": [
+          1,
+          4101,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 8.106231689453125e-06,
+        "content_max_abs": 5.304813385009766e-06
+      },
+      {
+        "module": "context_repo_layers.1",
+        "input_shape": [
+          1,
+          4101,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 5.245208740234375e-06
+      },
+      {
+        "module": "repo_layers.0",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 6.9141387939453125e-06
+      },
+      {
+        "module": "repo_layers.1",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.7642974853515625e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.2",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.3",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.4",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.5",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.621246337890625e-05,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "repo_layers.6",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 9.775161743164062e-06,
+        "content_max_abs": 8.344650268554688e-06
+      },
+      {
+        "module": "repo_layers.7",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.52587890625e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.8",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.7642974853515625e-05,
+        "content_max_abs": 8.344650268554688e-06
+      },
+      {
+        "module": "repo_layers.9",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.198883056640625e-06
+      },
+      {
+        "module": "repo_layers.10",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.11",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 5.245208740234375e-06
+      },
+      {
+        "module": "repo_layers.12",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.9073486328125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.13",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.430511474609375e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.14",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 2.002716064453125e-05,
+        "content_max_abs": 5.9604644775390625e-06
+      },
+      {
+        "module": "repo_layers.15",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 2.1457672119140625e-05,
+        "content_max_abs": 5.7220458984375e-06
+      },
+      {
+        "module": "repo_layers.16",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.33514404296875e-05,
+        "content_max_abs": 4.76837158203125e-06
+      },
+      {
+        "module": "repo_layers.17",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.621246337890625e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.18",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.19",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.2874603271484375e-05,
+        "content_max_abs": 7.3909759521484375e-06
+      },
+      {
+        "module": "repo_layers.20",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.1920928955078125e-05,
+        "content_max_abs": 7.62939453125e-06
+      },
+      {
+        "module": "repo_layers.21",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.5735626220703125e-05,
+        "content_max_abs": 6.67572021484375e-06
+      },
+      {
+        "module": "repo_layers.22",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.71661376953125e-05,
+        "content_max_abs": 7.867813110351562e-06
+      },
+      {
+        "module": "repo_layers.23",
+        "input_shape": [
+          1,
+          12294,
+          1024
+        ],
+        "gate_bit_equal": false,
+        "content_bit_equal": false,
+        "gate_max_abs": 1.4781951904296875e-05,
+        "content_max_abs": 1.3828277587890625e-05
+      }
+    ],
+    "peak_packed_bytes": 29360128,
+    "packed_bytes_current": 0,
+    "pending_pairs": 0,
+    "captured_shapes": [],
+    "cleared_at_exit": true,
+    "contract": "Actual model-input byte gate plus full-forward byte gate; final sample_flow verification is separate"
+  }
+}

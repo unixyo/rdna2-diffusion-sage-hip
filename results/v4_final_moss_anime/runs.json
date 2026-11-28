@@ -1,0 +1,1580 @@
+[
+  {
+    "idx": 0,
+    "mode": "warm",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": true,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 14.681568935000541,
+      "peak_alloc_mib": 2908.404296875,
+      "cpp_scratch_mib": 0.0,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 13.196233709999433
+    },
+    "request_wall_s": 34.72327427300115,
+    "stats": {
+      "attn_base": 176,
+      "base_int8": 672
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "836cc0158453d057a4b0cabedc2d79607734c3fe3f2af7ae5801119e258c04c3"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "ba03cbcc42a2579cbbf2538d1d8fa2a6eb08c873bae8b5e9d0eac877d1d118ed"
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_0_warm_00001_.png",
+        "sha256": "e8ae19cd7f5bb77a53e6c9099eb72b6d564cdeec8665118a4408f4cf35412397"
+      }
+    ]
+  },
+  {
+    "idx": 1,
+    "mode": "hip_full_sage_v3_situ",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": true,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 3.945113415000378,
+      "peak_alloc_mib": 525.16015625,
+      "cpp_scratch_mib": 64.464,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 0.15813862700088066
+    },
+    "request_wall_s": 4.422660095999163,
+    "stats": {
+      "direct_d128_attn_hit": 176,
+      "direct_d128_strided_bhsd_hit": 176,
+      "direct_d128_H24_Sq210_Sk210": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "direct_d128_H24_Sq3666_Sk3666": 168,
+      "hip_convrot_situ_hit": 168,
+      "hip_convrot_situ_cpp_hit": 168,
+      "situ_M3666_K8192": 168
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "situ_prologue": {
+      "kind": "native_cpp",
+      "api": "hip_convrot256_quant",
+      "act_mode": 3,
+      "backend": "cpp",
+      "successful_calls": 168,
+      "metadata_snapshot_phase": "after_request_completed",
+      "library": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "mtime": 1795846551.7838318,
+        "bytes": 3633080
+      },
+      "cpp_extension_loaded": true,
+      "cpp_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b"
+    },
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "4b3141199c144f5ac6ad4a07dde66f2d5e90ec52f9ee163c9acbdebdd5f95833"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "85f626e0349b7ab82b72d3d1925591ba072617ef880a165eff06cb2db12b827a"
+    },
+    "p2_reference_mode": "hip_full_sage_v3_situ",
+    "latent_err_vs_p2": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err_vs_p2": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true,
+      "mean_rgb_diff_255": 0.0,
+      "psnr_db": null,
+      "psnr_infinite": true,
+      "data_range": 1.0
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_1_hip_full_sage_v3_situ_00001_.png",
+        "sha256": "bb1e14f5d74a09022d059c8864c1cee70cbbda79bac8c35d48510111c1432319"
+      }
+    ]
+  },
+  {
+    "idx": 2,
+    "mode": "hip_full_sage2_v4_situ",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": true,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 3.8313468320011452,
+      "peak_alloc_mib": 538.228515625,
+      "cpp_scratch_mib": 76.71,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 0.1576432609999756
+    },
+    "request_wall_s": 4.2217416310013505,
+    "stats": {
+      "direct_d128_attn_hit": 176,
+      "direct_d128_strided_bhsd_hit": 176,
+      "direct_d128_H24_Sq210_Sk210": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "direct_d128_H24_Sq3666_Sk3666": 168,
+      "hip_convrot_situ_hit": 168,
+      "hip_convrot_situ_cpp_hit": 168,
+      "situ_M3666_K8192": 168
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "situ_prologue": {
+      "kind": "native_cpp",
+      "api": "hip_convrot256_quant",
+      "act_mode": 3,
+      "backend": "cpp",
+      "successful_calls": 168,
+      "metadata_snapshot_phase": "after_request_completed",
+      "library": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "mtime": 1795846551.7838318,
+        "bytes": 3633080
+      },
+      "cpp_extension_loaded": true,
+      "cpp_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b"
+    },
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "80ffbe5c581206a204240c55be4da825f4cef138f6519c70f93ac5a9258c0b09"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "07c04da1e7684dd05dd78cd70bb682bd461e596f1012ef0052b7a00b649ac0e4"
+    },
+    "p2_reference_mode": "hip_full_sage_v3_situ",
+    "latent_err_vs_p2": {
+      "max_abs": 5.322707176208496,
+      "rmse": 0.539299488067627,
+      "sha256_eq": false
+    },
+    "image_err_vs_p2": {
+      "max_abs": 0.955078125,
+      "rmse": 0.1290232390165329,
+      "sha256_eq": false,
+      "mean_rgb_diff_255": 16.65956385433674,
+      "psnr_db": 17.78664119437495,
+      "psnr_infinite": false,
+      "data_range": 1.0
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_2_hip_full_sage2_v4_situ_00001_.png",
+        "sha256": "838cc5607a14597c174e74cdacd0ee194ceda6b1c9aafa729de45d70c67180e7"
+      }
+    ]
+  },
+  {
+    "idx": 3,
+    "mode": "hip_full_sage_v3_situ",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": false,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 3.9619149699992704,
+      "peak_alloc_mib": 525.16015625,
+      "cpp_scratch_mib": 64.464,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 0.16142126500017184
+    },
+    "request_wall_s": 4.513804412999889,
+    "stats": {
+      "direct_d128_attn_hit": 176,
+      "direct_d128_strided_bhsd_hit": 176,
+      "direct_d128_H24_Sq210_Sk210": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "direct_d128_H24_Sq3666_Sk3666": 168,
+      "hip_convrot_situ_hit": 168,
+      "hip_convrot_situ_cpp_hit": 168,
+      "situ_M3666_K8192": 168
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "situ_prologue": {
+      "kind": "native_cpp",
+      "api": "hip_convrot256_quant",
+      "act_mode": 3,
+      "backend": "cpp",
+      "successful_calls": 168,
+      "metadata_snapshot_phase": "after_request_completed",
+      "library": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "mtime": 1795846551.7838318,
+        "bytes": 3633080
+      },
+      "cpp_extension_loaded": true,
+      "cpp_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b"
+    },
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "4b3141199c144f5ac6ad4a07dde66f2d5e90ec52f9ee163c9acbdebdd5f95833"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "85f626e0349b7ab82b72d3d1925591ba072617ef880a165eff06cb2db12b827a"
+    },
+    "p2_reference_mode": "hip_full_sage_v3_situ",
+    "latent_err_vs_p2": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err_vs_p2": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true,
+      "mean_rgb_diff_255": 0.0,
+      "psnr_db": null,
+      "psnr_infinite": true,
+      "data_range": 1.0
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_3_hip_full_sage_v3_situ_00001_.png",
+        "sha256": "0ab1494d65f6cf731deae4b14e7146bf26fa58a02a1c9b6bc9961b01b9c3a87a"
+      }
+    ]
+  },
+  {
+    "idx": 4,
+    "mode": "hip_full_sage2_v4_situ",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": false,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 3.836493757000426,
+      "peak_alloc_mib": 538.228515625,
+      "cpp_scratch_mib": 76.71,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 0.1610998380001547
+    },
+    "request_wall_s": 4.224849019999965,
+    "stats": {
+      "direct_d128_attn_hit": 176,
+      "direct_d128_strided_bhsd_hit": 176,
+      "direct_d128_H24_Sq210_Sk210": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "direct_d128_H24_Sq3666_Sk3666": 168,
+      "hip_convrot_situ_hit": 168,
+      "hip_convrot_situ_cpp_hit": 168,
+      "situ_M3666_K8192": 168
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "situ_prologue": {
+      "kind": "native_cpp",
+      "api": "hip_convrot256_quant",
+      "act_mode": 3,
+      "backend": "cpp",
+      "successful_calls": 168,
+      "metadata_snapshot_phase": "after_request_completed",
+      "library": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "mtime": 1795846551.7838318,
+        "bytes": 3633080
+      },
+      "cpp_extension_loaded": true,
+      "cpp_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b"
+    },
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "80ffbe5c581206a204240c55be4da825f4cef138f6519c70f93ac5a9258c0b09"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "07c04da1e7684dd05dd78cd70bb682bd461e596f1012ef0052b7a00b649ac0e4"
+    },
+    "p2_reference_mode": "hip_full_sage_v3_situ",
+    "latent_err_vs_p2": {
+      "max_abs": 5.322707176208496,
+      "rmse": 0.539299488067627,
+      "sha256_eq": false
+    },
+    "image_err_vs_p2": {
+      "max_abs": 0.955078125,
+      "rmse": 0.1290232390165329,
+      "sha256_eq": false,
+      "mean_rgb_diff_255": 16.65956385433674,
+      "psnr_db": 17.78664119437495,
+      "psnr_infinite": false,
+      "data_range": 1.0
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_4_hip_full_sage2_v4_situ_00001_.png",
+        "sha256": "6bd86903bb9fb9cd662ac91bdd684fad6d4283d8b9473e6752a2eb0f488da8e0"
+      }
+    ]
+  },
+  {
+    "idx": 5,
+    "mode": "hip_full_sage2_v4_situ",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": false,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 3.8315845710003487,
+      "peak_alloc_mib": 538.228515625,
+      "cpp_scratch_mib": 76.71,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 0.15916143999857013
+    },
+    "request_wall_s": 4.225262476998978,
+    "stats": {
+      "direct_d128_attn_hit": 176,
+      "direct_d128_strided_bhsd_hit": 176,
+      "direct_d128_H24_Sq210_Sk210": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "direct_d128_H24_Sq3666_Sk3666": 168,
+      "hip_convrot_situ_hit": 168,
+      "hip_convrot_situ_cpp_hit": 168,
+      "situ_M3666_K8192": 168
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "situ_prologue": {
+      "kind": "native_cpp",
+      "api": "hip_convrot256_quant",
+      "act_mode": 3,
+      "backend": "cpp",
+      "successful_calls": 168,
+      "metadata_snapshot_phase": "after_request_completed",
+      "library": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "mtime": 1795846551.7838318,
+        "bytes": 3633080
+      },
+      "cpp_extension_loaded": true,
+      "cpp_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b"
+    },
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "80ffbe5c581206a204240c55be4da825f4cef138f6519c70f93ac5a9258c0b09"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "07c04da1e7684dd05dd78cd70bb682bd461e596f1012ef0052b7a00b649ac0e4"
+    },
+    "p2_reference_mode": "hip_full_sage_v3_situ",
+    "latent_err_vs_p2": {
+      "max_abs": 5.322707176208496,
+      "rmse": 0.539299488067627,
+      "sha256_eq": false
+    },
+    "image_err_vs_p2": {
+      "max_abs": 0.955078125,
+      "rmse": 0.1290232390165329,
+      "sha256_eq": false,
+      "mean_rgb_diff_255": 16.65956385433674,
+      "psnr_db": 17.78664119437495,
+      "psnr_infinite": false,
+      "data_range": 1.0
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_5_hip_full_sage2_v4_situ_00001_.png",
+        "sha256": "46e44c50d88798dee732c52b0a01a3aea75efd342d2f7771afcf40e29708f9e2"
+      }
+    ]
+  },
+  {
+    "idx": 6,
+    "mode": "hip_full_sage_v3_situ",
+    "success": true,
+    "diagnostic_profile": false,
+    "warmup": false,
+    "diagnostic_fingerprint": false,
+    "timing_not_for_speedup": false,
+    "wall": {
+      "denoise": 3.9521867250005016,
+      "peak_alloc_mib": 525.16015625,
+      "cpp_scratch_mib": 64.464,
+      "v3_ref_scratch_mib": 0.0,
+      "vae": 0.17319823500110942
+    },
+    "request_wall_s": 4.517454098000599,
+    "stats": {
+      "direct_d128_attn_hit": 176,
+      "direct_d128_strided_bhsd_hit": 176,
+      "direct_d128_H24_Sq210_Sk210": 8,
+      "hip_convrot_act0": 504,
+      "hip_gemm_hit": 672,
+      "direct_d128_H24_Sq3666_Sk3666": 168,
+      "hip_convrot_situ_hit": 168,
+      "hip_convrot_situ_cpp_hit": 168,
+      "situ_M3666_K8192": 168
+    },
+    "library": {
+      "so_path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+      "so_sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+      "so_mtime": 1795846551.7838318,
+      "so_bytes": 3633080,
+      "backend": "cpp",
+      "backends": {
+        "gemm": "cpp",
+        "convrot": "cpp",
+        "attention_v3": "cpp",
+        "idol_attention_v3": "cpp"
+      },
+      "libraries": {
+        "diffusion": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+          "exists": true,
+          "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "mtime": 1795846551.7838318,
+          "bytes": 3633080
+        },
+        "attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v3.so",
+          "exists": true,
+          "sha256": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "mtime": 1795846527.7219965,
+          "bytes": 874648
+        },
+        "idol_attention_v3": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_idol_attention_v3.so",
+          "exists": true,
+          "sha256": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "mtime": 1795846553.7859478,
+          "bytes": 229560
+        },
+        "attention_v4": {
+          "path": "~/rdna2-diffusion-sage-hip/src/librdna2_attention_v4.so",
+          "exists": true,
+          "sha256": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085",
+          "mtime": 1795846531.027131,
+          "bytes": 411816
+        }
+      },
+      "cpp_extension": {
+        "source_sha256": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+        "source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "compile_command": [
+          "g++",
+          "-O3",
+          "-fPIC",
+          "-std=c++17",
+          "-D__HIP_PLATFORM_AMD__",
+          "-DUSE_ROCM",
+          "-D_GLIBCXX_USE_CXX11_ABI=1",
+          "-DTORCH_EXTENSION_NAME=rdna2_hip_cpp",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-unused-parameter",
+          "-isystem",
+          "~/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include",
+          "-isystem",
+          "~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+          "-c",
+          "~/rdna2-diffusion-sage-hip/src/rdna2_hip_cpp.cpp",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o"
+        ],
+        "torch_version": "2.12.0+rocm10.2.0a20261011",
+        "torch_hip": "7.17.26405",
+        "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+        "cxx11_abi": true,
+        "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+        "extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "link_command": [
+          "g++",
+          "-shared",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.o",
+          "-L~/rdna2-diffusion-sage-hip/src",
+          "-lrdna2_diffusion",
+          "-lrdna2_attention_v3",
+          "-lrdna2_idol_attention_v3",
+          "-lrdna2_attention_v4",
+          "-L~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-ltorch",
+          "-ltorch_python",
+          "-lc10",
+          "-lc10_hip",
+          "-Wl,-rpath,$ORIGIN/../..",
+          "-Wl,-rpath,~/DevSpace/qwen-image-21-rdna2-lab01/.venv/lib/python3.12/site-packages/torch/lib",
+          "-o",
+          "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/link-rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so"
+        ],
+        "compile_reused": false,
+        "compile_stderr_bytes": 0,
+        "link_stderr_bytes": 0,
+        "build_wall_s": 10.9862809440001,
+        "extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "extension_exists": true,
+        "actual_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b",
+        "manifest_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/manifest.json",
+        "manifest_exists": true,
+        "manifest_sha256": "af61d07c13eb268ba6cc869d7c0d7afc4fb26e021eb3e7c93df6f88c08e942d4",
+        "loaded": true,
+        "loaded_extension_path": "~/rdna2-diffusion-sage-hip/src/_cpp_cache/cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1/rdna2_hip_cpp.cpython-312-x86_64-linux-gnu.so",
+        "runtime_abi": {
+          "abi_key": "cpython-312-torch2.12.0_rocm10.2.0a20261011-abi1",
+          "python_executable": "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+          "python_version": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+          "python_cache_tag": "cpython-312",
+          "extension_suffix": ".cpython-312-x86_64-linux-gnu.so",
+          "torch_version": "2.12.0+rocm10.2.0a20261011",
+          "torch_hip": "7.17.26405",
+          "cxx11_abi": true
+        },
+        "actual_source_files_sha256": {
+          "rdna2_hip_cpp.cpp": "fa1d77948876d6eeba8ab97ba8e918bd87854dfefaec7caaf7f1d491c2ef6d4c",
+          "rdna2_idol_cpp.inc": "277c048cc207e4f6703401214a07febd1f8e8bb66f76187855c9b2f1f2e0478d",
+          "rdna2_sage2_cpp.inc": "ebf291390b014d90357b7a2fa05357ae2bd8d8b3dfa9b5c0d2a267bf3b4c538c"
+        },
+        "source_files_match_manifest": true,
+        "extension_matches_manifest": true,
+        "actual_hip_library_sha256": {
+          "librdna2_diffusion.so": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+          "librdna2_attention_v3.so": "8fb5d817710b1b6d150f4db2dca128a065459bdce44532ebf58abb9305dc2331",
+          "librdna2_idol_attention_v3.so": "21dce96f3905c8e181a0525e247f5558bc8e6b21ebc2e985e59b4794604623df",
+          "librdna2_attention_v4.so": "a7ab07398561711be6f90d66b8963307c0a5c5e80005dd20cded7f5970bfa085"
+        },
+        "hip_libraries_match_manifest": true
+      }
+    },
+    "v3_reference_library": null,
+    "library_snapshot_phase": "after_request_completed",
+    "experimental_situ_prologue": null,
+    "situ_prologue": {
+      "kind": "native_cpp",
+      "api": "hip_convrot256_quant",
+      "act_mode": 3,
+      "backend": "cpp",
+      "successful_calls": 168,
+      "metadata_snapshot_phase": "after_request_completed",
+      "library": {
+        "path": "~/rdna2-diffusion-sage-hip/src/librdna2_diffusion.so",
+        "exists": true,
+        "sha256": "b71876b9d35086c5d2817baa6ee242abc043bde19eede91e8f6a38c77b6c0e74",
+        "mtime": 1795846551.7838318,
+        "bytes": 3633080
+      },
+      "cpp_extension_loaded": true,
+      "cpp_extension_sha256": "dcfc95fce5f128d97961fbec9d15760761817104500eddb286266d54340f178b"
+    },
+    "latent_tensor": {
+      "shape": [
+        1,
+        128,
+        72,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "4b3141199c144f5ac6ad4a07dde66f2d5e90ec52f9ee163c9acbdebdd5f95833"
+    },
+    "image_tensor": {
+      "shape": [
+        1,
+        1152,
+        768,
+        3
+      ],
+      "dtype": "torch.float32",
+      "sha256": "85f626e0349b7ab82b72d3d1925591ba072617ef880a165eff06cb2db12b827a"
+    },
+    "p2_reference_mode": "hip_full_sage_v3_situ",
+    "latent_err_vs_p2": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true
+    },
+    "image_err_vs_p2": {
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "sha256_eq": true,
+      "mean_rgb_diff_255": 0.0,
+      "psnr_db": null,
+      "psnr_infinite": true,
+      "data_range": 1.0
+    },
+    "artifacts": [
+      {
+        "path": "~/rdna2-diffusion-sage-hip/results/v4_final_moss_anime/images/moss_ab_6_hip_full_sage_v3_situ_00001_.png",
+        "sha256": "2333900160f90e34c5dabe96e9d81c67888504ffec2a3403753c93160ba8ff06"
+      }
+    ]
+  }
+]

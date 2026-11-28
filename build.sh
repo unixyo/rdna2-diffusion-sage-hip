@@ -4,10 +4,20 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC_DIR="$REPO_DIR/src"
 GPU_ARCH="${GPU_ARCH:-gfx1030}"
-PYTHON_BIN="${PYTHON_BIN:-$REPO_DIR/../../../qwen-image-21-rdna2-lab01/.venv/bin/python}"
+DEVSPACE_DIR="${DEVSPACE_DIR:-$REPO_DIR/../../..}"
+if [ ! -d "$DEVSPACE_DIR/qwen-image-21-rdna2-lab01" ] && [ -n "${HOME:-}" ] && [ -d "$HOME/DevSpace" ]; then
+    DEVSPACE_DIR="$HOME/DevSpace"
+fi
+QWEN_LAB_DIR="${QWEN_LAB_DIR:-$DEVSPACE_DIR/qwen-image-21-rdna2-lab01}"
+DEFAULT_PYTHON="$QWEN_LAB_DIR/.venv/bin/python"
+PYTHON_BIN="${PYTHON_BIN:-$DEFAULT_PYTHON}"
 export PYTHONDONTWRITEBYTECODE=1
 if [ "$GPU_ARCH" != gfx1030 ]; then
     echo "ERROR: This validated build requires gfx1030" >&2
+    exit 1
+fi
+if [ ! -x "$PYTHON_BIN" ]; then
+    echo "ERROR: Python binary not found at $PYTHON_BIN (export PYTHON_BIN=/path/to/rocm-venv/bin/python)" >&2
     exit 1
 fi
 

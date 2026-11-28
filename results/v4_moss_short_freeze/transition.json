@@ -1,0 +1,20 @@
+{
+  "activated_utc": "2026-11-28T07:03:22.928190+00:00",
+  "scope": "final bounded MOSS short-shape selection; same original frozen native build",
+  "prior_manifest": "results/v4_moss_bshd_freeze/frozen_manifest.json",
+  "prior_manifest_sha256": "0ca041312bdca34a1419ccc75403eb89de946f33b625969d20a99be27914ff57",
+  "active_manifest": "results/v4_moss_short_freeze/frozen_manifest.json",
+  "active_manifest_sha256": "f57c4b65d01a8893825ec4d1224b5528286249731c63f34395e385b24d507253",
+  "changed": {
+    "bench/bench_moss_e2e.py": {
+      "before": "c484d555dde3cddb33ab264ab6faab2c46e72bec66b2af73ce3a889a6c481b46",
+      "after": "7177da7142d76cd19898590e36f5922bd0989c9b4f3fe62bf32f00e9bb1de355"
+    }
+  },
+  "added": {},
+  "native_and_src_unchanged_vs_original": true,
+  "git_identity_unchanged": true,
+  "file_count": 63,
+  "cpu_contract_review_sha256": "8b4b75744d0d05af1604cf4a357ad5097645bfedd382319411a431c2644f0358",
+  "gpu_trial_completed": false
+}

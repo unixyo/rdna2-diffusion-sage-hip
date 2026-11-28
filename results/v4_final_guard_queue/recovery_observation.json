@@ -1,0 +1,8 @@
+{
+  "observed_unix": 1795846921.2286575,
+  "vram_bytes": 17182720,
+  "threshold_bytes": 52428800,
+  "recovered": true,
+  "prior_run": "results/v4_runs/final_cpp_guards/run.json",
+  "assessment": "Computational suite passed; prior cleanup gate failed. Card1 recovered without process termination or threshold changes. Transient owner not established. Repeat same frozen suite; preserve original failure."
+}

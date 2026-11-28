@@ -1,0 +1,60 @@
+[
+  {
+    "name": "final_idol50_a2",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "bench/v4_runtime.py",
+      "--kind",
+      "gpu",
+      "--name",
+      "final_idol50_a2",
+      "--frozen-manifest",
+      "results/v4_final_build/frozen_manifest.json",
+      "--",
+      "~/DevSpace/idol-rdna2-lab01/.venv/bin/python",
+      "-B",
+      "bench/bench_idol_50step_ab.py",
+      "--variant",
+      "hip_sage_v3",
+      "--steps",
+      "50",
+      "--out",
+      "results/v4_final_idol50_a2",
+      "--render-protocol",
+      "historical_448",
+      "--prepared-input",
+      "~/DevSpace/idol-rdna2-lab01/outputs/triton_rdna2_full50_20261103/obj-lunchbox_input.png"
+    ]
+  },
+  {
+    "name": "final_moss512_remainder",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "bench/v4_runtime.py",
+      "--kind",
+      "gpu",
+      "--name",
+      "final_moss512_remainder",
+      "--frozen-manifest",
+      "results/v4_final_build/frozen_manifest.json",
+      "--",
+      "~/DevSpace/moss-image-rdna2-lab01/.venv-moss/bin/python",
+      "-B",
+      "bench/profile_v4_remainders.py",
+      "--target",
+      "moss",
+      "--out",
+      "results/v4_final_moss512_remainder",
+      "--workflow",
+      "sft_fast4_int8_512.json",
+      "--modes",
+      "warm,hip_full_sage_v3_hnd_situ,hip_full_sage_v3_situ,hip_full_sage_v3_hnd_situ,hip_full_sage_v3_situ,hip_full_sage_v3_situ,hip_full_sage_v3_hnd_situ",
+      "--warmup-count",
+      "3",
+      "--vae-probe-mode",
+      "disabled_diagnostic"
+    ]
+  }
+]
