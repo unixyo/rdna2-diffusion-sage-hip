@@ -31,3 +31,4 @@ results/**/*.ppm
 *.json.gz
 results/xdg-cache/
 results/v3_*_runtime/
+HANDOFF_*.md
